@@ -1,5 +1,6 @@
 pnpm-lock.yaml
 docs/
+demo/
 sportgather-claude-code-prompt.md
 .next
 dist

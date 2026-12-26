@@ -1,0 +1,7756 @@
+{
+ "_meta": {
+  "today": "2027-10-05",
+  "acuanUtama": "2027-06-14",
+  "kuRule": "MAX_N",
+  "note": "Data fiktif untuk demo. Semua angka contoh."
+ },
+ "club": {
+  "id": "club_bba",
+  "name": "Belajar Basket Akademi",
+  "sport": "Basket",
+  "city": "Bandung",
+  "founded": 2019,
+  "plan": {
+   "name": "Pro",
+   "price": 699000,
+   "maxAthletes": 150,
+   "maxCoaches": 10,
+   "renewsAt": "2028-01-01"
+  },
+  "bankAccount": {
+   "bank": "BCA",
+   "last4": "4821",
+   "holder": "Belajar Basket Akademi",
+   "status": "verified"
+  },
+  "locations": [
+   {
+    "id": "loc_paj",
+    "name": "GOR Pajajaran",
+    "address": "Jl. Pajajaran, Bandung",
+    "courts": 2
+   },
+   {
+    "id": "loc_sap",
+    "name": "Lapangan Saparua",
+    "address": "Jl. Banda, Bandung",
+    "courts": 1
+   }
+  ],
+  "season": {
+   "id": "s2027",
+   "name": "Musim 2027",
+   "start": "2027-01-01",
+   "end": "2027-12-20",
+   "kuRule": "MAX_N"
+  }
+ },
+ "staff": [
+  {
+   "id": "u_owner",
+   "name": "Rizky Ramadhan",
+   "initials": "RR",
+   "role": "owner",
+   "phone": "0812-3456-7890",
+   "status": "active"
+  },
+  {
+   "id": "u_admin",
+   "name": "Dewi Lestari",
+   "initials": "DL",
+   "role": "admin",
+   "phone": "0813-1111-2222",
+   "status": "active"
+  },
+  {
+   "id": "u_andi",
+   "name": "Coach Andi",
+   "initials": "CA",
+   "role": "coach",
+   "phone": "0857-3333-4444",
+   "status": "active"
+  },
+  {
+   "id": "u_bima",
+   "name": "Coach Bima",
+   "initials": "CB",
+   "role": "coach",
+   "phone": "0812-5555-6666",
+   "status": "active"
+  },
+  {
+   "id": "u_sari",
+   "name": "Coach Sari",
+   "initials": "CS",
+   "role": "coach",
+   "phone": "0813-7777-8888",
+   "status": "active"
+  },
+  {
+   "id": "u_rudi",
+   "name": "Coach Rudi",
+   "initials": "CR",
+   "role": "coach",
+   "phone": "0856-9999-0000",
+   "status": "invited"
+  }
+ ],
+ "teams": [
+  {
+   "id": "t_ku8",
+   "name": "KU8 Mini Basket",
+   "ku": 8,
+   "level": "Fun",
+   "coachId": "u_sari",
+   "quota": 20,
+   "fee": "fee_reg",
+   "slots": [
+    "Rab 15.30",
+    "Min 08.00"
+   ],
+   "locationId": "loc_paj"
+  },
+  {
+   "id": "t_ku10",
+   "name": "KU10 Development",
+   "ku": 10,
+   "level": "Development",
+   "coachId": "u_bima",
+   "quota": 18,
+   "fee": "fee_reg",
+   "slots": [
+    "Rab 16.00",
+    "Sab 08.00"
+   ],
+   "locationId": "loc_paj"
+  },
+  {
+   "id": "t_ku12e",
+   "name": "KU12 Elite",
+   "ku": 12,
+   "level": "Elite",
+   "coachId": "u_andi",
+   "quota": 15,
+   "fee": "fee_elite",
+   "slots": [
+    "Sel 16.00",
+    "Kam 16.00"
+   ],
+   "locationId": "loc_paj"
+  },
+  {
+   "id": "t_ku12d",
+   "name": "KU12 Development",
+   "ku": 12,
+   "level": "Development",
+   "coachId": "u_andi",
+   "quota": 24,
+   "fee": "fee_dev",
+   "slots": [
+    "Sel 17.30",
+    "Sab 10.00"
+   ],
+   "locationId": "loc_paj"
+  },
+  {
+   "id": "t_ku14e",
+   "name": "KU14 Elite",
+   "ku": 14,
+   "level": "Elite",
+   "coachId": "u_rudi",
+   "quota": 15,
+   "fee": "fee_elite",
+   "slots": [
+    "Kam 17.30",
+    "Sab 10.00"
+   ],
+   "locationId": "loc_sap"
+  },
+  {
+   "id": "t_ku14d",
+   "name": "KU14 Development",
+   "ku": 14,
+   "level": "Development",
+   "coachId": "u_bima",
+   "quota": 18,
+   "fee": "fee_dev",
+   "slots": [
+    "Sel 17.30",
+    "Jum 16.00"
+   ],
+   "locationId": "loc_sap"
+  },
+  {
+   "id": "t_ku16e",
+   "name": "KU16 Elite",
+   "ku": 16,
+   "level": "Elite",
+   "coachId": "u_rudi",
+   "quota": 15,
+   "fee": "fee_elite",
+   "slots": [
+    "Sab 10.00",
+    "Min 10.00"
+   ],
+   "locationId": "loc_sap"
+  }
+ ],
+ "players": [
+  {
+   "id": "p001",
+   "name": "Ahmad Fauzan",
+   "initials": "AF",
+   "sex": "M",
+   "dob": "2015-02-03",
+   "ageAtAcuan": "12 th 4 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku12e",
+   "position": "Shooting Guard",
+   "number": 7,
+   "guardianIds": [
+    "g001"
+   ],
+   "documents": "complete",
+   "school": "SD Al Azhar 30",
+   "medical": "Asma ringan — bawa inhaler saat latihan",
+   "attendance30d": 0.92,
+   "joinedAt": "2025-03-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p002",
+   "name": "Kayla Maharani",
+   "initials": "KM",
+   "sex": "F",
+   "dob": "2015-09-14",
+   "ageAtAcuan": "11 th 9 bln",
+   "ku": 12,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku12e",
+   "position": "Point Guard",
+   "number": 11,
+   "guardianIds": [
+    "g002"
+   ],
+   "documents": "complete",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.81,
+   "joinedAt": "2027-02-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p003",
+   "name": "Nadia Azzahra",
+   "initials": "NA",
+   "sex": "F",
+   "dob": "2017-07-02",
+   "ageAtAcuan": "9 th 11 bln",
+   "ku": 10,
+   "kuIfUnderN": 10,
+   "teamId": "t_ku12e",
+   "position": "Forward",
+   "number": 4,
+   "guardianIds": [
+    "g003"
+   ],
+   "documents": "complete",
+   "school": "SD Al Azhar 30",
+   "medical": null,
+   "attendance30d": 0.8,
+   "joinedAt": "2027-05-01",
+   "status": "active",
+   "playStatus": "play_up_from_KU10"
+  },
+  {
+   "id": "p004",
+   "name": "Bima Rizki",
+   "initials": "BR",
+   "sex": "M",
+   "dob": "2017-01-09",
+   "ageAtAcuan": "10 th 5 bln",
+   "ku": 10,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku12e",
+   "position": "Center",
+   "number": 21,
+   "guardianIds": [
+    "g004"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.95,
+   "joinedAt": "2024-04-01",
+   "status": "active",
+   "playStatus": "play_up_from_KU10"
+  },
+  {
+   "id": "p005",
+   "name": "Salsa Aulia",
+   "initials": "SA",
+   "sex": "F",
+   "dob": "2015-05-20",
+   "ageAtAcuan": "12 th 0 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku12e",
+   "position": "Guard",
+   "number": 9,
+   "guardianIds": [
+    "g005"
+   ],
+   "documents": "complete",
+   "school": "SMP 2 Bandung",
+   "medical": null,
+   "attendance30d": 0.83,
+   "joinedAt": "2027-06-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p006",
+   "name": "Raka Pratama",
+   "initials": "RP",
+   "sex": "M",
+   "dob": "2014-04-11",
+   "ageAtAcuan": "13 th 2 bln",
+   "ku": 14,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku14d",
+   "position": "Forward",
+   "number": 15,
+   "guardianIds": [
+    "g006"
+   ],
+   "documents": "missing_birth_cert",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.95,
+   "joinedAt": "2022-06-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p007",
+   "name": "Fikri Hakim",
+   "initials": "FH",
+   "sex": "M",
+   "dob": "2012-03-10",
+   "ageAtAcuan": "15 th 3 bln",
+   "ku": 16,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku16e",
+   "position": "Guard",
+   "number": 5,
+   "guardianIds": [
+    "g007"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.98,
+   "joinedAt": "2025-07-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p008",
+   "name": "Dimas Saputra",
+   "initials": "DS",
+   "sex": "M",
+   "dob": "2019-11-02",
+   "ageAtAcuan": "7 th 7 bln",
+   "ku": 8,
+   "kuIfUnderN": 8,
+   "teamId": "t_ku8",
+   "position": "Guard",
+   "number": 3,
+   "guardianIds": [
+    "g008"
+   ],
+   "documents": "missing_photo",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.88,
+   "joinedAt": "2022-09-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p009",
+   "name": "Salsa Wijaya",
+   "initials": "SW",
+   "sex": "F",
+   "dob": "2020-04-18",
+   "ageAtAcuan": "7 th 1 bln",
+   "ku": 8,
+   "kuIfUnderN": 8,
+   "teamId": "t_ku8",
+   "position": "Center",
+   "number": 5,
+   "guardianIds": [
+    "g009"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.85,
+   "joinedAt": "2023-01-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p010",
+   "name": "Qais Setiawan",
+   "initials": "QS",
+   "sex": "M",
+   "dob": "2018-10-07",
+   "ageAtAcuan": "8 th 8 bln",
+   "ku": 8,
+   "kuIfUnderN": 10,
+   "teamId": "t_ku8",
+   "position": "Power Forward",
+   "number": 15,
+   "guardianIds": [
+    "g010"
+   ],
+   "documents": "complete",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.96,
+   "joinedAt": "2024-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p011",
+   "name": "Akbar Hermawan",
+   "initials": "AH",
+   "sex": "M",
+   "dob": "2019-08-09",
+   "ageAtAcuan": "7 th 10 bln",
+   "ku": 8,
+   "kuIfUnderN": 8,
+   "teamId": "t_ku8",
+   "position": "Power Forward",
+   "number": 5,
+   "guardianIds": [
+    "g011"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.8,
+   "joinedAt": "2027-03-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p012",
+   "name": "Tiara Permana",
+   "initials": "TP",
+   "sex": "F",
+   "dob": "2019-10-03",
+   "ageAtAcuan": "7 th 8 bln",
+   "ku": 8,
+   "kuIfUnderN": 8,
+   "teamId": "t_ku8",
+   "position": "Guard",
+   "number": 27,
+   "guardianIds": [
+    "g012"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.95,
+   "joinedAt": "2023-07-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p013",
+   "name": "Aisyah Azzahra",
+   "initials": "AA",
+   "sex": "F",
+   "dob": "2018-09-30",
+   "ageAtAcuan": "8 th 8 bln",
+   "ku": 8,
+   "kuIfUnderN": 10,
+   "teamId": "t_ku8",
+   "position": "Point Guard",
+   "number": 8,
+   "guardianIds": [
+    "g013"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.84,
+   "joinedAt": "2022-08-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p014",
+   "name": "Farhan Fauzan",
+   "initials": "FF",
+   "sex": "M",
+   "dob": "2018-08-26",
+   "ageAtAcuan": "8 th 9 bln",
+   "ku": 8,
+   "kuIfUnderN": 10,
+   "teamId": "t_ku8",
+   "position": "Center",
+   "number": 14,
+   "guardianIds": [
+    "g014"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.95,
+   "joinedAt": "2023-07-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p015",
+   "name": "Rania Ramadhan",
+   "initials": "RR",
+   "sex": "F",
+   "dob": "2019-07-18",
+   "ageAtAcuan": "7 th 10 bln",
+   "ku": 8,
+   "kuIfUnderN": 8,
+   "teamId": "t_ku8",
+   "position": "Center",
+   "number": 15,
+   "guardianIds": [
+    "g015"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.86,
+   "joinedAt": "2023-03-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p016",
+   "name": "Alya Ramadhan",
+   "initials": "AR",
+   "sex": "F",
+   "dob": "2020-02-21",
+   "ageAtAcuan": "7 th 3 bln",
+   "ku": 8,
+   "kuIfUnderN": 8,
+   "teamId": "t_ku8",
+   "position": "Forward",
+   "number": 23,
+   "guardianIds": [
+    "g016"
+   ],
+   "documents": "complete",
+   "school": "SMP Salman Al Farisi",
+   "medical": null,
+   "attendance30d": 0.77,
+   "joinedAt": "2022-07-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p017",
+   "name": "Daffa Setiawan",
+   "initials": "DS",
+   "sex": "M",
+   "dob": "2020-05-20",
+   "ageAtAcuan": "7 th 0 bln",
+   "ku": 8,
+   "kuIfUnderN": 8,
+   "teamId": "t_ku8",
+   "position": "Shooting Guard",
+   "number": 23,
+   "guardianIds": [
+    "g017"
+   ],
+   "documents": "complete",
+   "school": "SMP Salman Al Farisi",
+   "medical": null,
+   "attendance30d": 0.9,
+   "joinedAt": "2026-02-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p018",
+   "name": "Haikal Nugraha",
+   "initials": "HN",
+   "sex": "M",
+   "dob": "2018-07-19",
+   "ageAtAcuan": "8 th 10 bln",
+   "ku": 8,
+   "kuIfUnderN": 10,
+   "teamId": "t_ku8",
+   "position": "Power Forward",
+   "number": 21,
+   "guardianIds": [
+    "g018"
+   ],
+   "documents": "complete",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.88,
+   "joinedAt": "2023-05-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p019",
+   "name": "Luthfi Pratama",
+   "initials": "LP",
+   "sex": "M",
+   "dob": "2018-09-01",
+   "ageAtAcuan": "8 th 9 bln",
+   "ku": 8,
+   "kuIfUnderN": 10,
+   "teamId": "t_ku8",
+   "position": "Guard",
+   "number": 21,
+   "guardianIds": [
+    "g019"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.96,
+   "joinedAt": "2022-01-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p020",
+   "name": "Hafiz Prasetyo",
+   "initials": "HP",
+   "sex": "M",
+   "dob": "2019-03-05",
+   "ageAtAcuan": "8 th 3 bln",
+   "ku": 8,
+   "kuIfUnderN": 10,
+   "teamId": "t_ku8",
+   "position": "Power Forward",
+   "number": 12,
+   "guardianIds": [
+    "g020"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.88,
+   "joinedAt": "2024-03-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p021",
+   "name": "Syifa Hermawan",
+   "initials": "SH",
+   "sex": "F",
+   "dob": "2019-02-06",
+   "ageAtAcuan": "8 th 4 bln",
+   "ku": 8,
+   "kuIfUnderN": 10,
+   "teamId": "t_ku8",
+   "position": "Guard",
+   "number": 6,
+   "guardianIds": [
+    "g021"
+   ],
+   "documents": "missing_birth_cert",
+   "school": "SMP 2 Bandung",
+   "medical": null,
+   "attendance30d": 0.93,
+   "joinedAt": "2023-08-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p022",
+   "name": "Gita Wijaya",
+   "initials": "GW",
+   "sex": "F",
+   "dob": "2019-08-06",
+   "ageAtAcuan": "7 th 10 bln",
+   "ku": 8,
+   "kuIfUnderN": 8,
+   "teamId": "t_ku8",
+   "position": "Power Forward",
+   "number": 27,
+   "guardianIds": [
+    "g022"
+   ],
+   "documents": "complete",
+   "school": "SMP 2 Bandung",
+   "medical": null,
+   "attendance30d": 0.76,
+   "joinedAt": "2026-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p023",
+   "name": "Keisha Lestari",
+   "initials": "KL",
+   "sex": "F",
+   "dob": "2018-11-27",
+   "ageAtAcuan": "8 th 6 bln",
+   "ku": 8,
+   "kuIfUnderN": 10,
+   "teamId": "t_ku8",
+   "position": "Power Forward",
+   "number": 3,
+   "guardianIds": [
+    "g023"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.87,
+   "joinedAt": "2025-06-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p024",
+   "name": "Hana Hermawan",
+   "initials": "HH",
+   "sex": "F",
+   "dob": "2019-04-16",
+   "ageAtAcuan": "8 th 1 bln",
+   "ku": 8,
+   "kuIfUnderN": 10,
+   "teamId": "t_ku8",
+   "position": "Point Guard",
+   "number": 26,
+   "guardianIds": [
+    "g024"
+   ],
+   "documents": "complete",
+   "school": "SMP Salman Al Farisi",
+   "medical": null,
+   "attendance30d": 0.9,
+   "joinedAt": "2023-01-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p025",
+   "name": "Dio Gunawan",
+   "initials": "DG",
+   "sex": "M",
+   "dob": "2019-04-22",
+   "ageAtAcuan": "8 th 1 bln",
+   "ku": 8,
+   "kuIfUnderN": 10,
+   "teamId": "t_ku8",
+   "position": "Small Forward",
+   "number": 20,
+   "guardianIds": [
+    "g025"
+   ],
+   "documents": "complete",
+   "school": "SD Al Azhar 30",
+   "medical": null,
+   "attendance30d": 0.83,
+   "joinedAt": "2027-01-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p026",
+   "name": "Zahra Anggraini",
+   "initials": "ZA",
+   "sex": "F",
+   "dob": "2017-05-01",
+   "ageAtAcuan": "10 th 1 bln",
+   "ku": 10,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku10",
+   "position": "Power Forward",
+   "number": 6,
+   "guardianIds": [
+    "g026"
+   ],
+   "documents": "complete",
+   "school": "SMP Salman Al Farisi",
+   "medical": null,
+   "attendance30d": 0.87,
+   "joinedAt": "2025-02-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p027",
+   "name": "Zaki Utami",
+   "initials": "ZU",
+   "sex": "M",
+   "dob": "2017-01-07",
+   "ageAtAcuan": "10 th 5 bln",
+   "ku": 10,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku10",
+   "position": "Forward",
+   "number": 27,
+   "guardianIds": [
+    "g027"
+   ],
+   "documents": "complete",
+   "school": "SMP 2 Bandung",
+   "medical": null,
+   "attendance30d": 0.82,
+   "joinedAt": "2022-09-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p028",
+   "name": "Naufal Firmansyah",
+   "initials": "NF",
+   "sex": "M",
+   "dob": "2017-05-29",
+   "ageAtAcuan": "10 th 0 bln",
+   "ku": 10,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku10",
+   "position": "Power Forward",
+   "number": 16,
+   "guardianIds": [
+    "g028"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.86,
+   "joinedAt": "2022-09-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p029",
+   "name": "Bagas Anggraini",
+   "initials": "BA",
+   "sex": "M",
+   "dob": "2018-01-07",
+   "ageAtAcuan": "9 th 5 bln",
+   "ku": 10,
+   "kuIfUnderN": 10,
+   "teamId": "t_ku10",
+   "position": "Point Guard",
+   "number": 18,
+   "guardianIds": [
+    "g029"
+   ],
+   "documents": "complete",
+   "school": "SD Al Azhar 30",
+   "medical": null,
+   "attendance30d": 0.97,
+   "joinedAt": "2026-03-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p030",
+   "name": "Citra Suryadi",
+   "initials": "CS",
+   "sex": "F",
+   "dob": "2017-10-19",
+   "ageAtAcuan": "9 th 7 bln",
+   "ku": 10,
+   "kuIfUnderN": 10,
+   "teamId": "t_ku10",
+   "position": "Shooting Guard",
+   "number": 2,
+   "guardianIds": [
+    "g030"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.81,
+   "joinedAt": "2022-07-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p031",
+   "name": "Gita Nabila",
+   "initials": "GN",
+   "sex": "F",
+   "dob": "2017-04-24",
+   "ageAtAcuan": "10 th 1 bln",
+   "ku": 10,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku10",
+   "position": "Guard",
+   "number": 24,
+   "guardianIds": [
+    "g031"
+   ],
+   "documents": "complete",
+   "school": "SMP 2 Bandung",
+   "medical": null,
+   "attendance30d": 0.97,
+   "joinedAt": "2027-06-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p032",
+   "name": "Laras Aulia",
+   "initials": "LA",
+   "sex": "F",
+   "dob": "2017-09-21",
+   "ageAtAcuan": "9 th 8 bln",
+   "ku": 10,
+   "kuIfUnderN": 10,
+   "teamId": "t_ku10",
+   "position": "Shooting Guard",
+   "number": 5,
+   "guardianIds": [
+    "g032"
+   ],
+   "documents": "complete",
+   "school": "SMP Salman Al Farisi",
+   "medical": null,
+   "attendance30d": 0.82,
+   "joinedAt": "2027-01-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p033",
+   "name": "Putri Ramadhan",
+   "initials": "PR",
+   "sex": "F",
+   "dob": "2017-07-10",
+   "ageAtAcuan": "9 th 11 bln",
+   "ku": 10,
+   "kuIfUnderN": 10,
+   "teamId": "t_ku10",
+   "position": "Point Guard",
+   "number": 23,
+   "guardianIds": [
+    "g033"
+   ],
+   "documents": "complete",
+   "school": "SMP Salman Al Farisi",
+   "medical": null,
+   "attendance30d": 0.77,
+   "joinedAt": "2025-07-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p034",
+   "name": "Bunga Putri",
+   "initials": "BP",
+   "sex": "F",
+   "dob": "2016-08-05",
+   "ageAtAcuan": "10 th 10 bln",
+   "ku": 10,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku10",
+   "position": "Power Forward",
+   "number": 16,
+   "guardianIds": [
+    "g034"
+   ],
+   "documents": "complete",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.95,
+   "joinedAt": "2025-05-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p035",
+   "name": "Dinda Prasetyo",
+   "initials": "DP",
+   "sex": "F",
+   "dob": "2016-08-01",
+   "ageAtAcuan": "10 th 10 bln",
+   "ku": 10,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku10",
+   "position": "Center",
+   "number": 19,
+   "guardianIds": [
+    "g035"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.89,
+   "joinedAt": "2025-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p036",
+   "name": "Pandu Fauzan",
+   "initials": "PF",
+   "sex": "M",
+   "dob": "2017-04-16",
+   "ageAtAcuan": "10 th 1 bln",
+   "ku": 10,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku10",
+   "position": "Center",
+   "number": 3,
+   "guardianIds": [
+    "g036"
+   ],
+   "documents": "complete",
+   "school": "SD Al Azhar 30",
+   "medical": null,
+   "attendance30d": 0.84,
+   "joinedAt": "2027-06-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p037",
+   "name": "Naufal Putri",
+   "initials": "NP",
+   "sex": "M",
+   "dob": "2016-12-05",
+   "ageAtAcuan": "10 th 6 bln",
+   "ku": 10,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku10",
+   "position": "Forward",
+   "number": 12,
+   "guardianIds": [
+    "g037"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.98,
+   "joinedAt": "2024-08-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p038",
+   "name": "Intan Fauzan",
+   "initials": "IF",
+   "sex": "F",
+   "dob": "2017-04-23",
+   "ageAtAcuan": "10 th 1 bln",
+   "ku": 10,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku10",
+   "position": "Guard",
+   "number": 30,
+   "guardianIds": [
+    "g038"
+   ],
+   "documents": "complete",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.87,
+   "joinedAt": "2027-06-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p039",
+   "name": "Rizky Aulia",
+   "initials": "RA",
+   "sex": "M",
+   "dob": "2017-09-04",
+   "ageAtAcuan": "9 th 9 bln",
+   "ku": 10,
+   "kuIfUnderN": 10,
+   "teamId": "t_ku10",
+   "position": "Center",
+   "number": 21,
+   "guardianIds": [
+    "g039"
+   ],
+   "documents": "complete",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.8,
+   "joinedAt": "2026-05-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p040",
+   "name": "Akbar Hidayat",
+   "initials": "AH",
+   "sex": "M",
+   "dob": "2017-01-18",
+   "ageAtAcuan": "10 th 4 bln",
+   "ku": 10,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku10",
+   "position": "Guard",
+   "number": 1,
+   "guardianIds": [
+    "g040"
+   ],
+   "documents": "complete",
+   "school": "SMP 2 Bandung",
+   "medical": null,
+   "attendance30d": 0.88,
+   "joinedAt": "2026-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p041",
+   "name": "Laras Pratama",
+   "initials": "LP",
+   "sex": "F",
+   "dob": "2017-05-12",
+   "ageAtAcuan": "10 th 1 bln",
+   "ku": 10,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku10",
+   "position": "Guard",
+   "number": 26,
+   "guardianIds": [
+    "g041"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.88,
+   "joinedAt": "2027-01-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p042",
+   "name": "Pandu Setiawan",
+   "initials": "PS",
+   "sex": "M",
+   "dob": "2015-01-11",
+   "ageAtAcuan": "12 th 5 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku12e",
+   "position": "Guard",
+   "number": 25,
+   "guardianIds": [
+    "g042"
+   ],
+   "documents": "missing_photo",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.9,
+   "joinedAt": "2023-09-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p043",
+   "name": "Putri Rizki",
+   "initials": "PR",
+   "sex": "F",
+   "dob": "2014-11-08",
+   "ageAtAcuan": "12 th 7 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku12e",
+   "position": "Shooting Guard",
+   "number": 24,
+   "guardianIds": [
+    "g043"
+   ],
+   "documents": "complete",
+   "school": "SMP 2 Bandung",
+   "medical": null,
+   "attendance30d": 0.83,
+   "joinedAt": "2025-07-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p044",
+   "name": "Naufal Utami",
+   "initials": "NU",
+   "sex": "M",
+   "dob": "2015-08-03",
+   "ageAtAcuan": "11 th 10 bln",
+   "ku": 12,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku12e",
+   "position": "Power Forward",
+   "number": 20,
+   "guardianIds": [
+    "g044"
+   ],
+   "documents": "complete",
+   "school": "SD Al Azhar 30",
+   "medical": null,
+   "attendance30d": 0.96,
+   "joinedAt": "2023-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p045",
+   "name": "Citra Nugraha",
+   "initials": "CN",
+   "sex": "F",
+   "dob": "2016-04-09",
+   "ageAtAcuan": "11 th 2 bln",
+   "ku": 12,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku12e",
+   "position": "Power Forward",
+   "number": 11,
+   "guardianIds": [
+    "g045"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.88,
+   "joinedAt": "2024-07-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p046",
+   "name": "Putri Aulia",
+   "initials": "PA",
+   "sex": "F",
+   "dob": "2015-09-10",
+   "ageAtAcuan": "11 th 9 bln",
+   "ku": 12,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku12e",
+   "position": "Shooting Guard",
+   "number": 10,
+   "guardianIds": [
+    "g046"
+   ],
+   "documents": "complete",
+   "school": "SMP Salman Al Farisi",
+   "medical": null,
+   "attendance30d": 0.87,
+   "joinedAt": "2022-02-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p047",
+   "name": "Wira Aulia",
+   "initials": "WA",
+   "sex": "M",
+   "dob": "2015-03-31",
+   "ageAtAcuan": "12 th 2 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku12e",
+   "position": "Center",
+   "number": 18,
+   "guardianIds": [
+    "g047"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.8,
+   "joinedAt": "2025-09-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p048",
+   "name": "Gibran Anggraini",
+   "initials": "GA",
+   "sex": "M",
+   "dob": "2014-09-30",
+   "ageAtAcuan": "12 th 8 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku12e",
+   "position": "Power Forward",
+   "number": 12,
+   "guardianIds": [
+    "g048"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.9,
+   "joinedAt": "2027-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p049",
+   "name": "Qais Pratama",
+   "initials": "QP",
+   "sex": "M",
+   "dob": "2015-11-26",
+   "ageAtAcuan": "11 th 6 bln",
+   "ku": 12,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku12e",
+   "position": "Shooting Guard",
+   "number": 3,
+   "guardianIds": [
+    "g049"
+   ],
+   "documents": "complete",
+   "school": "SD Al Azhar 30",
+   "medical": null,
+   "attendance30d": 0.86,
+   "joinedAt": "2026-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p050",
+   "name": "Aisyah Prasetyo",
+   "initials": "AP",
+   "sex": "F",
+   "dob": "2015-12-06",
+   "ageAtAcuan": "11 th 6 bln",
+   "ku": 12,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku12e",
+   "position": "Small Forward",
+   "number": 27,
+   "guardianIds": [
+    "g050"
+   ],
+   "documents": "complete",
+   "school": "SMP 2 Bandung",
+   "medical": null,
+   "attendance30d": 0.8,
+   "joinedAt": "2027-07-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p051",
+   "name": "Intan Wijaya",
+   "initials": "IW",
+   "sex": "F",
+   "dob": "2016-06-01",
+   "ageAtAcuan": "11 th 0 bln",
+   "ku": 12,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku12e",
+   "position": "Forward",
+   "number": 18,
+   "guardianIds": [
+    "g051"
+   ],
+   "documents": "complete",
+   "school": "SMP 2 Bandung",
+   "medical": null,
+   "attendance30d": 0.82,
+   "joinedAt": "2022-06-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p052",
+   "name": "Elsa Hermawan",
+   "initials": "EH",
+   "sex": "F",
+   "dob": "2014-11-17",
+   "ageAtAcuan": "12 th 6 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku12d",
+   "position": "Center",
+   "number": 4,
+   "guardianIds": [
+    "g052"
+   ],
+   "documents": "complete",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.86,
+   "joinedAt": "2024-09-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p053",
+   "name": "Arka Fauzan",
+   "initials": "AF",
+   "sex": "M",
+   "dob": "2015-06-28",
+   "ageAtAcuan": "11 th 11 bln",
+   "ku": 12,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku12d",
+   "position": "Forward",
+   "number": 1,
+   "guardianIds": [
+    "g053"
+   ],
+   "documents": "complete",
+   "school": "SMP Salman Al Farisi",
+   "medical": null,
+   "attendance30d": 0.83,
+   "joinedAt": "2027-08-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p054",
+   "name": "Zahra Hermawan",
+   "initials": "ZH",
+   "sex": "F",
+   "dob": "2015-11-30",
+   "ageAtAcuan": "11 th 6 bln",
+   "ku": 12,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku12d",
+   "position": "Power Forward",
+   "number": 20,
+   "guardianIds": [
+    "g054"
+   ],
+   "documents": "missing_birth_cert",
+   "school": "SMP Salman Al Farisi",
+   "medical": null,
+   "attendance30d": 0.91,
+   "joinedAt": "2022-01-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p055",
+   "name": "Aisyah Aulia",
+   "initials": "AA",
+   "sex": "F",
+   "dob": "2014-08-23",
+   "ageAtAcuan": "12 th 9 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku12d",
+   "position": "Point Guard",
+   "number": 26,
+   "guardianIds": [
+    "g055"
+   ],
+   "documents": "missing_photo",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.82,
+   "joinedAt": "2026-01-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p056",
+   "name": "Hana Nugraha",
+   "initials": "HN",
+   "sex": "F",
+   "dob": "2014-09-06",
+   "ageAtAcuan": "12 th 9 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku12d",
+   "position": "Guard",
+   "number": 22,
+   "guardianIds": [
+    "g056"
+   ],
+   "documents": "complete",
+   "school": "SMP Salman Al Farisi",
+   "medical": null,
+   "attendance30d": 0.83,
+   "joinedAt": "2026-07-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p057",
+   "name": "Vino Ramadhan",
+   "initials": "VR",
+   "sex": "M",
+   "dob": "2015-05-14",
+   "ageAtAcuan": "12 th 1 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku12d",
+   "position": "Small Forward",
+   "number": 30,
+   "guardianIds": [
+    "g057"
+   ],
+   "documents": "complete",
+   "school": "SMP 2 Bandung",
+   "medical": null,
+   "attendance30d": 0.95,
+   "joinedAt": "2023-01-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p058",
+   "name": "Bunga Setiawan",
+   "initials": "BS",
+   "sex": "F",
+   "dob": "2014-12-04",
+   "ageAtAcuan": "12 th 6 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku12d",
+   "position": "Center",
+   "number": 22,
+   "guardianIds": [
+    "g058"
+   ],
+   "documents": "complete",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.93,
+   "joinedAt": "2025-06-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p059",
+   "name": "Fadil Prasetyo",
+   "initials": "FP",
+   "sex": "M",
+   "dob": "2016-02-03",
+   "ageAtAcuan": "11 th 4 bln",
+   "ku": 12,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku12d",
+   "position": "Small Forward",
+   "number": 9,
+   "guardianIds": [
+    "g059"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.94,
+   "joinedAt": "2027-08-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p060",
+   "name": "Zahra Hakim",
+   "initials": "ZH",
+   "sex": "F",
+   "dob": "2014-09-05",
+   "ageAtAcuan": "12 th 9 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku12d",
+   "position": "Power Forward",
+   "number": 10,
+   "guardianIds": [
+    "g060"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.96,
+   "joinedAt": "2022-01-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p061",
+   "name": "Fara Azzahra",
+   "initials": "FA",
+   "sex": "F",
+   "dob": "2014-08-06",
+   "ageAtAcuan": "12 th 10 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku12d",
+   "position": "Point Guard",
+   "number": 20,
+   "guardianIds": [
+    "g061"
+   ],
+   "documents": "missing_photo",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.86,
+   "joinedAt": "2022-05-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p062",
+   "name": "Akbar Nabila",
+   "initials": "AN",
+   "sex": "M",
+   "dob": "2015-05-08",
+   "ageAtAcuan": "12 th 1 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku12d",
+   "position": "Center",
+   "number": 27,
+   "guardianIds": [
+    "g062"
+   ],
+   "documents": "complete",
+   "school": "SMP 2 Bandung",
+   "medical": null,
+   "attendance30d": 0.84,
+   "joinedAt": "2027-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p063",
+   "name": "Fadil Aulia",
+   "initials": "FA",
+   "sex": "M",
+   "dob": "2016-06-01",
+   "ageAtAcuan": "11 th 0 bln",
+   "ku": 12,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku12d",
+   "position": "Power Forward",
+   "number": 3,
+   "guardianIds": [
+    "g063"
+   ],
+   "documents": "complete",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.88,
+   "joinedAt": "2027-08-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p064",
+   "name": "Naufal Hidayat",
+   "initials": "NH",
+   "sex": "M",
+   "dob": "2015-03-12",
+   "ageAtAcuan": "12 th 3 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku12d",
+   "position": "Point Guard",
+   "number": 19,
+   "guardianIds": [
+    "g064"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.87,
+   "joinedAt": "2027-05-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p065",
+   "name": "Dinda Wijaya",
+   "initials": "DW",
+   "sex": "F",
+   "dob": "2014-10-17",
+   "ageAtAcuan": "12 th 7 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku12d",
+   "position": "Power Forward",
+   "number": 2,
+   "guardianIds": [
+    "g065"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.92,
+   "joinedAt": "2022-05-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p066",
+   "name": "Pandu Hidayat",
+   "initials": "PH",
+   "sex": "M",
+   "dob": "2015-11-24",
+   "ageAtAcuan": "11 th 6 bln",
+   "ku": 12,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku12d",
+   "position": "Forward",
+   "number": 17,
+   "guardianIds": [
+    "g066"
+   ],
+   "documents": "complete",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.96,
+   "joinedAt": "2027-03-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p067",
+   "name": "Naufal Fauzan",
+   "initials": "NF",
+   "sex": "M",
+   "dob": "2015-11-18",
+   "ageAtAcuan": "11 th 6 bln",
+   "ku": 12,
+   "kuIfUnderN": 12,
+   "teamId": "t_ku12d",
+   "position": "Power Forward",
+   "number": 30,
+   "guardianIds": [
+    "g067"
+   ],
+   "documents": "complete",
+   "school": "SMP Salman Al Farisi",
+   "medical": null,
+   "attendance30d": 0.8,
+   "joinedAt": "2023-03-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p068",
+   "name": "Bima Wibowo",
+   "initials": "BW",
+   "sex": "M",
+   "dob": "2014-12-10",
+   "ageAtAcuan": "12 th 6 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku12d",
+   "position": "Small Forward",
+   "number": 29,
+   "guardianIds": [
+    "g068"
+   ],
+   "documents": "complete",
+   "school": "SMP Salman Al Farisi",
+   "medical": null,
+   "attendance30d": 0.8,
+   "joinedAt": "2025-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p069",
+   "name": "Zahra Utami",
+   "initials": "ZU",
+   "sex": "F",
+   "dob": "2014-12-12",
+   "ageAtAcuan": "12 th 6 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku12d",
+   "position": "Point Guard",
+   "number": 26,
+   "guardianIds": [
+    "g069"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.95,
+   "joinedAt": "2027-09-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p070",
+   "name": "Rania Nabila",
+   "initials": "RN",
+   "sex": "F",
+   "dob": "2015-03-25",
+   "ageAtAcuan": "12 th 2 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku12d",
+   "position": "Power Forward",
+   "number": 26,
+   "guardianIds": [
+    "g070"
+   ],
+   "documents": "complete",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.74,
+   "joinedAt": "2027-01-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p071",
+   "name": "Bunga Saputra",
+   "initials": "BS",
+   "sex": "F",
+   "dob": "2014-11-21",
+   "ageAtAcuan": "12 th 6 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku12d",
+   "position": "Small Forward",
+   "number": 7,
+   "guardianIds": [
+    "g071"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.95,
+   "joinedAt": "2024-05-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p072",
+   "name": "Arka Wijaya",
+   "initials": "AW",
+   "sex": "M",
+   "dob": "2013-04-30",
+   "ageAtAcuan": "14 th 1 bln",
+   "ku": 14,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku14e",
+   "position": "Shooting Guard",
+   "number": 30,
+   "guardianIds": [
+    "g072"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.96,
+   "joinedAt": "2025-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p073",
+   "name": "Umar Saputra",
+   "initials": "US",
+   "sex": "M",
+   "dob": "2013-11-27",
+   "ageAtAcuan": "13 th 6 bln",
+   "ku": 14,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku14e",
+   "position": "Point Guard",
+   "number": 17,
+   "guardianIds": [
+    "g073"
+   ],
+   "documents": "complete",
+   "school": "SMP Salman Al Farisi",
+   "medical": null,
+   "attendance30d": 0.83,
+   "joinedAt": "2022-07-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p074",
+   "name": "Tiara Hidayat",
+   "initials": "TH",
+   "sex": "F",
+   "dob": "2013-12-16",
+   "ageAtAcuan": "13 th 5 bln",
+   "ku": 14,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku14e",
+   "position": "Point Guard",
+   "number": 28,
+   "guardianIds": [
+    "g074"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.94,
+   "joinedAt": "2026-07-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p075",
+   "name": "Fikri Lestari",
+   "initials": "FL",
+   "sex": "M",
+   "dob": "2014-05-15",
+   "ageAtAcuan": "13 th 0 bln",
+   "ku": 14,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku14e",
+   "position": "Forward",
+   "number": 28,
+   "guardianIds": [
+    "g075"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.84,
+   "joinedAt": "2023-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p076",
+   "name": "Tegar Kurniawan",
+   "initials": "TK",
+   "sex": "M",
+   "dob": "2012-12-26",
+   "ageAtAcuan": "14 th 5 bln",
+   "ku": 14,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku14e",
+   "position": "Shooting Guard",
+   "number": 29,
+   "guardianIds": [
+    "g076"
+   ],
+   "documents": "complete",
+   "school": "SMP 2 Bandung",
+   "medical": null,
+   "attendance30d": 0.84,
+   "joinedAt": "2025-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p077",
+   "name": "Akbar Wijaya",
+   "initials": "AW",
+   "sex": "M",
+   "dob": "2014-02-22",
+   "ageAtAcuan": "13 th 3 bln",
+   "ku": 14,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku14e",
+   "position": "Forward",
+   "number": 10,
+   "guardianIds": [
+    "g077"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.92,
+   "joinedAt": "2024-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p078",
+   "name": "Zaki Nugraha",
+   "initials": "ZN",
+   "sex": "M",
+   "dob": "2013-12-07",
+   "ageAtAcuan": "13 th 6 bln",
+   "ku": 14,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku14e",
+   "position": "Shooting Guard",
+   "number": 20,
+   "guardianIds": [
+    "g078"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.83,
+   "joinedAt": "2025-03-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p079",
+   "name": "Haikal Aulia",
+   "initials": "HA",
+   "sex": "M",
+   "dob": "2014-03-22",
+   "ageAtAcuan": "13 th 2 bln",
+   "ku": 14,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku14e",
+   "position": "Point Guard",
+   "number": 29,
+   "guardianIds": [
+    "g079"
+   ],
+   "documents": "complete",
+   "school": "SD Al Azhar 30",
+   "medical": null,
+   "attendance30d": 0.85,
+   "joinedAt": "2024-09-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p080",
+   "name": "Fikri Prasetyo",
+   "initials": "FP",
+   "sex": "M",
+   "dob": "2012-08-21",
+   "ageAtAcuan": "14 th 9 bln",
+   "ku": 14,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku14e",
+   "position": "Point Guard",
+   "number": 26,
+   "guardianIds": [
+    "g080"
+   ],
+   "documents": "complete",
+   "school": "SD Al Azhar 30",
+   "medical": null,
+   "attendance30d": 0.95,
+   "joinedAt": "2023-06-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p081",
+   "name": "Qais Siregar",
+   "initials": "QS",
+   "sex": "M",
+   "dob": "2014-04-29",
+   "ageAtAcuan": "13 th 1 bln",
+   "ku": 14,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku14e",
+   "position": "Shooting Guard",
+   "number": 27,
+   "guardianIds": [
+    "g081"
+   ],
+   "documents": "missing_birth_cert",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.95,
+   "joinedAt": "2024-09-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p082",
+   "name": "Dio Hidayat",
+   "initials": "DH",
+   "sex": "M",
+   "dob": "2013-08-30",
+   "ageAtAcuan": "13 th 9 bln",
+   "ku": 14,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku14e",
+   "position": "Small Forward",
+   "number": 26,
+   "guardianIds": [
+    "g082"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.93,
+   "joinedAt": "2026-05-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p083",
+   "name": "Kayla Saputra",
+   "initials": "KS",
+   "sex": "F",
+   "dob": "2013-03-28",
+   "ageAtAcuan": "14 th 2 bln",
+   "ku": 14,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku14e",
+   "position": "Shooting Guard",
+   "number": 4,
+   "guardianIds": [
+    "g083"
+   ],
+   "documents": "complete",
+   "school": "SMP 2 Bandung",
+   "medical": null,
+   "attendance30d": 0.77,
+   "joinedAt": "2026-05-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p084",
+   "name": "Wira Kurniawan",
+   "initials": "WK",
+   "sex": "M",
+   "dob": "2013-07-28",
+   "ageAtAcuan": "13 th 10 bln",
+   "ku": 14,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku14e",
+   "position": "Guard",
+   "number": 9,
+   "guardianIds": [
+    "g084"
+   ],
+   "documents": "missing_birth_cert",
+   "school": "SMP 2 Bandung",
+   "medical": null,
+   "attendance30d": 0.86,
+   "joinedAt": "2022-05-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p085",
+   "name": "Salsa Permana",
+   "initials": "SP",
+   "sex": "F",
+   "dob": "2013-02-21",
+   "ageAtAcuan": "14 th 3 bln",
+   "ku": 14,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku14e",
+   "position": "Center",
+   "number": 13,
+   "guardianIds": [
+    "g085"
+   ],
+   "documents": "complete",
+   "school": "SD Al Azhar 30",
+   "medical": null,
+   "attendance30d": 0.85,
+   "joinedAt": "2027-09-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p086",
+   "name": "Satria Saputra",
+   "initials": "SS",
+   "sex": "M",
+   "dob": "2012-11-13",
+   "ageAtAcuan": "14 th 7 bln",
+   "ku": 14,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku14d",
+   "position": "Small Forward",
+   "number": 5,
+   "guardianIds": [
+    "g086"
+   ],
+   "documents": "complete",
+   "school": "SMP Salman Al Farisi",
+   "medical": null,
+   "attendance30d": 0.95,
+   "joinedAt": "2024-03-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p087",
+   "name": "Malik Nabila",
+   "initials": "MN",
+   "sex": "M",
+   "dob": "2014-02-11",
+   "ageAtAcuan": "13 th 4 bln",
+   "ku": 14,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku14d",
+   "position": "Center",
+   "number": 9,
+   "guardianIds": [
+    "g087"
+   ],
+   "documents": "complete",
+   "school": "SMP Salman Al Farisi",
+   "medical": null,
+   "attendance30d": 0.97,
+   "joinedAt": "2022-02-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p088",
+   "name": "Elsa Siregar",
+   "initials": "ES",
+   "sex": "F",
+   "dob": "2013-02-25",
+   "ageAtAcuan": "14 th 3 bln",
+   "ku": 14,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku14d",
+   "position": "Power Forward",
+   "number": 17,
+   "guardianIds": [
+    "g088"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.9,
+   "joinedAt": "2027-09-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p089",
+   "name": "Kevin Azzahra",
+   "initials": "KA",
+   "sex": "M",
+   "dob": "2013-11-17",
+   "ageAtAcuan": "13 th 6 bln",
+   "ku": 14,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku14d",
+   "position": "Small Forward",
+   "number": 4,
+   "guardianIds": [
+    "g089"
+   ],
+   "documents": "complete",
+   "school": "SD Al Azhar 30",
+   "medical": null,
+   "attendance30d": 0.93,
+   "joinedAt": "2022-09-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p090",
+   "name": "Zahra Wijaya",
+   "initials": "ZW",
+   "sex": "F",
+   "dob": "2012-11-14",
+   "ageAtAcuan": "14 th 7 bln",
+   "ku": 14,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku14d",
+   "position": "Guard",
+   "number": 26,
+   "guardianIds": [
+    "g090"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.97,
+   "joinedAt": "2025-08-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p091",
+   "name": "Tiara Azzahra",
+   "initials": "TA",
+   "sex": "F",
+   "dob": "2014-04-06",
+   "ageAtAcuan": "13 th 2 bln",
+   "ku": 14,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku14d",
+   "position": "Center",
+   "number": 13,
+   "guardianIds": [
+    "g091"
+   ],
+   "documents": "complete",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.81,
+   "joinedAt": "2026-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p092",
+   "name": "Fara Kurniawan",
+   "initials": "FK",
+   "sex": "F",
+   "dob": "2013-07-07",
+   "ageAtAcuan": "13 th 11 bln",
+   "ku": 14,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku14d",
+   "position": "Point Guard",
+   "number": 5,
+   "guardianIds": [
+    "g092"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.8,
+   "joinedAt": "2023-09-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p093",
+   "name": "Raka Siregar",
+   "initials": "RS",
+   "sex": "M",
+   "dob": "2012-06-24",
+   "ageAtAcuan": "14 th 11 bln",
+   "ku": 14,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku14d",
+   "position": "Power Forward",
+   "number": 13,
+   "guardianIds": [
+    "g093"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.82,
+   "joinedAt": "2022-09-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p094",
+   "name": "Nayla Pratama",
+   "initials": "NP",
+   "sex": "F",
+   "dob": "2013-10-22",
+   "ageAtAcuan": "13 th 7 bln",
+   "ku": 14,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku14d",
+   "position": "Guard",
+   "number": 10,
+   "guardianIds": [
+    "g094"
+   ],
+   "documents": "complete",
+   "school": "SD Al Azhar 30",
+   "medical": null,
+   "attendance30d": 0.9,
+   "joinedAt": "2027-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p095",
+   "name": "Galih Nugraha",
+   "initials": "GN",
+   "sex": "M",
+   "dob": "2012-11-02",
+   "ageAtAcuan": "14 th 7 bln",
+   "ku": 14,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku14d",
+   "position": "Center",
+   "number": 18,
+   "guardianIds": [
+    "g095"
+   ],
+   "documents": "complete",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.77,
+   "joinedAt": "2026-07-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p096",
+   "name": "Zidan Saputra",
+   "initials": "ZS",
+   "sex": "M",
+   "dob": "2012-07-03",
+   "ageAtAcuan": "14 th 11 bln",
+   "ku": 14,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku14d",
+   "position": "Forward",
+   "number": 12,
+   "guardianIds": [
+    "g096"
+   ],
+   "documents": "complete",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.89,
+   "joinedAt": "2026-08-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p097",
+   "name": "Syifa Firmansyah",
+   "initials": "SF",
+   "sex": "F",
+   "dob": "2014-01-27",
+   "ageAtAcuan": "13 th 4 bln",
+   "ku": 14,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku14d",
+   "position": "Small Forward",
+   "number": 6,
+   "guardianIds": [
+    "g097"
+   ],
+   "documents": "complete",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.79,
+   "joinedAt": "2022-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p098",
+   "name": "Nabil Gunawan",
+   "initials": "NG",
+   "sex": "M",
+   "dob": "2014-02-02",
+   "ageAtAcuan": "13 th 4 bln",
+   "ku": 14,
+   "kuIfUnderN": 14,
+   "teamId": "t_ku14d",
+   "position": "Point Guard",
+   "number": 13,
+   "guardianIds": [
+    "g098"
+   ],
+   "documents": "complete",
+   "school": "SMP 2 Bandung",
+   "medical": null,
+   "attendance30d": 0.96,
+   "joinedAt": "2027-01-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p099",
+   "name": "Citra Wibowo",
+   "initials": "CW",
+   "sex": "F",
+   "dob": "2013-04-07",
+   "ageAtAcuan": "14 th 2 bln",
+   "ku": 14,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku14d",
+   "position": "Power Forward",
+   "number": 15,
+   "guardianIds": [
+    "g099"
+   ],
+   "documents": "complete",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.96,
+   "joinedAt": "2025-05-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p100",
+   "name": "Citra Permana",
+   "initials": "CP",
+   "sex": "F",
+   "dob": "2012-12-11",
+   "ageAtAcuan": "14 th 6 bln",
+   "ku": 14,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku14d",
+   "position": "Guard",
+   "number": 29,
+   "guardianIds": [
+    "g100"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.85,
+   "joinedAt": "2027-08-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p101",
+   "name": "Qais Wibowo",
+   "initials": "QW",
+   "sex": "M",
+   "dob": "2012-03-02",
+   "ageAtAcuan": "15 th 3 bln",
+   "ku": 16,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku16e",
+   "position": "Center",
+   "number": 16,
+   "guardianIds": [
+    "g101"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.85,
+   "joinedAt": "2026-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p102",
+   "name": "Intan Anggraini",
+   "initials": "IA",
+   "sex": "F",
+   "dob": "2011-11-14",
+   "ageAtAcuan": "15 th 7 bln",
+   "ku": 16,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku16e",
+   "position": "Forward",
+   "number": 26,
+   "guardianIds": [
+    "g102"
+   ],
+   "documents": "missing_photo",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.76,
+   "joinedAt": "2026-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p103",
+   "name": "Nabil Kurniawan",
+   "initials": "NK",
+   "sex": "M",
+   "dob": "2012-01-31",
+   "ageAtAcuan": "15 th 4 bln",
+   "ku": 16,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku16e",
+   "position": "Center",
+   "number": 2,
+   "guardianIds": [
+    "g103"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.79,
+   "joinedAt": "2025-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p104",
+   "name": "Gibran Hermawan",
+   "initials": "GH",
+   "sex": "M",
+   "dob": "2010-07-08",
+   "ageAtAcuan": "16 th 11 bln",
+   "ku": 16,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku16e",
+   "position": "Point Guard",
+   "number": 11,
+   "guardianIds": [
+    "g104"
+   ],
+   "documents": "complete",
+   "school": "SD Al Azhar 30",
+   "medical": null,
+   "attendance30d": 0.75,
+   "joinedAt": "2025-07-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p105",
+   "name": "Fikri Ramadhan",
+   "initials": "FR",
+   "sex": "M",
+   "dob": "2011-02-09",
+   "ageAtAcuan": "16 th 4 bln",
+   "ku": 16,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku16e",
+   "position": "Power Forward",
+   "number": 5,
+   "guardianIds": [
+    "g105"
+   ],
+   "documents": "missing_birth_cert",
+   "school": "SD Al Azhar 30",
+   "medical": null,
+   "attendance30d": 0.79,
+   "joinedAt": "2026-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p106",
+   "name": "Laras Putri",
+   "initials": "LP",
+   "sex": "F",
+   "dob": "2011-03-01",
+   "ageAtAcuan": "16 th 3 bln",
+   "ku": 16,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku16e",
+   "position": "Forward",
+   "number": 18,
+   "guardianIds": [
+    "g106"
+   ],
+   "documents": "complete",
+   "school": "SMP Salman Al Farisi",
+   "medical": null,
+   "attendance30d": 0.81,
+   "joinedAt": "2023-03-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p107",
+   "name": "Gita Gunawan",
+   "initials": "GG",
+   "sex": "F",
+   "dob": "2010-07-04",
+   "ageAtAcuan": "16 th 11 bln",
+   "ku": 16,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku16e",
+   "position": "Point Guard",
+   "number": 16,
+   "guardianIds": [
+    "g107"
+   ],
+   "documents": "complete",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.8,
+   "joinedAt": "2026-09-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p108",
+   "name": "Gibran Utami",
+   "initials": "GU",
+   "sex": "M",
+   "dob": "2011-09-28",
+   "ageAtAcuan": "15 th 8 bln",
+   "ku": 16,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku16e",
+   "position": "Forward",
+   "number": 13,
+   "guardianIds": [
+    "g108"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.78,
+   "joinedAt": "2022-03-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p109",
+   "name": "Dinda Siregar",
+   "initials": "DS",
+   "sex": "F",
+   "dob": "2012-03-11",
+   "ageAtAcuan": "15 th 3 bln",
+   "ku": 16,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku16e",
+   "position": "Shooting Guard",
+   "number": 11,
+   "guardianIds": [
+    "g109"
+   ],
+   "documents": "missing_birth_cert",
+   "school": "SD Al Azhar 30",
+   "medical": null,
+   "attendance30d": 0.75,
+   "joinedAt": "2024-03-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p110",
+   "name": "Hafiz Fauzan",
+   "initials": "HF",
+   "sex": "M",
+   "dob": "2012-05-22",
+   "ageAtAcuan": "15 th 0 bln",
+   "ku": 16,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku16e",
+   "position": "Guard",
+   "number": 6,
+   "guardianIds": [
+    "g110"
+   ],
+   "documents": "complete",
+   "school": "SMP Salman Al Farisi",
+   "medical": null,
+   "attendance30d": 0.85,
+   "joinedAt": "2023-07-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p111",
+   "name": "Fadil Hakim",
+   "initials": "FH",
+   "sex": "M",
+   "dob": "2011-08-03",
+   "ageAtAcuan": "15 th 10 bln",
+   "ku": 16,
+   "kuIfUnderN": 16,
+   "teamId": "t_ku16e",
+   "position": "Small Forward",
+   "number": 29,
+   "guardianIds": [
+    "g111"
+   ],
+   "documents": "complete",
+   "school": "SMP 2 Bandung",
+   "medical": null,
+   "attendance30d": 0.78,
+   "joinedAt": "2024-05-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p112",
+   "name": "Zidan Santoso",
+   "initials": "ZS",
+   "sex": "M",
+   "dob": "2018-05-05",
+   "ageAtAcuan": "9 th 1 bln",
+   "ku": 10,
+   "kuIfUnderN": 10,
+   "teamId": null,
+   "position": "Center",
+   "number": 12,
+   "guardianIds": [
+    "g112"
+   ],
+   "documents": "complete",
+   "school": "SD Al Azhar 30",
+   "medical": null,
+   "attendance30d": 0.81,
+   "joinedAt": "2026-07-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p113",
+   "name": "Bima Permana",
+   "initials": "BP",
+   "sex": "M",
+   "dob": "2016-08-27",
+   "ageAtAcuan": "10 th 9 bln",
+   "ku": 10,
+   "kuIfUnderN": 12,
+   "teamId": null,
+   "position": "Power Forward",
+   "number": 25,
+   "guardianIds": [
+    "g113"
+   ],
+   "documents": "complete",
+   "school": "SD Al Azhar 30",
+   "medical": null,
+   "attendance30d": 0.81,
+   "joinedAt": "2026-01-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p114",
+   "name": "Fadil Rizki",
+   "initials": "FR",
+   "sex": "M",
+   "dob": "2016-08-14",
+   "ageAtAcuan": "10 th 10 bln",
+   "ku": 10,
+   "kuIfUnderN": 12,
+   "teamId": null,
+   "position": "Power Forward",
+   "number": 15,
+   "guardianIds": [
+    "g114"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.76,
+   "joinedAt": "2024-03-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p115",
+   "name": "Zidan Kurniawan",
+   "initials": "ZK",
+   "sex": "M",
+   "dob": "2016-08-30",
+   "ageAtAcuan": "10 th 9 bln",
+   "ku": 10,
+   "kuIfUnderN": 12,
+   "teamId": null,
+   "position": "Shooting Guard",
+   "number": 9,
+   "guardianIds": [
+    "g115"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.85,
+   "joinedAt": "2022-09-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p116",
+   "name": "Pandu Utami",
+   "initials": "PU",
+   "sex": "M",
+   "dob": "2014-10-15",
+   "ageAtAcuan": "12 th 7 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": null,
+   "position": "Guard",
+   "number": 14,
+   "guardianIds": [
+    "g116"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.77,
+   "joinedAt": "2027-02-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p117",
+   "name": "Vania Utami",
+   "initials": "VU",
+   "sex": "F",
+   "dob": "2012-07-12",
+   "ageAtAcuan": "14 th 11 bln",
+   "ku": 14,
+   "kuIfUnderN": 16,
+   "teamId": null,
+   "position": "Guard",
+   "number": 19,
+   "guardianIds": [
+    "g117"
+   ],
+   "documents": "complete",
+   "school": "SD Al Azhar 30",
+   "medical": null,
+   "attendance30d": 0.94,
+   "joinedAt": "2024-05-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p118",
+   "name": "Laras Nugraha",
+   "initials": "LN",
+   "sex": "F",
+   "dob": "2015-04-10",
+   "ageAtAcuan": "12 th 2 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": null,
+   "position": "Guard",
+   "number": 18,
+   "guardianIds": [
+    "g118"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.9,
+   "joinedAt": "2025-05-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p119",
+   "name": "Putri Firmansyah",
+   "initials": "PF",
+   "sex": "F",
+   "dob": "2013-10-14",
+   "ageAtAcuan": "13 th 8 bln",
+   "ku": 14,
+   "kuIfUnderN": 14,
+   "teamId": null,
+   "position": "Center",
+   "number": 27,
+   "guardianIds": [
+    "g119"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.9,
+   "joinedAt": "2024-05-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p120",
+   "name": "Satria Ramadhan",
+   "initials": "SR",
+   "sex": "M",
+   "dob": "2015-03-14",
+   "ageAtAcuan": "12 th 3 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": null,
+   "position": "Shooting Guard",
+   "number": 26,
+   "guardianIds": [
+    "g120"
+   ],
+   "documents": "complete",
+   "school": "SMP Salman Al Farisi",
+   "medical": null,
+   "attendance30d": 0.89,
+   "joinedAt": "2026-01-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p121",
+   "name": "Satria Santoso",
+   "initials": "SS",
+   "sex": "M",
+   "dob": "2015-09-30",
+   "ageAtAcuan": "11 th 8 bln",
+   "ku": 12,
+   "kuIfUnderN": 12,
+   "teamId": null,
+   "position": "Forward",
+   "number": 13,
+   "guardianIds": [
+    "g121"
+   ],
+   "documents": "complete",
+   "school": "SD Al Azhar 30",
+   "medical": null,
+   "attendance30d": 0.79,
+   "joinedAt": "2022-07-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p122",
+   "name": "Salsa Hakim",
+   "initials": "SH",
+   "sex": "F",
+   "dob": "2015-11-18",
+   "ageAtAcuan": "11 th 6 bln",
+   "ku": 12,
+   "kuIfUnderN": 12,
+   "teamId": null,
+   "position": "Shooting Guard",
+   "number": 13,
+   "guardianIds": [
+    "g122"
+   ],
+   "documents": "complete",
+   "school": "SMP 2 Bandung",
+   "medical": null,
+   "attendance30d": 0.94,
+   "joinedAt": "2024-08-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p123",
+   "name": "Salsa Rizki",
+   "initials": "SR",
+   "sex": "F",
+   "dob": "2014-03-24",
+   "ageAtAcuan": "13 th 2 bln",
+   "ku": 14,
+   "kuIfUnderN": 14,
+   "teamId": null,
+   "position": "Power Forward",
+   "number": 28,
+   "guardianIds": [
+    "g123"
+   ],
+   "documents": "complete",
+   "school": "SMP Salman Al Farisi",
+   "medical": null,
+   "attendance30d": 0.82,
+   "joinedAt": "2025-09-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p124",
+   "name": "Aisyah Hakim",
+   "initials": "AH",
+   "sex": "F",
+   "dob": "2016-08-03",
+   "ageAtAcuan": "10 th 10 bln",
+   "ku": 10,
+   "kuIfUnderN": 12,
+   "teamId": null,
+   "position": "Forward",
+   "number": 15,
+   "guardianIds": [
+    "g124"
+   ],
+   "documents": "complete",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.74,
+   "joinedAt": "2023-06-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p125",
+   "name": "Fadil Utami",
+   "initials": "FU",
+   "sex": "M",
+   "dob": "2016-04-02",
+   "ageAtAcuan": "11 th 2 bln",
+   "ku": 12,
+   "kuIfUnderN": 12,
+   "teamId": null,
+   "position": "Forward",
+   "number": 16,
+   "guardianIds": [
+    "g125"
+   ],
+   "documents": "complete",
+   "school": "SD Al Azhar 30",
+   "medical": null,
+   "attendance30d": 0.96,
+   "joinedAt": "2026-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p126",
+   "name": "Nadia Hermawan",
+   "initials": "NH",
+   "sex": "F",
+   "dob": "2017-01-13",
+   "ageAtAcuan": "10 th 5 bln",
+   "ku": 10,
+   "kuIfUnderN": 12,
+   "teamId": null,
+   "position": "Guard",
+   "number": 13,
+   "guardianIds": [
+    "g126"
+   ],
+   "documents": "missing_birth_cert",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.81,
+   "joinedAt": "2027-06-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p127",
+   "name": "Kevin Firmansyah",
+   "initials": "KF",
+   "sex": "M",
+   "dob": "2012-09-14",
+   "ageAtAcuan": "14 th 9 bln",
+   "ku": 14,
+   "kuIfUnderN": 16,
+   "teamId": null,
+   "position": "Guard",
+   "number": 4,
+   "guardianIds": [
+    "g127"
+   ],
+   "documents": "complete",
+   "school": "SMP 2 Bandung",
+   "medical": null,
+   "attendance30d": 0.97,
+   "joinedAt": "2022-08-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p128",
+   "name": "Rizky Permana",
+   "initials": "RP",
+   "sex": "M",
+   "dob": "2015-08-13",
+   "ageAtAcuan": "11 th 10 bln",
+   "ku": 12,
+   "kuIfUnderN": 12,
+   "teamId": null,
+   "position": "Forward",
+   "number": 12,
+   "guardianIds": [
+    "g128"
+   ],
+   "documents": "complete",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.8,
+   "joinedAt": "2025-06-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p129",
+   "name": "Reza Siregar",
+   "initials": "RS",
+   "sex": "M",
+   "dob": "2014-03-08",
+   "ageAtAcuan": "13 th 3 bln",
+   "ku": 14,
+   "kuIfUnderN": 14,
+   "teamId": null,
+   "position": "Point Guard",
+   "number": 1,
+   "guardianIds": [
+    "g129"
+   ],
+   "documents": "missing_birth_cert",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.88,
+   "joinedAt": "2027-08-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p130",
+   "name": "Kevin Hakim",
+   "initials": "KH",
+   "sex": "M",
+   "dob": "2014-03-20",
+   "ageAtAcuan": "13 th 2 bln",
+   "ku": 14,
+   "kuIfUnderN": 14,
+   "teamId": null,
+   "position": "Shooting Guard",
+   "number": 23,
+   "guardianIds": [
+    "g130"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.88,
+   "joinedAt": "2027-09-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p131",
+   "name": "Wira Siregar",
+   "initials": "WS",
+   "sex": "M",
+   "dob": "2014-12-16",
+   "ageAtAcuan": "12 th 5 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": null,
+   "position": "Center",
+   "number": 4,
+   "guardianIds": [
+    "g131"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.83,
+   "joinedAt": "2024-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p132",
+   "name": "Dio Fauzan",
+   "initials": "DF",
+   "sex": "M",
+   "dob": "2015-12-21",
+   "ageAtAcuan": "11 th 5 bln",
+   "ku": 12,
+   "kuIfUnderN": 12,
+   "teamId": null,
+   "position": "Center",
+   "number": 14,
+   "guardianIds": [
+    "g132"
+   ],
+   "documents": "complete",
+   "school": "SD Taruna Bakti",
+   "medical": null,
+   "attendance30d": 0.91,
+   "joinedAt": "2027-07-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p133",
+   "name": "Yusuf Permana",
+   "initials": "YP",
+   "sex": "M",
+   "dob": "2017-01-27",
+   "ageAtAcuan": "10 th 4 bln",
+   "ku": 10,
+   "kuIfUnderN": 12,
+   "teamId": null,
+   "position": "Forward",
+   "number": 7,
+   "guardianIds": [
+    "g133"
+   ],
+   "documents": "missing_photo",
+   "school": "SMP Salman Al Farisi",
+   "medical": null,
+   "attendance30d": 0.8,
+   "joinedAt": "2025-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p134",
+   "name": "Fikri Anggraini",
+   "initials": "FA",
+   "sex": "M",
+   "dob": "2015-08-20",
+   "ageAtAcuan": "11 th 9 bln",
+   "ku": 12,
+   "kuIfUnderN": 12,
+   "teamId": null,
+   "position": "Small Forward",
+   "number": 21,
+   "guardianIds": [
+    "g134"
+   ],
+   "documents": "complete",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.97,
+   "joinedAt": "2022-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p135",
+   "name": "Gita Anggraini",
+   "initials": "GA",
+   "sex": "F",
+   "dob": "2017-09-15",
+   "ageAtAcuan": "9 th 8 bln",
+   "ku": 10,
+   "kuIfUnderN": 10,
+   "teamId": null,
+   "position": "Center",
+   "number": 10,
+   "guardianIds": [
+    "g135"
+   ],
+   "documents": "complete",
+   "school": "SD Al Azhar 30",
+   "medical": null,
+   "attendance30d": 0.97,
+   "joinedAt": "2027-07-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p136",
+   "name": "Zaki Suryadi",
+   "initials": "ZS",
+   "sex": "M",
+   "dob": "2018-05-12",
+   "ageAtAcuan": "9 th 1 bln",
+   "ku": 10,
+   "kuIfUnderN": 10,
+   "teamId": null,
+   "position": "Center",
+   "number": 30,
+   "guardianIds": [
+    "g136"
+   ],
+   "documents": "complete",
+   "school": "SMP Salman Al Farisi",
+   "medical": null,
+   "attendance30d": 0.77,
+   "joinedAt": "2023-01-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p137",
+   "name": "Zaki Putri",
+   "initials": "ZP",
+   "sex": "M",
+   "dob": "2013-03-30",
+   "ageAtAcuan": "14 th 2 bln",
+   "ku": 14,
+   "kuIfUnderN": 16,
+   "teamId": null,
+   "position": "Forward",
+   "number": 17,
+   "guardianIds": [
+    "g137"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.93,
+   "joinedAt": "2024-08-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p138",
+   "name": "Naufal Anggraini",
+   "initials": "NA",
+   "sex": "M",
+   "dob": "2014-01-29",
+   "ageAtAcuan": "13 th 4 bln",
+   "ku": 14,
+   "kuIfUnderN": 14,
+   "teamId": null,
+   "position": "Power Forward",
+   "number": 24,
+   "guardianIds": [
+    "g138"
+   ],
+   "documents": "missing_photo",
+   "school": "SD Al Azhar 30",
+   "medical": null,
+   "attendance30d": 0.88,
+   "joinedAt": "2022-01-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p139",
+   "name": "Ilham Suryadi",
+   "initials": "IS",
+   "sex": "M",
+   "dob": "2013-11-22",
+   "ageAtAcuan": "13 th 6 bln",
+   "ku": 14,
+   "kuIfUnderN": 14,
+   "teamId": null,
+   "position": "Power Forward",
+   "number": 16,
+   "guardianIds": [
+    "g139"
+   ],
+   "documents": "complete",
+   "school": "SD Al Azhar 30",
+   "medical": null,
+   "attendance30d": 0.88,
+   "joinedAt": "2022-06-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p140",
+   "name": "Hana Saputra",
+   "initials": "HS",
+   "sex": "F",
+   "dob": "2012-07-19",
+   "ageAtAcuan": "14 th 10 bln",
+   "ku": 14,
+   "kuIfUnderN": 16,
+   "teamId": null,
+   "position": "Shooting Guard",
+   "number": 20,
+   "guardianIds": [
+    "g140"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.83,
+   "joinedAt": "2025-04-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p141",
+   "name": "Alya Gunawan",
+   "initials": "AG",
+   "sex": "F",
+   "dob": "2014-10-10",
+   "ageAtAcuan": "12 th 8 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": null,
+   "position": "Power Forward",
+   "number": 17,
+   "guardianIds": [
+    "g141"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.75,
+   "joinedAt": "2023-05-01",
+   "status": "active",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p142",
+   "name": "Dio Kurniawan",
+   "initials": "DK",
+   "sex": "M",
+   "dob": "2014-07-07",
+   "ageAtAcuan": "12 th 11 bln",
+   "ku": 12,
+   "kuIfUnderN": 14,
+   "teamId": null,
+   "position": "Guard",
+   "number": 11,
+   "guardianIds": [
+    "g142"
+   ],
+   "documents": "complete",
+   "school": "SDN Sukajadi",
+   "medical": null,
+   "attendance30d": 0.95,
+   "joinedAt": "2023-03-01",
+   "status": "inactive",
+   "playStatus": "ok"
+  },
+  {
+   "id": "p143",
+   "name": "Zahra Fauziah",
+   "initials": "ZF",
+   "sex": "F",
+   "dob": "2019-03-21",
+   "ageAtAcuan": "8 th 2 bln",
+   "ku": 8,
+   "kuIfUnderN": 10,
+   "teamId": "t_ku8",
+   "position": "Guard",
+   "number": 8,
+   "guardianIds": [
+    "g001"
+   ],
+   "documents": "complete",
+   "school": "SMA 3 Bandung",
+   "medical": null,
+   "attendance30d": 0.86,
+   "joinedAt": "2024-05-01",
+   "status": "active",
+   "playStatus": "ok"
+  }
+ ],
+ "guardians": [
+  {
+   "id": "g001",
+   "name": "Bu Rina Marlina",
+   "phone": "0812-2233-4455",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g002",
+   "name": "Pak Hadi",
+   "phone": "0813-4411-2290",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g003",
+   "name": "Pak Dedi",
+   "phone": "0812-7781-3321",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g004",
+   "name": "Bu Yuni",
+   "phone": "0857-1209-8876",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g005",
+   "name": "Bu Wulan",
+   "phone": "0813-5532-1180",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g006",
+   "name": "Bu Sari",
+   "phone": "0857-2231-9088",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g007",
+   "name": "Bu Lia",
+   "phone": "0813-8812-0034",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g008",
+   "name": "Bu Tari",
+   "phone": "0812-6620-4471",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g009",
+   "name": "Bu Wulan Wijaya",
+   "phone": "0824-1578-2902",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g010",
+   "name": "Pak Dedi Setiawan",
+   "phone": "0843-5679-9216",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g011",
+   "name": "Bu Fitri Hermawan",
+   "phone": "0851-3498-4504",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g012",
+   "name": "Pak Agus Permana",
+   "phone": "0828-6832-4960",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g013",
+   "name": "Pak Dedi Azzahra",
+   "phone": "0848-4179-7378",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g014",
+   "name": "Pak Hendra Fauzan",
+   "phone": "0853-4487-6083",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g015",
+   "name": "Bu Tari Ramadhan",
+   "phone": "0816-3789-6442",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g016",
+   "name": "Pak Budi Ramadhan",
+   "phone": "0823-4919-2188",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g017",
+   "name": "Pak Rudi Setiawan",
+   "phone": "0814-8438-3331",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g018",
+   "name": "Pak Budi Nugraha",
+   "phone": "0812-3762-7335",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g019",
+   "name": "Pak Agus Pratama",
+   "phone": "0820-5393-5379",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g020",
+   "name": "Pak Iwan Prasetyo",
+   "phone": "0852-2561-9658",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g021",
+   "name": "Pak Budi Hermawan",
+   "phone": "0834-1900-2132",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g022",
+   "name": "Pak Budi Wijaya",
+   "phone": "0828-6908-6530",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g023",
+   "name": "Bu Rina Lestari",
+   "phone": "0815-9614-4046",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g024",
+   "name": "Bu Fitri Hermawan",
+   "phone": "0813-3144-9159",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g025",
+   "name": "Pak Rudi Gunawan",
+   "phone": "0819-3886-9533",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g026",
+   "name": "Pak Dedi Anggraini",
+   "phone": "0855-8168-6954",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g027",
+   "name": "Pak Iwan Utami",
+   "phone": "0840-9639-4151",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g028",
+   "name": "Pak Iwan Firmansyah",
+   "phone": "0836-4484-4920",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g029",
+   "name": "Pak Yanto Anggraini",
+   "phone": "0849-4238-9971",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g030",
+   "name": "Bu Fitri Suryadi",
+   "phone": "0820-4906-8380",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g031",
+   "name": "Pak Hendra Nabila",
+   "phone": "0844-5670-6204",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g032",
+   "name": "Bu Rina Aulia",
+   "phone": "0842-8329-3289",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g033",
+   "name": "Bu Maya Ramadhan",
+   "phone": "0813-3310-5011",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g034",
+   "name": "Pak Iwan Putri",
+   "phone": "0845-6904-9012",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g035",
+   "name": "Pak Yanto Prasetyo",
+   "phone": "0836-3646-2564",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g036",
+   "name": "Bu Lia Fauzan",
+   "phone": "0815-2376-4227",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g037",
+   "name": "Bu Maya Putri",
+   "phone": "0856-9651-2359",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g038",
+   "name": "Bu Ani Fauzan",
+   "phone": "0823-1934-5069",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g039",
+   "name": "Bu Yuni Aulia",
+   "phone": "0840-1902-4331",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g040",
+   "name": "Pak Rudi Hidayat",
+   "phone": "0830-6121-7239",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g041",
+   "name": "Bu Maya Pratama",
+   "phone": "0845-9275-2067",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g042",
+   "name": "Bu Wulan Setiawan",
+   "phone": "0843-7647-2202",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g043",
+   "name": "Bu Fitri Rizki",
+   "phone": "0833-6242-3954",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g044",
+   "name": "Bu Yuni Utami",
+   "phone": "0835-9240-7184",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g045",
+   "name": "Bu Sari Nugraha",
+   "phone": "0845-2563-4940",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g046",
+   "name": "Pak Budi Aulia",
+   "phone": "0833-9517-7516",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g047",
+   "name": "Pak Iwan Aulia",
+   "phone": "0811-1879-9400",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g048",
+   "name": "Bu Rina Anggraini",
+   "phone": "0858-4864-4520",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g049",
+   "name": "Pak Iwan Pratama",
+   "phone": "0850-4149-2933",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g050",
+   "name": "Pak Joko Prasetyo",
+   "phone": "0858-5639-1537",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g051",
+   "name": "Bu Yuni Wijaya",
+   "phone": "0852-7162-6379",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g052",
+   "name": "Pak Hendra Hermawan",
+   "phone": "0817-1559-6745",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g053",
+   "name": "Pak Budi Fauzan",
+   "phone": "0823-3539-9112",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g054",
+   "name": "Pak Agus Hermawan",
+   "phone": "0839-5928-6937",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g055",
+   "name": "Pak Hadi Aulia",
+   "phone": "0853-7674-3638",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g056",
+   "name": "Bu Tari Nugraha",
+   "phone": "0822-6250-7839",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g057",
+   "name": "Bu Yuni Ramadhan",
+   "phone": "0822-5994-2130",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g058",
+   "name": "Bu Wulan Setiawan",
+   "phone": "0844-1492-4708",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g059",
+   "name": "Bu Dewi Prasetyo",
+   "phone": "0835-6618-8423",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g060",
+   "name": "Bu Tari Hakim",
+   "phone": "0834-3802-1792",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g061",
+   "name": "Pak Rudi Azzahra",
+   "phone": "0840-1142-8079",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g062",
+   "name": "Pak Dedi Nabila",
+   "phone": "0826-7968-9087",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g063",
+   "name": "Bu Dewi Aulia",
+   "phone": "0846-6382-6730",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g064",
+   "name": "Pak Yanto Hidayat",
+   "phone": "0852-8164-4612",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g065",
+   "name": "Pak Agus Wijaya",
+   "phone": "0814-5632-7864",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g066",
+   "name": "Pak Iwan Hidayat",
+   "phone": "0852-1138-1051",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g067",
+   "name": "Pak Hadi Fauzan",
+   "phone": "0820-1008-6159",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g068",
+   "name": "Pak Hendra Wibowo",
+   "phone": "0814-4460-2654",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g069",
+   "name": "Pak Iwan Utami",
+   "phone": "0848-3178-9056",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g070",
+   "name": "Pak Rudi Nabila",
+   "phone": "0823-2787-9549",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g071",
+   "name": "Pak Rudi Saputra",
+   "phone": "0833-4596-9730",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g072",
+   "name": "Pak Hendra Wijaya",
+   "phone": "0849-2880-9585",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g073",
+   "name": "Pak Iwan Saputra",
+   "phone": "0811-4238-5835",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g074",
+   "name": "Bu Dewi Hidayat",
+   "phone": "0814-3275-2979",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g075",
+   "name": "Pak Hadi Lestari",
+   "phone": "0811-6996-9465",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g076",
+   "name": "Bu Lia Kurniawan",
+   "phone": "0818-8570-3221",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g077",
+   "name": "Pak Budi Wijaya",
+   "phone": "0829-9588-4852",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g078",
+   "name": "Bu Rina Nugraha",
+   "phone": "0840-4555-4455",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g079",
+   "name": "Pak Rudi Aulia",
+   "phone": "0837-2613-7798",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g080",
+   "name": "Pak Agus Prasetyo",
+   "phone": "0838-7825-2904",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g081",
+   "name": "Bu Sari Siregar",
+   "phone": "0842-4973-1498",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g082",
+   "name": "Pak Rudi Hidayat",
+   "phone": "0852-2866-4998",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g083",
+   "name": "Bu Dewi Saputra",
+   "phone": "0856-9367-3859",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g084",
+   "name": "Bu Yuni Kurniawan",
+   "phone": "0814-3127-4581",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g085",
+   "name": "Bu Lia Permana",
+   "phone": "0818-5903-3446",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g086",
+   "name": "Pak Hendra Saputra",
+   "phone": "0820-8927-4102",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g087",
+   "name": "Pak Hadi Nabila",
+   "phone": "0855-1651-8730",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g088",
+   "name": "Pak Hadi Siregar",
+   "phone": "0822-7079-9733",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g089",
+   "name": "Pak Iwan Azzahra",
+   "phone": "0848-3868-6677",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g090",
+   "name": "Bu Wulan Wijaya",
+   "phone": "0837-2824-5270",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g091",
+   "name": "Pak Rudi Azzahra",
+   "phone": "0843-1614-9105",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g092",
+   "name": "Pak Yanto Kurniawan",
+   "phone": "0849-6393-2626",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g093",
+   "name": "Pak Iwan Siregar",
+   "phone": "0850-3504-8024",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g094",
+   "name": "Pak Agus Pratama",
+   "phone": "0856-1858-2005",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g095",
+   "name": "Bu Yuni Nugraha",
+   "phone": "0834-1977-8588",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g096",
+   "name": "Bu Sari Saputra",
+   "phone": "0818-1755-7293",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g097",
+   "name": "Bu Ani Firmansyah",
+   "phone": "0831-8048-8572",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g098",
+   "name": "Pak Budi Gunawan",
+   "phone": "0825-4071-8118",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g099",
+   "name": "Bu Tari Wibowo",
+   "phone": "0844-5383-3643",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g100",
+   "name": "Pak Joko Permana",
+   "phone": "0838-2708-6843",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g101",
+   "name": "Pak Hendra Wibowo",
+   "phone": "0827-9741-7116",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g102",
+   "name": "Bu Fitri Anggraini",
+   "phone": "0828-6495-5855",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g103",
+   "name": "Bu Wulan Kurniawan",
+   "phone": "0822-4797-5346",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g104",
+   "name": "Pak Rudi Hermawan",
+   "phone": "0849-9484-4416",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g105",
+   "name": "Bu Lia Ramadhan",
+   "phone": "0818-6214-5979",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g106",
+   "name": "Bu Fitri Putri",
+   "phone": "0846-1090-8505",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g107",
+   "name": "Bu Wulan Gunawan",
+   "phone": "0832-5023-5292",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g108",
+   "name": "Pak Dedi Utami",
+   "phone": "0852-7051-7636",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g109",
+   "name": "Bu Sari Siregar",
+   "phone": "0826-3412-1547",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g110",
+   "name": "Bu Ani Fauzan",
+   "phone": "0814-6890-8670",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g111",
+   "name": "Bu Fitri Hakim",
+   "phone": "0849-5957-2765",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g112",
+   "name": "Bu Tari Santoso",
+   "phone": "0853-1449-4409",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g113",
+   "name": "Bu Maya Permana",
+   "phone": "0818-6208-1462",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g114",
+   "name": "Bu Fitri Rizki",
+   "phone": "0818-6419-9200",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g115",
+   "name": "Bu Tari Kurniawan",
+   "phone": "0831-9697-3512",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g116",
+   "name": "Bu Ani Utami",
+   "phone": "0830-4720-2370",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g117",
+   "name": "Bu Tari Utami",
+   "phone": "0855-4623-3850",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g118",
+   "name": "Bu Sari Nugraha",
+   "phone": "0858-1158-4070",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g119",
+   "name": "Bu Rina Firmansyah",
+   "phone": "0859-7427-9200",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g120",
+   "name": "Bu Sari Ramadhan",
+   "phone": "0848-7139-8472",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g121",
+   "name": "Bu Yuni Santoso",
+   "phone": "0817-7582-2817",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g122",
+   "name": "Bu Tari Hakim",
+   "phone": "0858-2559-6959",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g123",
+   "name": "Bu Lia Rizki",
+   "phone": "0852-3916-5649",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g124",
+   "name": "Bu Fitri Hakim",
+   "phone": "0821-7302-1837",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g125",
+   "name": "Bu Ani Utami",
+   "phone": "0836-5182-5488",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g126",
+   "name": "Bu Ani Hermawan",
+   "phone": "0814-7663-7601",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g127",
+   "name": "Bu Fitri Firmansyah",
+   "phone": "0859-6655-7153",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g128",
+   "name": "Bu Rina Permana",
+   "phone": "0844-6968-5264",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g129",
+   "name": "Bu Maya Siregar",
+   "phone": "0815-2965-6357",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g130",
+   "name": "Bu Dewi Hakim",
+   "phone": "0825-1122-5411",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g131",
+   "name": "Bu Sari Siregar",
+   "phone": "0824-8650-7715",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g132",
+   "name": "Bu Dewi Fauzan",
+   "phone": "0838-5506-9739",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g133",
+   "name": "Bu Maya Permana",
+   "phone": "0818-2125-8476",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g134",
+   "name": "Bu Lia Anggraini",
+   "phone": "0849-9724-2597",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g135",
+   "name": "Bu Maya Anggraini",
+   "phone": "0856-6683-4442",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g136",
+   "name": "Bu Sari Suryadi",
+   "phone": "0836-1853-6413",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g137",
+   "name": "Bu Ani Putri",
+   "phone": "0816-6501-8016",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g138",
+   "name": "Bu Sari Anggraini",
+   "phone": "0848-4684-2221",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g139",
+   "name": "Bu Ani Suryadi",
+   "phone": "0837-3477-3373",
+   "waOptIn": true,
+   "photoConsent": false
+  },
+  {
+   "id": "g140",
+   "name": "Bu Dewi Saputra",
+   "phone": "0851-2883-2580",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g141",
+   "name": "Bu Yuni Gunawan",
+   "phone": "0845-5809-7411",
+   "waOptIn": true,
+   "photoConsent": true
+  },
+  {
+   "id": "g142",
+   "name": "Bu Rina Kurniawan",
+   "phone": "0844-3620-2407",
+   "waOptIn": true,
+   "photoConsent": false
+  }
+ ],
+ "registrations": [
+  {
+   "id": "r1",
+   "child": "Zidan Ramadhan",
+   "dob": "2015-08-17",
+   "guardian": "Bu Maya",
+   "phone": "0812-9988-7766",
+   "via": "link",
+   "submittedAgo": "2 jam lalu",
+   "kuAuto": 12,
+   "medical": "Tidak ada",
+   "docs": [
+    {
+     "type": "Akta kelahiran",
+     "check": "Tgl lahir cocok",
+     "tone": "success"
+    },
+    {
+     "type": "Kartu keluarga",
+     "check": "Terbaca",
+     "tone": "success"
+    },
+    {
+     "type": "Pas foto",
+     "check": "Buram",
+     "tone": "warning"
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "child": "Alya Putri",
+   "dob": "2017-02-10",
+   "guardian": "Pak Agus",
+   "phone": "0813-2211-3344",
+   "via": "QR",
+   "submittedAgo": "5 jam lalu",
+   "kuAuto": 10,
+   "medical": "Tidak ada",
+   "docs": [
+    {
+     "type": "Akta kelahiran",
+     "check": "Tgl lahir cocok",
+     "tone": "success"
+    },
+    {
+     "type": "Kartu keluarga",
+     "check": "Terbaca",
+     "tone": "success"
+    },
+    {
+     "type": "Pas foto",
+     "check": "Jelas",
+     "tone": "success"
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "child": "M. Farhan",
+   "dob": "2013-06-01",
+   "guardian": "Bu Fitri",
+   "phone": "0857-6677-8899",
+   "via": "link",
+   "submittedAgo": "kemarin",
+   "kuAuto": 14,
+   "medical": "Alergi kacang",
+   "docs": [
+    {
+     "type": "Akta kelahiran",
+     "check": "Belum diunggah",
+     "tone": "danger"
+    },
+    {
+     "type": "Kartu keluarga",
+     "check": "Terbaca",
+     "tone": "success"
+    },
+    {
+     "type": "Pas foto",
+     "check": "Jelas",
+     "tone": "success"
+    }
+   ]
+  },
+  {
+   "id": "r4",
+   "child": "Citra Nabila",
+   "dob": "2016-11-30",
+   "guardian": "Bu Ani",
+   "phone": "0812-4545-1212",
+   "via": "link",
+   "submittedAgo": "kemarin",
+   "kuAuto": 10,
+   "medical": "Tidak ada",
+   "docs": [
+    {
+     "type": "Akta kelahiran",
+     "check": "Tgl lahir cocok",
+     "tone": "success"
+    },
+    {
+     "type": "Kartu keluarga",
+     "check": "Terbaca",
+     "tone": "success"
+    },
+    {
+     "type": "Pas foto",
+     "check": "Jelas",
+     "tone": "success"
+    }
+   ]
+  }
+ ],
+ "competitions": [
+  {
+   "id": "c_lp",
+   "name": "Liga Pelajar Bandung",
+   "kind": "Kompetisi utama",
+   "organizer": "Panitia Liga Pelajar",
+   "acuan": "2027-06-14",
+   "kus": [
+    10,
+    12,
+    14
+   ],
+   "teams": 5,
+   "status": "primary"
+  },
+  {
+   "id": "c_pw",
+   "name": "Piala Walikota",
+   "kind": "Turnamen",
+   "organizer": "Pemkot Bandung",
+   "acuan": "2027-08-02",
+   "kus": [
+    12,
+    14,
+    16
+   ],
+   "teams": 4,
+   "status": "registration"
+  },
+  {
+   "id": "c_fm",
+   "name": "Festival Mini Basket",
+   "kind": "Festival",
+   "organizer": "Komunitas",
+   "acuan": "2027-03-10",
+   "kus": [
+    8,
+    10
+   ],
+   "teams": 2,
+   "status": "done"
+  }
+ ],
+ "sessions": [
+  {
+   "id": "s1",
+   "date": "2027-10-05",
+   "start": "15.30",
+   "end": "17.00",
+   "teamId": "t_ku8",
+   "type": "training",
+   "locationId": "loc_paj",
+   "status": "scheduled"
+  },
+  {
+   "id": "s2",
+   "date": "2027-10-05",
+   "start": "16.00",
+   "end": "17.30",
+   "teamId": "t_ku12e",
+   "type": "training",
+   "locationId": "loc_paj",
+   "status": "ongoing"
+  },
+  {
+   "id": "s3",
+   "date": "2027-10-05",
+   "start": "17.30",
+   "end": "19.00",
+   "teamId": "t_ku14d",
+   "type": "training",
+   "locationId": "loc_sap",
+   "status": "scheduled"
+  },
+  {
+   "id": "s4",
+   "date": "2027-10-06",
+   "start": "15.30",
+   "end": "17.00",
+   "teamId": "t_ku8",
+   "type": "training",
+   "locationId": "loc_paj",
+   "status": "scheduled"
+  },
+  {
+   "id": "s5",
+   "date": "2027-10-06",
+   "start": "16.00",
+   "end": "17.30",
+   "teamId": "t_ku10",
+   "type": "training",
+   "locationId": "loc_paj",
+   "status": "scheduled"
+  },
+  {
+   "id": "s6",
+   "date": "2027-10-07",
+   "start": "16.00",
+   "end": "17.30",
+   "teamId": "t_ku12e",
+   "type": "training",
+   "locationId": "loc_paj",
+   "status": "scheduled"
+  },
+  {
+   "id": "s7",
+   "date": "2027-10-07",
+   "start": "17.30",
+   "end": "19.00",
+   "teamId": "t_ku14e",
+   "type": "training",
+   "locationId": "loc_sap",
+   "status": "scheduled"
+  },
+  {
+   "id": "s8",
+   "date": "2027-10-08",
+   "start": null,
+   "end": null,
+   "teamId": null,
+   "type": "holiday",
+   "title": "Libur sekolah — GOR dipakai acara sekolah",
+   "status": "holiday"
+  },
+  {
+   "id": "s9",
+   "date": "2027-10-09",
+   "start": "08.00",
+   "end": "10.00",
+   "teamId": "t_ku12e",
+   "type": "match",
+   "title": "Uji tanding vs Sky Academy",
+   "locationId": "loc_paj",
+   "status": "scheduled"
+  },
+  {
+   "id": "s10",
+   "date": "2027-10-09",
+   "start": "10.00",
+   "end": "11.30",
+   "teamId": "t_ku16e",
+   "type": "training",
+   "locationId": "loc_sap",
+   "status": "scheduled"
+  },
+  {
+   "id": "s11",
+   "date": "2027-10-10",
+   "start": "08.00",
+   "end": "09.30",
+   "teamId": "t_ku8",
+   "type": "training",
+   "locationId": "loc_paj",
+   "status": "scheduled"
+  }
+ ],
+ "rsvp": [
+  {
+   "sessionId": "s2",
+   "playerId": "p001",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s2",
+   "playerId": "p002",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s2",
+   "playerId": "p003",
+   "status": "excused",
+   "reason": "Les tambahan"
+  },
+  {
+   "sessionId": "s2",
+   "playerId": "p004",
+   "status": "sick",
+   "reason": "Flu"
+  },
+  {
+   "sessionId": "s2",
+   "playerId": "p005",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s2",
+   "playerId": "p042",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s2",
+   "playerId": "p043",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s2",
+   "playerId": "p044",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s2",
+   "playerId": "p045",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s2",
+   "playerId": "p046",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s2",
+   "playerId": "p047",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s2",
+   "playerId": "p048",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s2",
+   "playerId": "p049",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s2",
+   "playerId": "p050",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s2",
+   "playerId": "p051",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s6",
+   "playerId": "p001",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s6",
+   "playerId": "p002",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s6",
+   "playerId": "p003",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s6",
+   "playerId": "p004",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s6",
+   "playerId": "p005",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s6",
+   "playerId": "p042",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s6",
+   "playerId": "p043",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s6",
+   "playerId": "p044",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s6",
+   "playerId": "p045",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s6",
+   "playerId": "p046",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s6",
+   "playerId": "p047",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s6",
+   "playerId": "p048",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s6",
+   "playerId": "p049",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s6",
+   "playerId": "p050",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s6",
+   "playerId": "p051",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s9",
+   "playerId": "p001",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s9",
+   "playerId": "p002",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s9",
+   "playerId": "p003",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s9",
+   "playerId": "p004",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s9",
+   "playerId": "p005",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s9",
+   "playerId": "p042",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s9",
+   "playerId": "p043",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s9",
+   "playerId": "p044",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s9",
+   "playerId": "p045",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s9",
+   "playerId": "p046",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s9",
+   "playerId": "p047",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s9",
+   "playerId": "p048",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s9",
+   "playerId": "p049",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s9",
+   "playerId": "p050",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s9",
+   "playerId": "p051",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s1",
+   "playerId": "p008",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s1",
+   "playerId": "p009",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s1",
+   "playerId": "p010",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s1",
+   "playerId": "p011",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s1",
+   "playerId": "p012",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s1",
+   "playerId": "p013",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s1",
+   "playerId": "p014",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s1",
+   "playerId": "p015",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s1",
+   "playerId": "p016",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s1",
+   "playerId": "p017",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s1",
+   "playerId": "p018",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s1",
+   "playerId": "p019",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s1",
+   "playerId": "p020",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s1",
+   "playerId": "p021",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s1",
+   "playerId": "p022",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s1",
+   "playerId": "p023",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s1",
+   "playerId": "p024",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s1",
+   "playerId": "p025",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s1",
+   "playerId": "p143",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s3",
+   "playerId": "p006",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s3",
+   "playerId": "p086",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s3",
+   "playerId": "p087",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s3",
+   "playerId": "p088",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s3",
+   "playerId": "p089",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s3",
+   "playerId": "p090",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s3",
+   "playerId": "p091",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s3",
+   "playerId": "p092",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s3",
+   "playerId": "p093",
+   "status": "sick",
+   "reason": "Demam"
+  },
+  {
+   "sessionId": "s3",
+   "playerId": "p094",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s3",
+   "playerId": "p095",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s3",
+   "playerId": "p096",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s3",
+   "playerId": "p097",
+   "status": "sick",
+   "reason": "Demam"
+  },
+  {
+   "sessionId": "s3",
+   "playerId": "p098",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s3",
+   "playerId": "p099",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s3",
+   "playerId": "p100",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s4",
+   "playerId": "p008",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s4",
+   "playerId": "p009",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s4",
+   "playerId": "p010",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s4",
+   "playerId": "p011",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s4",
+   "playerId": "p012",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s4",
+   "playerId": "p013",
+   "status": "sick",
+   "reason": "Demam"
+  },
+  {
+   "sessionId": "s4",
+   "playerId": "p014",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s4",
+   "playerId": "p015",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s4",
+   "playerId": "p016",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s4",
+   "playerId": "p017",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s4",
+   "playerId": "p018",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s4",
+   "playerId": "p019",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s4",
+   "playerId": "p020",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s4",
+   "playerId": "p021",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s4",
+   "playerId": "p022",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s4",
+   "playerId": "p023",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s4",
+   "playerId": "p024",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s4",
+   "playerId": "p025",
+   "status": "excused",
+   "reason": "Acara keluarga"
+  },
+  {
+   "sessionId": "s4",
+   "playerId": "p143",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s5",
+   "playerId": "p026",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s5",
+   "playerId": "p027",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s5",
+   "playerId": "p028",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s5",
+   "playerId": "p029",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s5",
+   "playerId": "p030",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s5",
+   "playerId": "p031",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s5",
+   "playerId": "p032",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s5",
+   "playerId": "p033",
+   "status": "excused",
+   "reason": "Acara keluarga"
+  },
+  {
+   "sessionId": "s5",
+   "playerId": "p034",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s5",
+   "playerId": "p035",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s5",
+   "playerId": "p036",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s5",
+   "playerId": "p037",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s5",
+   "playerId": "p038",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s5",
+   "playerId": "p039",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s5",
+   "playerId": "p040",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s5",
+   "playerId": "p041",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s7",
+   "playerId": "p072",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s7",
+   "playerId": "p073",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s7",
+   "playerId": "p074",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s7",
+   "playerId": "p075",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s7",
+   "playerId": "p076",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s7",
+   "playerId": "p077",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s7",
+   "playerId": "p078",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s7",
+   "playerId": "p079",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s7",
+   "playerId": "p080",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s7",
+   "playerId": "p081",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s7",
+   "playerId": "p082",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s7",
+   "playerId": "p083",
+   "status": "excused",
+   "reason": "Acara keluarga"
+  },
+  {
+   "sessionId": "s7",
+   "playerId": "p084",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s7",
+   "playerId": "p085",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s10",
+   "playerId": "p007",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s10",
+   "playerId": "p101",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s10",
+   "playerId": "p102",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s10",
+   "playerId": "p103",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s10",
+   "playerId": "p104",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s10",
+   "playerId": "p105",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s10",
+   "playerId": "p106",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s10",
+   "playerId": "p107",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s10",
+   "playerId": "p108",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s10",
+   "playerId": "p109",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s10",
+   "playerId": "p110",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s10",
+   "playerId": "p111",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s11",
+   "playerId": "p008",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s11",
+   "playerId": "p009",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s11",
+   "playerId": "p010",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s11",
+   "playerId": "p011",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s11",
+   "playerId": "p012",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s11",
+   "playerId": "p013",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s11",
+   "playerId": "p014",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s11",
+   "playerId": "p015",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s11",
+   "playerId": "p016",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s11",
+   "playerId": "p017",
+   "status": "excused",
+   "reason": "Acara keluarga"
+  },
+  {
+   "sessionId": "s11",
+   "playerId": "p018",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s11",
+   "playerId": "p019",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s11",
+   "playerId": "p020",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s11",
+   "playerId": "p021",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "sessionId": "s11",
+   "playerId": "p022",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s11",
+   "playerId": "p023",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s11",
+   "playerId": "p024",
+   "status": "excused",
+   "reason": "Acara keluarga"
+  },
+  {
+   "sessionId": "s11",
+   "playerId": "p025",
+   "status": "yes",
+   "reason": null
+  },
+  {
+   "sessionId": "s11",
+   "playerId": "p143",
+   "status": "pending",
+   "reason": null
+  }
+ ],
+ "feePackages": [
+  {
+   "id": "fee_reg",
+   "name": "Iuran reguler",
+   "desc": "Latihan 2x/minggu",
+   "appliesTo": "KU8 – KU10",
+   "amount": 300000,
+   "cycle": "monthly"
+  },
+  {
+   "id": "fee_elite",
+   "name": "Iuran elite",
+   "desc": "Latihan 3x/minggu",
+   "appliesTo": "Tim Elite",
+   "amount": 450000,
+   "cycle": "monthly"
+  },
+  {
+   "id": "fee_dev",
+   "name": "Iuran development",
+   "desc": "Latihan 2x/minggu",
+   "appliesTo": "Tim Development",
+   "amount": 350000,
+   "cycle": "monthly"
+  },
+  {
+   "id": "fee_reg_once",
+   "name": "Pendaftaran",
+   "desc": "Jersey + asuransi",
+   "appliesTo": "Pemain baru",
+   "amount": 750000,
+   "cycle": "once"
+  }
+ ],
+ "discounts": [
+  {
+   "id": "d_sibling",
+   "name": "Diskon saudara",
+   "desc": "Anak ke-2 dst. potongan 15%",
+   "percent": 15,
+   "active": true
+  },
+  {
+   "id": "d_prepay",
+   "name": "Bayar 6 bulan di muka",
+   "desc": "Potongan 10%",
+   "percent": 10,
+   "active": true
+  },
+  {
+   "id": "d_scholar",
+   "name": "Beasiswa",
+   "desc": "Butuh persetujuan owner",
+   "active": true
+  }
+ ],
+ "invoices": [
+  {
+   "id": "inv001",
+   "playerId": "p001",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "pending",
+   "note": null
+  },
+  {
+   "id": "inv002",
+   "playerId": "p002",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA BCA",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv003",
+   "playerId": "p003",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "pending",
+   "note": null
+  },
+  {
+   "id": "inv004",
+   "playerId": "p004",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-04"
+  },
+  {
+   "id": "inv005",
+   "playerId": "p005",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "Tunai",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv006",
+   "playerId": "p006",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-01",
+   "status": "overdue",
+   "note": null
+  },
+  {
+   "id": "inv007",
+   "playerId": "p007",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 225000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": "Beasiswa 50%",
+   "method": "GoPay",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv008",
+   "playerId": "p008",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "Tunai",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv009",
+   "playerId": "p009",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "Tunai",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv010",
+   "playerId": "p010",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA BCA",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv011",
+   "playerId": "p011",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-03"
+  },
+  {
+   "id": "inv012",
+   "playerId": "p012",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "ShopeePay",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv013",
+   "playerId": "p013",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA BCA",
+   "paidAt": "2027-10-02"
+  },
+  {
+   "id": "inv014",
+   "playerId": "p014",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "GoPay",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv015",
+   "playerId": "p015",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv016",
+   "playerId": "p016",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv017",
+   "playerId": "p017",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv018",
+   "playerId": "p018",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA BCA",
+   "paidAt": "2027-10-03"
+  },
+  {
+   "id": "inv019",
+   "playerId": "p019",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "GoPay",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv020",
+   "playerId": "p020",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv021",
+   "playerId": "p021",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv022",
+   "playerId": "p022",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-04"
+  },
+  {
+   "id": "inv023",
+   "playerId": "p023",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "Tunai",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv024",
+   "playerId": "p024",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "GoPay",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv025",
+   "playerId": "p025",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-04"
+  },
+  {
+   "id": "inv026",
+   "playerId": "p026",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv027",
+   "playerId": "p027",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv028",
+   "playerId": "p028",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA BCA",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv029",
+   "playerId": "p029",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA Mandiri",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv030",
+   "playerId": "p030",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "GoPay",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv031",
+   "playerId": "p031",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "GoPay",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv032",
+   "playerId": "p032",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA BCA",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv033",
+   "playerId": "p033",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "Tunai",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv034",
+   "playerId": "p034",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA BCA",
+   "paidAt": "2027-10-02"
+  },
+  {
+   "id": "inv035",
+   "playerId": "p035",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "ShopeePay",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv036",
+   "playerId": "p036",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv037",
+   "playerId": "p037",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "pending",
+   "note": null
+  },
+  {
+   "id": "inv038",
+   "playerId": "p038",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv039",
+   "playerId": "p039",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "ShopeePay",
+   "paidAt": "2027-10-02"
+  },
+  {
+   "id": "inv040",
+   "playerId": "p040",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv041",
+   "playerId": "p041",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 300000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA Mandiri",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv042",
+   "playerId": "p042",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA Mandiri",
+   "paidAt": "2027-10-03"
+  },
+  {
+   "id": "inv043",
+   "playerId": "p043",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "ShopeePay",
+   "paidAt": "2027-10-02"
+  },
+  {
+   "id": "inv044",
+   "playerId": "p044",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-04"
+  },
+  {
+   "id": "inv045",
+   "playerId": "p045",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv046",
+   "playerId": "p046",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA Mandiri",
+   "paidAt": "2027-10-02"
+  },
+  {
+   "id": "inv047",
+   "playerId": "p047",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA Mandiri",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv048",
+   "playerId": "p048",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-01",
+   "status": "overdue",
+   "note": null
+  },
+  {
+   "id": "inv049",
+   "playerId": "p049",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA BCA",
+   "paidAt": "2027-10-03"
+  },
+  {
+   "id": "inv050",
+   "playerId": "p050",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA BCA",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv051",
+   "playerId": "p051",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA BCA",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv052",
+   "playerId": "p052",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv053",
+   "playerId": "p053",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "ShopeePay",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv054",
+   "playerId": "p054",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA Mandiri",
+   "paidAt": "2027-10-02"
+  },
+  {
+   "id": "inv055",
+   "playerId": "p055",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "GoPay",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv056",
+   "playerId": "p056",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA BCA",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv057",
+   "playerId": "p057",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "ShopeePay",
+   "paidAt": "2027-10-03"
+  },
+  {
+   "id": "inv058",
+   "playerId": "p058",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "ShopeePay",
+   "paidAt": "2027-10-04"
+  },
+  {
+   "id": "inv059",
+   "playerId": "p059",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "Tunai",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv060",
+   "playerId": "p060",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv061",
+   "playerId": "p061",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-01",
+   "status": "overdue",
+   "note": null
+  },
+  {
+   "id": "inv062",
+   "playerId": "p062",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "GoPay",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv063",
+   "playerId": "p063",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-02"
+  },
+  {
+   "id": "inv064",
+   "playerId": "p064",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "pending",
+   "note": null
+  },
+  {
+   "id": "inv065",
+   "playerId": "p065",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA Mandiri",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv066",
+   "playerId": "p066",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "GoPay",
+   "paidAt": "2027-10-02"
+  },
+  {
+   "id": "inv067",
+   "playerId": "p067",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-03"
+  },
+  {
+   "id": "inv068",
+   "playerId": "p068",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "Tunai",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv069",
+   "playerId": "p069",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "Tunai",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv070",
+   "playerId": "p070",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "Tunai",
+   "paidAt": "2027-10-03"
+  },
+  {
+   "id": "inv071",
+   "playerId": "p071",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "GoPay",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv072",
+   "playerId": "p072",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-01",
+   "status": "overdue",
+   "note": null
+  },
+  {
+   "id": "inv073",
+   "playerId": "p073",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-03"
+  },
+  {
+   "id": "inv074",
+   "playerId": "p074",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-02"
+  },
+  {
+   "id": "inv075",
+   "playerId": "p075",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "GoPay",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv076",
+   "playerId": "p076",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-03"
+  },
+  {
+   "id": "inv077",
+   "playerId": "p077",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "GoPay",
+   "paidAt": "2027-10-04"
+  },
+  {
+   "id": "inv078",
+   "playerId": "p078",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA Mandiri",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv079",
+   "playerId": "p079",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-01",
+   "status": "overdue",
+   "note": null
+  },
+  {
+   "id": "inv080",
+   "playerId": "p080",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv081",
+   "playerId": "p081",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-04"
+  },
+  {
+   "id": "inv082",
+   "playerId": "p082",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "GoPay",
+   "paidAt": "2027-10-04"
+  },
+  {
+   "id": "inv083",
+   "playerId": "p083",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "pending",
+   "note": null
+  },
+  {
+   "id": "inv084",
+   "playerId": "p084",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-03"
+  },
+  {
+   "id": "inv085",
+   "playerId": "p085",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "GoPay",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv086",
+   "playerId": "p086",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "ShopeePay",
+   "paidAt": "2027-10-03"
+  },
+  {
+   "id": "inv087",
+   "playerId": "p087",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "ShopeePay",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv088",
+   "playerId": "p088",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-01",
+   "status": "overdue",
+   "note": null
+  },
+  {
+   "id": "inv089",
+   "playerId": "p089",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv090",
+   "playerId": "p090",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "Tunai",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv091",
+   "playerId": "p091",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv092",
+   "playerId": "p092",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-01",
+   "status": "overdue",
+   "note": null
+  },
+  {
+   "id": "inv093",
+   "playerId": "p093",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA Mandiri",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv094",
+   "playerId": "p094",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "GoPay",
+   "paidAt": "2027-10-04"
+  },
+  {
+   "id": "inv095",
+   "playerId": "p095",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-01",
+   "status": "overdue",
+   "note": null
+  },
+  {
+   "id": "inv096",
+   "playerId": "p096",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-01",
+   "status": "overdue",
+   "note": null
+  },
+  {
+   "id": "inv097",
+   "playerId": "p097",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "GoPay",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv098",
+   "playerId": "p098",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-04"
+  },
+  {
+   "id": "inv099",
+   "playerId": "p099",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "pending",
+   "note": null
+  },
+  {
+   "id": "inv100",
+   "playerId": "p100",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv101",
+   "playerId": "p101",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA BCA",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv102",
+   "playerId": "p102",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA BCA",
+   "paidAt": "2027-10-03"
+  },
+  {
+   "id": "inv103",
+   "playerId": "p103",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-04"
+  },
+  {
+   "id": "inv104",
+   "playerId": "p104",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA BCA",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv105",
+   "playerId": "p105",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA BCA",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv106",
+   "playerId": "p106",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "Tunai",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv107",
+   "playerId": "p107",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "GoPay",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv108",
+   "playerId": "p108",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "GoPay",
+   "paidAt": "2027-10-02"
+  },
+  {
+   "id": "inv109",
+   "playerId": "p109",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-04"
+  },
+  {
+   "id": "inv110",
+   "playerId": "p110",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA Mandiri",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv111",
+   "playerId": "p111",
+   "period": "2027-10",
+   "packageId": "fee_elite",
+   "amount": 450000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv112",
+   "playerId": "p112",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA Mandiri",
+   "paidAt": "2027-10-04"
+  },
+  {
+   "id": "inv113",
+   "playerId": "p113",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv114",
+   "playerId": "p114",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "ShopeePay",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv115",
+   "playerId": "p115",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-03"
+  },
+  {
+   "id": "inv116",
+   "playerId": "p116",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-04"
+  },
+  {
+   "id": "inv117",
+   "playerId": "p117",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "GoPay",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv118",
+   "playerId": "p118",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv119",
+   "playerId": "p119",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-02"
+  },
+  {
+   "id": "inv120",
+   "playerId": "p120",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "ShopeePay",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv121",
+   "playerId": "p121",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-04"
+  },
+  {
+   "id": "inv122",
+   "playerId": "p122",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA BCA",
+   "paidAt": "2027-10-02"
+  },
+  {
+   "id": "inv123",
+   "playerId": "p123",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA BCA",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv124",
+   "playerId": "p124",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA Mandiri",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv125",
+   "playerId": "p125",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-01",
+   "status": "overdue",
+   "note": null
+  },
+  {
+   "id": "inv126",
+   "playerId": "p126",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-01",
+   "status": "overdue",
+   "note": null
+  },
+  {
+   "id": "inv127",
+   "playerId": "p127",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "GoPay",
+   "paidAt": "2027-10-03"
+  },
+  {
+   "id": "inv128",
+   "playerId": "p128",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA Mandiri",
+   "paidAt": "2027-10-02"
+  },
+  {
+   "id": "inv129",
+   "playerId": "p129",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA BCA",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv130",
+   "playerId": "p130",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "GoPay",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv131",
+   "playerId": "p131",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "Tunai",
+   "paidAt": "2027-10-04"
+  },
+  {
+   "id": "inv132",
+   "playerId": "p132",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-01",
+   "status": "overdue",
+   "note": null
+  },
+  {
+   "id": "inv133",
+   "playerId": "p133",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "ShopeePay",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv134",
+   "playerId": "p134",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv135",
+   "playerId": "p135",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "ShopeePay",
+   "paidAt": "2027-10-02"
+  },
+  {
+   "id": "inv136",
+   "playerId": "p136",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "QRIS",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv137",
+   "playerId": "p137",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "VA Mandiri",
+   "paidAt": "2027-10-01"
+  },
+  {
+   "id": "inv138",
+   "playerId": "p138",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "pending",
+   "note": null
+  },
+  {
+   "id": "inv139",
+   "playerId": "p139",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "Tunai",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv140",
+   "playerId": "p140",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "GoPay",
+   "paidAt": "2027-10-04"
+  },
+  {
+   "id": "inv141",
+   "playerId": "p141",
+   "period": "2027-10",
+   "packageId": "fee_dev",
+   "amount": 350000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": null,
+   "method": "ShopeePay",
+   "paidAt": "2027-10-05"
+  },
+  {
+   "id": "inv142",
+   "playerId": "p143",
+   "period": "2027-10",
+   "packageId": "fee_reg",
+   "amount": 255000,
+   "due": "2027-10-10",
+   "status": "paid",
+   "note": "Diskon saudara 15%",
+   "method": "QRIS",
+   "paidAt": "2027-10-01"
+  }
+ ],
+ "paymentHistory": [
+  {
+   "id": "h1",
+   "playerId": "p143",
+   "label": "Iuran Okt",
+   "date": "2027-10-01",
+   "method": "QRIS",
+   "amount": 255000
+  },
+  {
+   "id": "h2",
+   "playerId": "p001",
+   "label": "Iuran Sep",
+   "date": "2027-09-05",
+   "method": "VA BCA",
+   "amount": 450000
+  },
+  {
+   "id": "h3",
+   "playerId": "p143",
+   "label": "Iuran Sep",
+   "date": "2027-09-05",
+   "method": "QRIS",
+   "amount": 255000
+  },
+  {
+   "id": "h4",
+   "playerId": "p001",
+   "label": "Iuran Agu",
+   "date": "2027-08-03",
+   "method": "GoPay",
+   "amount": 450000
+  }
+ ],
+ "payouts": [
+  {
+   "id": "po1",
+   "date": "2027-10-08",
+   "tx": 18,
+   "gross": 6350000,
+   "midtransFee": 63500,
+   "platformFee": 45000,
+   "net": 6241500,
+   "status": "scheduled",
+   "scheme": "split"
+  },
+  {
+   "id": "po2",
+   "date": "2027-10-01",
+   "tx": 38,
+   "gross": 12950000,
+   "midtransFee": 129500,
+   "platformFee": 95000,
+   "net": 12725500,
+   "status": "paid",
+   "scheme": "split"
+  },
+  {
+   "id": "po3",
+   "date": "2027-09-24",
+   "tx": 12,
+   "gross": 4200000,
+   "midtransFee": 42000,
+   "platformFee": 30000,
+   "net": 4128000,
+   "status": "paid",
+   "scheme": "split"
+  },
+  {
+   "id": "po4",
+   "date": "2027-09-17",
+   "tx": 9,
+   "gross": 3150000,
+   "midtransFee": 31500,
+   "platformFee": 22500,
+   "net": 3096000,
+   "status": "paid",
+   "scheme": "iris"
+  },
+  {
+   "id": "po5",
+   "date": "2027-09-10",
+   "tx": 41,
+   "gross": 14300000,
+   "midtransFee": 143000,
+   "platformFee": 102500,
+   "net": 14054500,
+   "status": "paid",
+   "scheme": "split"
+  }
+ ],
+ "approvals": [
+  {
+   "id": "ap1",
+   "type": "bank_change",
+   "title": "Ganti rekening penerimaan",
+   "by": "Dewi Lestari (Admin)",
+   "ago": "2 jam lalu",
+   "status": "pending",
+   "from": {
+    "bank": "BCA",
+    "last4": "4821",
+    "holder": "Belajar Basket Akademi"
+   },
+   "to": {
+    "bank": "Mandiri",
+    "last4": "1907",
+    "holder": "Belajar Basket Akademi",
+    "nameMatch": true
+   },
+   "reason": "Rekening BCA akan ditutup akhir bulan; klub memindahkan operasional ke Mandiri."
+  },
+  {
+   "id": "ap2",
+   "type": "play_down",
+   "title": "Play-down KU: Kayla Maharani",
+   "playerId": "p002",
+   "toTeamId": "t_ku10",
+   "by": "Coach Andi",
+   "ago": "kemarin",
+   "status": "pending",
+   "detail": "Dari KU12 Elite ke KU10 Development untuk sesi latihan saja (cedera ringan, adaptasi).",
+   "reason": "Pemulihan cedera pergelangan kaki."
+  },
+  {
+   "id": "ap3",
+   "type": "scholarship",
+   "title": "Beasiswa 50%: Arka Wijaya",
+   "playerId": "p072",
+   "by": "Dewi Lestari (Admin)",
+   "ago": "2 hari lalu",
+   "status": "pending",
+   "detail": "Potongan 50% iuran elite (Rp225.000/bulan) selama Musim 2027.",
+   "reason": "Prestasi: MVP Festival Mini Basket; kondisi ekonomi keluarga."
+  }
+ ],
+ "skillAspects": [
+  "Dribbling",
+  "Shooting",
+  "Passing",
+  "Defense",
+  "Rebound",
+  "Sikap & disiplin"
+ ],
+ "assessments": [
+  {
+   "playerId": "p001",
+   "period": "2027-09",
+   "coachId": "u_andi",
+   "shared": true,
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 5
+   },
+   "prev": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 5
+   },
+   "note": "Keputusan saat fast break makin baik. Fokus berikutnya: tangan kiri saat layup."
+  },
+  {
+   "playerId": "p001",
+   "period": "2027-08",
+   "coachId": "u_andi",
+   "shared": true,
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 5
+   },
+   "prev": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 2,
+    "Sikap & disiplin": 5
+   },
+   "note": "Kontrol bola saat ditekan sudah lebih tenang. Terus latih tembakan dari sayap."
+  },
+  {
+   "playerId": "p001",
+   "period": "2027-07",
+   "coachId": "u_andi",
+   "shared": true,
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 2,
+    "Sikap & disiplin": 5
+   },
+   "prev": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 2,
+    "Defense": 3,
+    "Rebound": 2,
+    "Sikap & disiplin": 4
+   },
+   "note": "Semangat dan disiplin sangat baik. Perlu lebih berani berebut rebound."
+  }
+ ],
+ "announcements": [
+  {
+   "id": "an1",
+   "title": "Jadwal uji tanding KU12",
+   "teamIds": [
+    "t_ku12e",
+    "t_ku12d"
+   ],
+   "body": "Uji tanding vs Sky Academy, Sabtu 9 Okt pukul 08.00 di GOR Pajajaran. Kumpul 07.30.",
+   "audience": "Tim KU12",
+   "date": "2027-10-03",
+   "read": 28,
+   "total": 31,
+   "by": "Coach Andi"
+  },
+  {
+   "id": "an2",
+   "title": "Pembayaran iuran Oktober",
+   "teamIds": null,
+   "body": "Iuran Oktober sudah terbit. Bayar lewat aplikasi dengan QRIS, Virtual Account, atau e-wallet paling lambat 10 Okt.",
+   "audience": "Semua",
+   "date": "2027-10-01",
+   "read": 131,
+   "total": 142,
+   "by": "Admin"
+  },
+  {
+   "id": "an3",
+   "title": "Foto kegiatan festival",
+   "teamIds": null,
+   "body": "Foto Festival Mini Basket sudah tersedia di galeri klub. Terima kasih sudah hadir.",
+   "audience": "Semua",
+   "date": "2027-09-25",
+   "read": 120,
+   "total": 142,
+   "by": "Admin"
+  }
+ ],
+ "importPreview": {
+  "file": "data_pemain_BBA_2027.xlsx",
+  "rows": 148,
+  "columnsMatched": 9,
+  "ready": 139,
+  "fix": 6,
+  "duplicate": 3,
+  "sample": [
+   {
+    "row": 12,
+    "name": "Ahmad Fauzan",
+    "dob": "03-02-2015",
+    "ku": "KU12",
+    "status": "ready"
+   },
+   {
+    "row": 13,
+    "name": "Kayla Maharani",
+    "dob": "14-09-2015",
+    "ku": "KU12",
+    "status": "ready"
+   },
+   {
+    "row": 27,
+    "name": "Raka Pratama",
+    "dob": "",
+    "ku": "",
+    "status": "fix",
+    "issue": "Tgl lahir kosong"
+   },
+   {
+    "row": 41,
+    "name": "Nadia Azzahra",
+    "dob": "31-02-2016",
+    "ku": "",
+    "status": "fix",
+    "issue": "Format tanggal salah"
+   },
+   {
+    "row": 58,
+    "name": "Fikri Hakim",
+    "dob": "22-05-2014",
+    "ku": "KU14",
+    "status": "duplicate",
+    "issue": "Duplikat baris 9"
+   }
+  ]
+ },
+ "demoUsers": {
+  "owner": "u_owner",
+  "admin": "u_admin",
+  "coach": "u_andi",
+  "parent": {
+   "guardianId": "g001",
+   "name": "Bu Rina Marlina",
+   "children": [
+    "p001",
+    "p143"
+   ]
+  }
+ }
+}

@@ -1,0 +1,308 @@
+export type Role = "owner" | "admin" | "coach" | "parent";
+export type KuRule = "MAX_N" | "UNDER_N";
+export type Ku = 8 | 10 | 12 | 14 | 16 | "lulus";
+export type Tone = "success" | "warning" | "danger" | "info";
+
+export interface Meta {
+  today: string;
+  acuanUtama: string;
+  kuRule: KuRule;
+  note: string;
+}
+export interface Location {
+  id: string;
+  name: string;
+  address: string;
+  courts: number;
+  inactive?: boolean;
+}
+export interface BankAccount {
+  bank: string;
+  last4: string;
+  holder: string;
+  /** none: klub baru yang belum mengisi rekening (state kosong). */
+  status: "verified" | "pending" | "none";
+}
+export interface Club {
+  id: string;
+  name: string;
+  sport: string;
+  city: string;
+  founded: number;
+  plan: { name: string; price: number; maxAthletes: number; maxCoaches: number; renewsAt: string };
+  bankAccount: BankAccount;
+  locations: Location[];
+  season: { id: string; name: string; start: string; end: string };
+}
+export interface Staff {
+  id: string;
+  name: string;
+  initials: string;
+  role: "owner" | "admin" | "coach";
+  phone: string;
+  status: "active" | "invited" | "expired" | "inactive";
+}
+export interface Team {
+  id: string;
+  name: string;
+  ku: number;
+  level: string;
+  coachId: string;
+  quota: number;
+  fee: string;
+  slots: string[];
+  locationId: string;
+}
+/** KU, usia, dan status play-up sengaja tidak disimpan: selalu dihitung (lib/ku.ts). */
+export interface Player {
+  id: string;
+  name: string;
+  initials: string;
+  sex: "M" | "F";
+  dob: string;
+  teamId: string | null;
+  position: string;
+  number: number;
+  guardianIds: string[];
+  documents: "complete" | "missing_birth_cert" | "missing_photo";
+  school: string;
+  medical: string | null;
+  /** null: pemain baru, belum punya riwayat kehadiran. */
+  attendance30d: number | null;
+  joinedAt: string;
+  status: "active" | "inactive";
+  /** Izin latihan di tim KU lebih muda (disetujui owner). */
+  playDownTeamId?: string;
+  /** Potongan beasiswa (%) untuk tagihan berikutnya. */
+  scholarship?: number;
+}
+export interface Guardian {
+  id: string;
+  name: string;
+  phone: string;
+  waOptIn: boolean;
+  photoConsent: boolean;
+}
+export interface Registration {
+  id: string;
+  child: string;
+  dob: string;
+  guardian: string;
+  phone: string;
+  via: string;
+  submittedAgo: string;
+  medical: string;
+  status: "pending" | "revision" | "approved" | "rejected";
+  /** Diisi bila didaftarkan orang tua yang sudah punya akun. */
+  guardianId?: string;
+  sex?: "M" | "F";
+  school?: string;
+  note?: string;
+  docs: { type: string; check: string; tone: Tone }[];
+}
+export interface Competition {
+  id: string;
+  name: string;
+  kind: string;
+  organizer: string;
+  acuan: string;
+  kus: number[];
+  teams: number;
+  status: "primary" | "registration" | "done";
+}
+export interface Session {
+  id: string;
+  date: string;
+  start: string | null;
+  end: string | null;
+  teamId: string | null;
+  type: "training" | "match" | "holiday";
+  title?: string;
+  locationId?: string;
+  status: "scheduled" | "ongoing" | "done" | "cancelled" | "holiday";
+}
+export interface Rsvp {
+  sessionId: string;
+  playerId: string;
+  status: "yes" | "excused" | "sick" | "pending";
+  reason: string | null;
+}
+export interface FeePackage {
+  id: string;
+  name: string;
+  desc: string;
+  appliesTo: string;
+  amount: number;
+  cycle: "monthly" | "once";
+}
+export interface Discount {
+  id: string;
+  name: string;
+  desc: string;
+  percent?: number;
+  active: boolean;
+}
+export interface Invoice {
+  id: string;
+  playerId: string;
+  period: string;
+  packageId: string;
+  amount: number;
+  due: string;
+  status: "paid" | "pending" | "overdue";
+  note: string | null;
+  method?: string;
+  paidAt?: string;
+  /** Tanggal pengingat manual terakhir (maks. 1x per hari). */
+  remindedAt?: string;
+}
+export interface Payment {
+  id: string;
+  playerId: string;
+  label: string;
+  date: string;
+  method: string;
+  amount: number;
+}
+export interface Payout {
+  id: string;
+  date: string;
+  tx: number;
+  gross: number;
+  midtransFee: number;
+  platformFee: number;
+  net: number;
+  status: "scheduled" | "processing" | "paid" | "held" | "failed";
+  scheme: "split" | "iris";
+  heldReason?: string;
+}
+export interface Approval {
+  id: string;
+  type: "bank_change" | "play_down" | "scholarship" | "data_deletion";
+  title: string;
+  by: string;
+  ago: string;
+  status: "pending" | "approved" | "rejected";
+  reason: string;
+  detail?: string;
+  playerId?: string;
+  toTeamId?: string;
+  rejectReason?: string;
+  from?: { bank: string; last4: string; holder: string };
+  to?: { bank: string; last4: string; holder: string; nameMatch: boolean };
+}
+export interface Assessment {
+  playerId: string;
+  period: string;
+  coachId: string;
+  shared: boolean;
+  scores: Record<string, number>;
+  prev: Record<string, number>;
+  note: string;
+}
+export interface Announcement {
+  id: string;
+  title: string;
+  body: string;
+  /** null: semua orang tua. */
+  teamIds: string[] | null;
+  /** Diisi bila hanya untuk orang tua tertentu. */
+  guardianIds?: string[];
+  scheduledFor?: string;
+  audience: string;
+  date: string;
+  read: number;
+  total: number;
+  by: string;
+}
+
+export interface ImportRow {
+  row: number;
+  name: string;
+  dob: string;
+  status: "ready" | "fix" | "duplicate";
+  issue?: string;
+}
+export interface ImportPreview {
+  file: string;
+  rows: number;
+  columnsMatched: number;
+  ready: number;
+  fix: number;
+  duplicate: number;
+  sample: ImportRow[];
+}
+
+/** Data klub yang berasal dari mock/seed.json. */
+export interface SeedData {
+  _meta: Meta;
+  club: Club;
+  staff: Staff[];
+  teams: Team[];
+  players: Player[];
+  guardians: Guardian[];
+  registrations: Registration[];
+  competitions: Competition[];
+  sessions: Session[];
+  rsvp: Rsvp[];
+  feePackages: FeePackage[];
+  discounts: Discount[];
+  invoices: Invoice[];
+  paymentHistory: Payment[];
+  payouts: Payout[];
+  approvals: Approval[];
+  importPreview: ImportPreview;
+  skillAspects: string[];
+  assessments: Assessment[];
+  announcements: Announcement[];
+  demoUsers: {
+    owner: string;
+    admin: string;
+    coach: string;
+    parent: { guardianId: string; name: string; children: string[] };
+  };
+}
+
+export interface Attendance {
+  sessionId: string;
+  playerId: string;
+  status: "H" | "I" | "S" | "A";
+  syncedAt: string | null;
+}
+export type WaKind = "otp" | "invite" | "reminder" | "announcement" | "receipt" | "info";
+export interface WaMessage {
+  id: string;
+  to: string;
+  toName: string;
+  text: string;
+  at: string;
+  kind: WaKind;
+  read: boolean;
+}
+export interface AuditEntry {
+  at: string;
+  actor: string;
+  action: string;
+  target: string;
+}
+
+export interface Notification {
+  id: string;
+  role: Role;
+  text: string;
+  href: string;
+  at: string;
+  read: boolean;
+}
+/** Transaksi yang dibayar selama demo, untuk rincian penyaluran. */
+export interface PayoutTx {
+  payoutId: string;
+  playerId: string;
+  method: string;
+  gross: number;
+}
+export interface BillingSettings {
+  issueDay: string;
+  dueDay: string;
+  reminders: string;
+}

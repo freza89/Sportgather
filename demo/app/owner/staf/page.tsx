@@ -1,0 +1,101 @@
+"use client";
+import { ShieldCheck } from "lucide-react";
+import { useState } from "react";
+import { PageHeader } from "@/components/shell/desktop-shell";
+import { Button } from "@/components/ui/button";
+import { Avatar, Badge, Card, EmptyState, Note } from "@/components/ui/display";
+import { MoreMenu } from "@/components/ui/extra";
+import { Input, Select } from "@/components/ui/form";
+import { Dialog } from "@/components/ui/overlay";
+import { Table } from "@/components/ui/table";
+import type { BadgeDef } from "@/lib/badges";
+import { timPendek } from "@/lib/format";
+import { useServerAction } from "@/lib/use-server-action";
+import { formatWa, wajib, waError } from "@/lib/validasi";
+import { inviteStaff, resendInvite, updateStaff } from "@/store/actions/club";
+import { toast } from "@/store/toast";
+import type { Staff } from "@/store/types";
+import { useView } from "@/store/view";
+
+const ROLE: Record<Staff["role"], BadgeDef> = { owner: ["brand", "Owner"], admin: ["green", "Admin"], coach: ["neutral", "Pelatih"] };
+const STATUS: Record<Staff["status"], BadgeDef> = { active: ["success", "Aktif"], invited: ["warning", "Undangan terkirim"], expired: ["neutral", "Undangan kedaluwarsa"], inactive: ["neutral", "Nonaktif"] };
+const ACCESS = [
+  ["Owner", "Semua akses, termasuk rekening, persetujuan, dan langganan"],
+  ["Admin", "Pemain, tim, jadwal, tagihan, pengumuman, laporan"],
+  ["Pelatih", "Tim sendiri: absensi, penilaian skill, info ke orang tua"],
+];
+
+function InviteDialog({ onClose }: { onClose: () => void }) {
+  const v = useView();
+  const [f, setF] = useState({ name: "", phone: "", role: "coach" as "admin" | "coach", teamId: "" });
+  const [touched, setTouched] = useState(false);
+  const { loading, run } = useServerAction();
+  const dup = v.staff.some((u) => u.phone === formatWa(f.phone));
+  const err = { name: wajib(f.name, "Nama"), phone: waError(f.phone) ?? (dup ? "Nomor ini sudah terdaftar sebagai staf" : undefined), team: f.role === "coach" && !f.teamId ? "Pelatih wajib punya tim" : undefined };
+  const team = v.team(f.teamId);
+  const submit = () => {
+    setTouched(true);
+    if (Object.values(err).some(Boolean)) return;
+    const phone = formatWa(f.phone);
+    void run(() => {
+      inviteStaff({ name: f.name.trim(), phone, role: f.role, teamId: f.role === "coach" ? f.teamId : undefined });
+      toast(`Undangan terkirim ke ${phone}`);
+      onClose();
+    });
+  };
+  return (
+    <Dialog open onOpenChange={(o) => !o && onClose()} title="Undang staf" desc="Undangan dikirim lewat WhatsApp dan berlaku 7 hari." footer={<><Button variant="secondary" onClick={onClose}>Batal</Button><Button loading={loading} onClick={submit}>Kirim undangan</Button></>}>
+      <div className="flex flex-col gap-4">
+        <Input label="Nama" value={f.name} error={touched ? err.name : undefined} onChange={(e) => setF({ ...f, name: e.target.value })} />
+        <Input label="Nomor WhatsApp" inputMode="tel" placeholder="0812-3456-7890" value={f.phone} error={touched ? err.phone : undefined} onChange={(e) => setF({ ...f, phone: e.target.value })} />
+        <Select label="Peran" value={f.role} onChange={(e) => setF({ ...f, role: e.target.value as typeof f.role })}><option value="coach">Pelatih</option><option value="admin">Admin</option></Select>
+        {f.role === "coach" && (
+          <Select label="Tim" value={f.teamId} error={touched ? err.team : undefined} hint={team ? `Menggantikan ${v.staffer(team.coachId)?.name} sebagai pelatih kepala` : undefined} onChange={(e) => setF({ ...f, teamId: e.target.value })}>
+            <option value="">Pilih tim</option>{v.teams.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+          </Select>
+        )}
+      </div>
+    </Dialog>
+  );
+}
+
+export default function StafPage() {
+  const v = useView();
+  const [open, setOpen] = useState(false);
+  const { run } = useServerAction();
+  const lastOwner = v.staff.filter((u) => u.role === "owner" && u.status === "active").length === 1;
+  const act = (fn: () => void, msg: string) => () => void run(() => { fn(); toast(msg); });
+  const menu = (u: Staff) => {
+    const waiting = u.status === "invited" || u.status === "expired";
+    const teams = v.teams.filter((t) => t.coachId === u.id);
+    return [
+      ...(u.role === "owner" ? [] : [{ label: u.role === "admin" ? "Ubah jadi pelatih" : teams.length ? "Ubah jadi admin (masih punya tim)" : "Ubah jadi admin", disabled: u.role === "coach" && teams.length > 0, onSelect: act(() => updateStaff(u.id, { role: u.role === "admin" ? "coach" : "admin" }), "Peran diubah") }]),
+      ...(waiting ? [{ label: "Kirim ulang undangan", onSelect: act(() => resendInvite(u.id), `Undangan terkirim ke ${u.phone}`) }] : []),
+      ...(u.status === "invited" ? [{ label: "Simulasikan kedaluwarsa", onSelect: act(() => updateStaff(u.id, { status: "expired" }), "Undangan kedaluwarsa") }] : []),
+      ...(waiting ? [] : [{ label: u.role === "owner" && lastOwner ? "Nonaktifkan (owner terakhir)" : u.status === "inactive" ? "Aktifkan lagi" : "Nonaktifkan", danger: u.status === "active", disabled: u.role === "owner" && lastOwner, onSelect: act(() => updateStaff(u.id, { status: u.status === "inactive" ? "active" : "inactive" }), u.status === "inactive" ? "Staf aktif lagi" : "Staf dinonaktifkan") }]),
+    ];
+  };
+  return (
+    <>
+      <PageHeader title="Staf & peran" sub={`${v.staff.length} staf · undangan dikirim lewat WhatsApp`}><Button onClick={() => setOpen(true)}>Undang staf</Button></PageHeader>
+      <div className="flex items-start gap-6">
+        <div className="flex min-w-0 flex-1 flex-col gap-4">
+          <Table caption="Daftar staf" rows={v.staff} rowKey={(u) => u.id} columns={[
+            { key: "n", header: "Nama", cell: (u) => <span className="flex items-center gap-2.5"><Avatar initials={u.initials} /><span><span className="t-medium block">{u.name}</span><span className="t-caption text-ink-2">{u.phone}</span></span></span> },
+            { key: "r", header: "Peran", cell: (u) => <Badge tone={ROLE[u.role][0]}>{ROLE[u.role][1]}</Badge> },
+            { key: "t", header: "Tim", cell: (u) => u.role === "coach" ? v.teams.filter((t) => t.coachId === u.id).map((t) => timPendek(t.name)).join(" · ") || "Belum ada tim" : "Semua" },
+            { key: "s", header: "Status", cell: (u) => <Badge tone={STATUS[u.status][0]}>{STATUS[u.status][1]}</Badge> },
+            { key: "a", header: <span className="sr-only">Aksi</span>, width: 56, cell: (u) => <MoreMenu label={`Aksi untuk ${u.name}`} items={menu(u)} /> },
+          ]} />
+          {v.staff.length === 1 && <Card><EmptyState title="Baru Anda sendiri di sini" desc="Undang admin dan pelatih agar pekerjaan klub terbagi."><Button onClick={() => setOpen(true)}>Undang staf</Button></EmptyState></Card>}
+        </div>
+        <Card className="flex w-[380px] shrink-0 flex-col gap-3">
+          <h2 className="t-h3">Hak akses per peran</h2>
+          {ACCESS.map(([r, d]) => <div key={r} className="rounded-control bg-canvas px-3 py-2.5"><p className="t-medium">{r}</p><p className="t-caption text-ink-2">{d}</p></div>)}
+          <Note icon={ShieldCheck}>Dokumen usia anak hanya bisa dibuka owner & admin; setiap akses tercatat di audit log.</Note>
+        </Card>
+      </div>
+      {open && <InviteDialog onClose={() => setOpen(false)} />}
+    </>
+  );
+}

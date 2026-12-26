@@ -1,0 +1,60 @@
+# Data demo — `mock/seed.json`
+
+Dibuat oleh `scripts/generate_seed.py` (deterministik, seed 2027). Jalankan ulang bila ingin mengubah data: `python3 scripts/generate_seed.py`.
+Semua nama dan angka fiktif.
+
+## Isi
+| Key | Isi |
+|---|---|
+| `_meta` | `today` (2027-10-05), `acuanUtama` (2027-06-14), `kuRule` (`MAX_N`) |
+| `club` | profil klub, paket langganan, rekening (tersamar), lokasi, musim |
+| `staff[]` | owner, admin, 4 pelatih (`role`: owner/admin/coach, `status`: active/invited) |
+| `teams[]` | 7 tim: `ku`, `level`, `coachId`, `quota`, `fee` (id paket), `slots`, `locationId` |
+| `players[]` | 143 (142 aktif + 1 nonaktif): `dob`, `ageAtAcuan`, `ku`, `kuIfUnderN`, `teamId`, `playStatus` (ok / play_up_from_KUx / play_down), `documents` (complete / missing_birth_cert / missing_photo), `medical`, `attendance30d`, `guardianIds` |
+| `guardians[]` | orang tua: `phone`, `waOptIn`, `photoConsent`. `g001` = Bu Rina (2 anak) |
+| `registrations[]` | 4 pendaftar menunggu verifikasi + hasil cek dokumen |
+| `competitions[]` | 3 kompetisi, `status`: primary / registration / done |
+| `sessions[]` | jadwal 4–10 Okt 2027: `type` training / match / holiday, `status` |
+| `rsvp[]` | RSVP semua sesi: `status` yes / excused / sick / pending, `reason` |
+| `feePackages[]`, `discounts[]` | paket iuran & diskon |
+| `invoices[]` | 142 tagihan Okt 2027: `status` paid / pending / overdue, `method`, `note` (diskon/beasiswa) |
+| `paymentHistory[]` | riwayat bayar keluarga Bu Rina |
+| `payouts[]` | 5 penyaluran: `gross`, `midtransFee`, `platformFee`, `net`, `status` scheduled/paid, `scheme` split/iris |
+| `approvals[]` | 3 permintaan: bank_change, play_down, scholarship |
+| `skillAspects[]`, `assessments[]` | aspek & penilaian Ahmad (Jul–Sep 2027, shared) |
+| `announcements[]` | riwayat pengumuman |
+| `importPreview` | hasil tinjauan impor Excel (AD-01) |
+| `demoUsers` | id pengguna untuk tiap peran |
+
+## Store (Zustand) — yang perlu ditambahkan di runtime
+- `role`: owner | admin | coach | parent
+- `activeChildId` (orang tua)
+- `attendance[]`: `{ sessionId, playerId, status: H|I|S|A, syncedAt|null }`
+- `waInbox[]`: `{ id, to, toName, text, at, kind: otp|invite|reminder|announcement|receipt|info }`
+- `offlineMode: boolean`, `emptyStateDemo: boolean`, `pendingSync[]`
+- `auditLog[]`: `{ at, actor, action, target }` (akses dokumen, ekspor, keputusan persetujuan)
+- `actions`: `rsvp()`, `saveAttendance()`, `payInvoice(id, method)`, `recordCash()`, `sendReminder()`, `approve(id)`, `reject(id, reason)`, `inviteStaff()`, `createSession()`, `markHoliday()`, `sendAnnouncement()`, `saveAssessment()`, `setKuRule(rule)`, `approveRegistration()`, `resetDemo()`
+
+## Aturan turunan
+**KU (kelompok umur)** — dihitung dari tanggal lahir dan tanggal acuan kompetisi utama:
+```ts
+age = usia penuh (tahun) pada tanggal acuan
+MAX_N:   KU = bilangan genap terkecil N dengan age <= N
+UNDER_N: KU = bilangan genap terkecil N dengan age <  N
+KU dibatasi 8..16 (di bawah 8 → KU8; di atas 16 → "Lulus akademi")
+```
+`playStatus`: tim.ku > pemain.ku → play-up; tim.ku < pemain.ku → play-down (butuh persetujuan owner).
+Mengganti aturan dari `MAX_N` ke `UNDER_N` mengubah KU **75 pemain aktif**, 4 di antaranya "Lulus akademi" (pakai angka ini untuk pratinjau di AD-02, tapi hitung dari data).
+
+**Statistik**
+- Pemain aktif = players.status == active
+- Kehadiran 30 hari = rata-rata `attendance30d` pemain aktif (format %), diperbarui ringan saat absensi disimpan
+- Iuran terbayar % = jumlah Rp tagihan paid / total Rp tagihan periode berjalan
+- Terlambat = invoices.status == overdue (jumlah & Rp)
+- Pemain per KU = hitung `ku` pemain aktif
+- Penyaluran menunggu = payout `scheduled`; setiap pembayaran online demo menambah `tx +1`, `gross +amount`, `midtransFee +1%`, `platformFee +2.500`, `net` dihitung ulang
+
+**Format**
+- Uang: `Intl.NumberFormat('id-ID')` → `Rp450.000`; ringkas `Rp44,1 jt`
+- Tanggal: `Kam, 7 Okt 2027`; waktu `16.00`
+- Nomor rekening/WA tersamar: `•••• 4821`, `0812-••••-4455`

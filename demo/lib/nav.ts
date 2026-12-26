@@ -1,0 +1,67 @@
+import {
+  ArrowLeftRight, BarChart3, Calendar, CheckSquare, ClipboardCheck, CreditCard, Home, Layers, Megaphone,
+  MessageSquare, ShieldCheck, SlidersHorizontal, Star, Trophy, User, Users, Volume2, Wallet, Crown,
+  type LucideIcon,
+} from "lucide-react";
+import type { Role } from "@/store/types";
+
+export interface NavEntry {
+  label: string;
+  href: string;
+  icon: LucideIcon;
+  /** Awalan rute yang juga menandai menu ini aktif. */
+  match?: string;
+}
+
+export const ROLE_META: Record<Role, { label: string; home: string; icon: LucideIcon; desc: string; enter: string }> = {
+  owner: { label: "Owner", home: "/owner", icon: Crown, desc: "Pantau pemain, iuran, dan dana klub dalam satu layar.", enter: "Masuk sebagai Owner" },
+  admin: { label: "Admin", home: "/admin/pemain", icon: ClipboardCheck, desc: "Kelola pemain, jadwal, tagihan, dan pendaftaran.", enter: "Masuk sebagai Admin" },
+  coach: { label: "Pelatih", home: "/pelatih", icon: Volume2, desc: "Absensi 30 detik, tetap jalan tanpa sinyal.", enter: "Masuk sebagai Pelatih" },
+  parent: { label: "Orang tua", home: "/ortu", icon: Users, desc: "RSVP latihan, bayar iuran, dan lihat rapor anak.", enter: "Masuk sebagai Orang tua" },
+};
+
+export const NAV: Record<Role, NavEntry[]> = {
+  owner: [
+    { label: "Dashboard", href: "/owner", icon: Home },
+    { label: "Penyaluran Dana", href: "/owner/penyaluran", icon: ArrowLeftRight },
+    { label: "Persetujuan", href: "/owner/persetujuan", icon: CheckSquare },
+    { label: "Staf & Peran", href: "/owner/staf", icon: Users },
+    { label: "Pengaturan Klub", href: "/owner/pengaturan", icon: SlidersHorizontal },
+    { label: "Langganan", href: "/owner/langganan", icon: CreditCard },
+  ],
+  admin: [
+    { label: "Pemain", href: "/admin/pemain", icon: Users, match: "/admin/pemain" },
+    { label: "Verifikasi", href: "/admin/verifikasi", icon: ShieldCheck },
+    { label: "Tim & KU", href: "/admin/tim", icon: Layers, match: "/admin/tim" },
+    { label: "Jadwal", href: "/admin/jadwal", icon: Calendar },
+    { label: "Iuran & Tagihan", href: "/admin/iuran", icon: Wallet, match: "/admin/iuran" },
+    { label: "Pengumuman", href: "/admin/pengumuman", icon: Megaphone },
+    { label: "Laporan", href: "/admin/laporan", icon: BarChart3 },
+    { label: "Musim & Kompetisi", href: "/admin/musim", icon: Trophy },
+  ],
+  coach: [
+    { label: "Beranda", href: "/pelatih", icon: Home },
+    { label: "Absensi", href: "/pelatih/absensi", icon: ClipboardCheck, match: "/pelatih/absensi" },
+    { label: "Tim", href: "/pelatih/tim", icon: Users },
+    { label: "Penilaian", href: "/pelatih/penilaian", icon: Star, match: "/pelatih/penilaian" },
+    { label: "Pesan", href: "/pelatih/pesan", icon: MessageSquare },
+  ],
+  parent: [
+    { label: "Beranda", href: "/ortu", icon: Home },
+    { label: "Jadwal", href: "/ortu/jadwal", icon: Calendar },
+    { label: "Bayar", href: "/ortu/pembayaran", icon: Wallet, match: "/ortu/bayar" },
+    { label: "Rapor", href: "/ortu/rapor", icon: Star },
+    { label: "Profil", href: "/ortu/profil", icon: User },
+  ],
+};
+
+/** trailingSlash aktif, jadi pathname perlu dirapikan sebelum dibandingkan. */
+export const cleanPath = (path: string) => (path.length > 1 ? path.replace(/\/$/, "") : path);
+
+export function isActive(entry: NavEntry, path: string) {
+  return path === entry.href || (!!entry.match && (path === entry.match || path.startsWith(`${entry.match}/`)));
+}
+
+/** Layar mobile tanpa navigasi bawah. */
+const BARE = ["/ortu/masuk", "/ortu/daftar", "/ortu/bayar", "/ortu/kuitansi"];
+export const hasBottomNav = (path: string) => /^\/(pelatih|ortu)/.test(path) && !BARE.some((b) => path.startsWith(b));

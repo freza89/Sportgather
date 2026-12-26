@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* Palet, ukuran font, dan radius bawaan Tailwind dimatikan: hanya token design-tokens.md yang tersedia. */
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+
+  --color-brand: #23a136;
+  --color-brand-dark: #17742a;
+  --color-brand-tint: #e9f6eb;
+  --color-cream: #feebcc;
+  --color-cream-ink: #7a4a0a;
+  --color-navy-900: #0b121a;
+  --color-navy-700: #1b2632;
+  --color-navy-muted: #9aa4ae;
+  --color-canvas: #f6f8f7;
+  --color-surface: #ffffff;
+  --color-line: #ebedef;
+  --color-ink: #0b121a;
+  --color-ink-2: #4f5a66;
+  --color-ink-3: #7d8791;
+  --color-ink-inv: #fcfcfc;
+  --color-success: #15803d;
+  --color-success-bg: #dcfce7;
+  --color-warning: #b45309;
+  --color-warning-bg: #fef3c7;
+  --color-danger: #dc2626;
+  --color-danger-bg: #fee2e2;
+  --color-info: #1d4ed8;
+  --color-info-bg: #dbeafe;
+
+  --radius-icon: 10px;
+  --radius-control: 12px;
+  --radius-card: 18px;
+  --radius-frame: 44px;
+}
+
+@theme inline {
+  --font-display: var(--font-sora), sans-serif;
+  --font-sans: var(--font-inter), sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-dark);
+    outline-offset: 2px;
+  }
+  .bg-navy-900 :focus-visible {
+    outline-color: var(--color-ink-inv);
+  }
+}
+
+@utility t-hero { font: 700 40px/50px var(--font-sora); }
+@utility t-display { font: 700 28px/36px var(--font-sora); }
+@utility t-h1 { font: 700 22px/30px var(--font-sora); }
+@utility t-h2 { font: 600 18px/26px var(--font-sora); }
+@utility t-h3 { font: 600 16px/24px var(--font-sora); }
+@utility t-logo { font: 700 19px/26px var(--font-sora); }
+@utility t-stat { font: 700 28px/34px var(--font-sora); }
+@utility t-body { font: 400 14px/20px var(--font-inter); }
+@utility t-medium { font: 500 14px/20px var(--font-inter); }
+@utility t-button { font: 600 14px/20px var(--font-inter); }
+@utility t-small { font: 400 13px/18px var(--font-inter); }
+@utility t-caption { font: 500 12px/16px var(--font-inter); }
+@utility t-caption-bold { font: 600 12px/16px var(--font-inter); }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
