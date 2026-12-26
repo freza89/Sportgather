@@ -23,7 +23,7 @@ export const ROLE_META: Record<Role, { label: string; home: string; icon: Lucide
 export const NAV: Record<Role, NavEntry[]> = {
   owner: [
     { label: "Dashboard", href: "/owner", icon: Home },
-    { label: "Penyaluran Dana", href: "/owner/penyaluran", icon: ArrowLeftRight },
+    { label: "Keuangan", href: "/owner/penyaluran", icon: ArrowLeftRight },
     { label: "Persetujuan", href: "/owner/persetujuan", icon: CheckSquare },
     { label: "Staf & Peran", href: "/owner/staf", icon: Users },
     { label: "Pengaturan Klub", href: "/owner/pengaturan", icon: SlidersHorizontal },

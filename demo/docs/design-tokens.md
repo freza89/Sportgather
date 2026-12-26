@@ -82,7 +82,7 @@ home→`Home`, calendar→`Calendar`, wallet→`Wallet`, users→`Users`, bell�
 Ukuran 18–22, stroke 1.75.
 
 ## Navigasi per peran
-- **Owner (sidebar)**: Dashboard, Penyaluran Dana, Persetujuan, Staf & Peran, Pengaturan Klub, Langganan.
+- **Owner (sidebar)**: Dashboard, Keuangan, Persetujuan, Staf & Peran, Pengaturan Klub, Langganan.
 - **Admin (sidebar)**: Pemain, Verifikasi, Tim & KU, Jadwal, Iuran & Tagihan, Pengumuman, Laporan, Musim & Kompetisi.
 - **Pelatih (bottom nav)**: Beranda, Absensi, Tim, Penilaian, Pesan.
 - **Orang tua (bottom nav)**: Beranda, Jadwal, Bayar, Rapor, Profil.

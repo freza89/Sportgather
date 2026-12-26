@@ -27,7 +27,7 @@ function attention(v: View, overdue: { count: number; amount: number }) {
   const pay = v.waitingPayout;
   if (pay) {
     const held = pay.status === "held";
-    items.push({ icon: ArrowLeftRight, title: `Penyaluran ${rupiahRingkas(pay.net)}`, sub: held ? `Ditahan: ${pay.heldReason}` : `Cair ${tanggalPendek(pay.date)} ke ${v.club.bankAccount.bank} ${samarkanRekening(v.club.bankAccount.last4)}`, cta: held ? "Ditahan" : "Detail", tone: held ? "warning" : "success", href: "/owner/penyaluran" });
+    items.push({ icon: ArrowLeftRight, title: `Keuangan ${rupiahRingkas(pay.net)}`, sub: held ? `Ditahan: ${pay.heldReason}` : `Cair ${tanggalPendek(pay.date)} ke ${v.club.bankAccount.bank} ${samarkanRekening(v.club.bankAccount.last4)}`, cta: held ? "Ditahan" : "Detail", tone: held ? "warning" : "success", href: "/owner/penyaluran" });
   }
   if (overdue.count) items.push({ icon: Wallet, title: `${overdue.count} tagihan terlambat`, sub: "Pengingat H+7 terkirim otomatis", cta: "Lihat", tone: "danger", href: "/admin/iuran?status=overdue" });
   if (v.active.length >= v.club.plan.maxAthletes * 0.9) items.push({ icon: CreditCard, title: `Pemakaian ${v.active.length} / ${v.club.plan.maxAthletes} pemain`, sub: `Paket ${v.club.plan.name} hampir penuh`, cta: "Upgrade", tone: "info", href: "/owner/langganan" });
@@ -68,7 +68,7 @@ export default function DashboardPage() {
     <>
       <PageHeader title={`Selamat pagi, ${namaDepan(owner?.name ?? "")}`} sub={`Ringkasan ${v.club.name} · ${month}`}>
         <Button variant="secondary" onClick={download}>Unduh laporan</Button>
-        <ButtonLink href="/owner/penyaluran">Lihat penyaluran</ButtonLink>
+        <ButtonLink href="/owner/penyaluran">Lihat keuangan</ButtonLink>
       </PageHeader>
 
       {v.club.bankAccount.status === "pending" && <Note tone="warning">Rekening penerimaan sedang menunggu verifikasi. Penyaluran bisa tertunda sampai proses ini selesai.</Note>}
