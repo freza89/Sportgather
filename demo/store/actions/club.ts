@@ -108,20 +108,49 @@ export function inviteStaff(input: { name: string; phone: string; role: "admin" 
     teams: input.teamId ? s.teams.map((t) => (t.id === input.teamId ? { ...t, coachId: id } : t)) : s.teams,
   }));
   sendInvite(u);
+  record(`Undang ${input.role === "coach" ? "pelatih" : "admin"}`, input.name, id);
 }
 export function resendInvite(id: string) {
   updateStaff(id, { status: "invited" });
   const u = useDemo.getState().staff.find((x) => x.id === id);
   if (u) sendInvite(u);
 }
-export const updateStaff = (id: string, change: Partial<Pick<Staff, "role" | "status">>) =>
+export function updateStaff(id: string, change: Partial<Pick<Staff, "role" | "status">>) {
+  const before = useDemo.getState().staff.find((u) => u.id === id);
   useDemo.setState((s) => ({ staff: s.staff.map((u) => (u.id === id ? { ...u, ...change } : u)) }));
+  if (!before) return;
+  if (change.role) record("Ubah peran", `${before.name} jadi ${change.role === "coach" ? "pelatih" : "admin"}`, id);
+  if (change.status === "inactive") record("Nonaktifkan staf", before.name, id);
+  if (change.status === "active" && before.status === "inactive") record("Aktifkan staf", before.name, id);
+}
+
+/** Catat ke audit log; owner dikabari bila yang melakukannya admin. */
+function record(action: string, target: string, staffId?: string) {
+  const s = useDemo.getState();
+  const who = actor().name;
+  s.addAudit({ actor: who, action, target });
+  if (s.role === "admin") s.notify("owner", `${who}: ${action.toLowerCase()} ${target}`, staffId ? `/owner/staf/profil/?id=${staffId}` : "/owner/staf");
+}
+
+/** Ganti pelatih kepala: { idTim: idPelatih }. */
+export function assignCoaches(change: Record<string, string>) {
+  const { teams, staff, demoUsers, notify } = useDemo.getState();
+  useDemo.setState((s) => ({ teams: s.teams.map((t) => (change[t.id] ? { ...t, coachId: change[t.id] } : t)) }));
+  const moved = teams.filter((t) => change[t.id]);
+  record("Ganti pelatih tim", moved.map((t) => `${t.name} ke ${staff.find((u) => u.id === change[t.id])?.name}`).join(", "));
+  for (const t of moved) {
+    if (change[t.id] === demoUsers.coach) notify("coach", `Anda sekarang melatih ${t.name}`, "/pelatih/tim");
+    else if (t.coachId === demoUsers.coach) notify("coach", `${t.name} sekarang dilatih ${staff.find((u) => u.id === change[t.id])?.name}`, "/pelatih/tim");
+  }
+}
 
 export function saveStaffProfile(id: string, change: Pick<Staff, "name" | "phone" | "profile"> & { photo?: string }) {
   useDemo.setState((s) => ({ staff: s.staff.map((u) => (u.id === id ? { ...u, ...change, initials: inisial(change.name) } : u)) }));
   const s = useDemo.getState();
-  s.addAudit({ actor: actor().name, action: "Ubah profil staf", target: change.name });
-  if (s.role === "coach") s.notify("owner", `${change.name} memperbarui profilnya`, `/owner/staf/profil/?id=${id}`);
+  record("Ubah profil staf", change.name, id);
+  if (s.role !== "coach") return;
+  s.notify("owner", `${change.name} memperbarui profilnya`, `/owner/staf/profil/?id=${id}`);
+  s.notify("admin", `${change.name} memperbarui profilnya`, `/admin/pelatih/profil/?id=${id}`);
 }
 
 export function changePlan(name: string) {

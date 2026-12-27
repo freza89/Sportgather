@@ -168,6 +168,13 @@ Figma masih menggambarkan penyaluran Midtrans; sejak 27 Des 2026 iuran masuk lan
 - *Inventaris*: 4 angka, cari/saring, tambah/ubah/hapus barang, ubah stok (masuk, rusak, diperbaiki, hilang, dibuang), pinjamkan ke pelatih, terima kembali (baik/rusak, boleh sebagian). Kategori **[BELUM FINAL]** di `lib/inventory.ts`.
 - *State*: kosong per tab, hasil saring kosong.
 
+### AD-16 · Pelatih
+**Route** `/admin/pelatih`, `/admin/pelatih/profil/?id=` · belum ada di Figma (keputusan owner produk, 27 Des 2026)
+- *Isi*: daftar pelatih (tim, status), undang pelatih, kirim ulang undangan, nonaktifkan/aktifkan, edit profil & foto, unggah lisensi. Admin tidak bisa mengubah peran atau membuka profil owner/admin.
+- *Atur pelatih tim* (juga di OW-03): pilih pelatih kepala tiap tim, peringatan bila jadwalnya bentrok ⚡ portal pelatih langsung berubah. Pelatih yang masih punya tim tidak bisa dinonaktifkan.
+- Setiap perubahan oleh admin langsung berlaku, dikabarkan ke owner, dan masuk audit log.
+- *State*: kosong ("Belum ada pelatih").
+
 ---
 
 ## PELATIH (mobile)

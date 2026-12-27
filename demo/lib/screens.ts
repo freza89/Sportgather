@@ -35,6 +35,7 @@ export const SCREENS: Record<Role, ScreenInfo[]> = {
     { code: "AD-13", title: "Laporan", route: "/admin/laporan", milestone: "M3" },
     { code: "AD-14", title: "Kas klub", route: "/admin/kas", milestone: "M3" },
     { code: "AD-15", title: "Fasilitas & inventaris", route: "/admin/fasilitas", milestone: "M3" },
+    { code: "AD-16", title: "Pelatih", route: "/admin/pelatih", milestone: "M3" },
   ],
   coach: [
     { code: "PL-01", title: "Beranda pelatih", route: "/pelatih", milestone: "M2" },

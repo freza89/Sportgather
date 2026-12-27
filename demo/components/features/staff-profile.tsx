@@ -13,6 +13,7 @@ import { STAFF_ROLE, STAFF_STATUS, type BadgeDef } from "@/lib/badges";
 import { mingguDari, selisihHari, tanggalPendek, tanggalSaja } from "@/lib/format";
 import { useServerAction } from "@/lib/use-server-action";
 import { formatWa, wajib, waError } from "@/lib/validasi";
+import { actor } from "@/store";
 import { saveStaffProfile } from "@/store/actions/club";
 import { toast } from "@/store/toast";
 import type { Staff, StaffProfile } from "@/store/types";
@@ -116,8 +117,11 @@ export function StaffProfileScreen({ id }: { id: string }) {
   const v = useView();
   const [edit, setEdit] = useState(false);
   const [license, setLicense] = useState<"upload" | "view" | null>(null);
-  const u = v.staffer(id);
-  if (!u) return <><PageHeader title="Profil staf" /><Card><EmptyState title="Staf tidak ditemukan" desc="Data mungkin sudah diatur ulang."><ButtonLink href="/owner/staf">Ke daftar staf</ButtonLink></EmptyState></Card></>;
+  // Admin hanya mengelola pelatih; staf lain dikelola owner.
+  const list = v.role === "admin" ? { href: "/admin/pelatih", label: "Ke daftar pelatih" } : { href: "/owner/staf", label: "Ke daftar staf" };
+  const found = v.staffer(id);
+  const u = v.role === "admin" && found?.role !== "coach" ? undefined : found;
+  if (!u) return <><PageHeader title="Profil staf" /><Card><EmptyState title="Staf tidak ditemukan" desc="Data mungkin sudah diatur ulang."><ButtonLink href={list.href}>{list.label}</ButtonLink></EmptyState></Card></>;
   const p = u.profile ?? {};
   const coach = u.role === "coach";
   const teams = v.teams.filter((t) => t.coachId === u.id);
@@ -129,8 +133,8 @@ export function StaffProfileScreen({ id }: { id: string }) {
   const lic = p.license && p.licenseUntil ? licenseBadge(p.licenseUntil, v.today) : null;
   return (
     <>
-      <PageHeader title="Profil staf" sub={`${STAFF_ROLE[u.role][1]} di ${v.club.name}`}>
-        <ButtonLink variant="secondary" href="/owner/staf">Ke daftar staf</ButtonLink>
+      <PageHeader title={v.role === "admin" ? "Profil pelatih" : "Profil staf"} sub={`${STAFF_ROLE[u.role][1]} di ${v.club.name}`}>
+        <ButtonLink variant="secondary" href={list.href}>{list.label}</ButtonLink>
         <Button onClick={() => setEdit(true)}>Edit profil</Button>
       </PageHeader>
       {missing.length > 0 && <Note tone="warning">Profil belum lengkap: {missing.join(", ")}.</Note>}
@@ -163,7 +167,7 @@ export function StaffProfileScreen({ id }: { id: string }) {
             <KV label={LABEL.license}>{p.license ?? "–"}</KV>
             <KV label="Berlaku sampai">{date(p.licenseUntil)}</KV>
             {lic && <span className="self-end"><Badge tone={lic[0]}>{lic[1]}</Badge></span>}
-            {p.licenseFile && <div className="flex items-center gap-3 rounded-control bg-canvas px-3 py-2"><IconBox icon={FileText} tone="plain" /><span className="t-small min-w-0 flex-1 truncate">{p.licenseFile}</span><Button variant="ghost" onClick={() => { v.addAudit({ actor: "Rizky Ramadhan", action: "Lihat dokumen", target: `Lisensi · ${u.name}` }); setLicense("view"); }}>Lihat</Button></div>}
+            {p.licenseFile && <div className="flex items-center gap-3 rounded-control bg-canvas px-3 py-2"><IconBox icon={FileText} tone="plain" /><span className="t-small min-w-0 flex-1 truncate">{p.licenseFile}</span><Button variant="ghost" onClick={() => { v.addAudit({ actor: actor().name, action: "Lihat dokumen", target: `Lisensi · ${u.name}` }); setLicense("view"); }}>Lihat</Button></div>}
             <Button variant="secondary" onClick={() => setLicense("upload")}>{p.licenseFile ? "Perbarui lisensi" : "Unggah lisensi"}</Button>
           </Card>
         )}

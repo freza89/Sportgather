@@ -19,7 +19,7 @@ export interface NavEntry {
 
 export const ROLE_META: Record<Role, { label: string; home: string; icon: LucideIcon; desc: string; enter: string }> = {
   owner: { label: "Owner", home: "/owner", icon: Crown, desc: "Pantau pemain, iuran, dan dana klub dalam satu layar.", enter: "Masuk sebagai Owner" },
-  admin: { label: "Admin", home: "/admin", icon: ClipboardCheck, desc: "Kelola pemain, jadwal, tagihan, dan pendaftaran.", enter: "Masuk sebagai Admin" },
+  admin: { label: "Admin", home: "/admin", icon: ClipboardCheck, desc: "Kelola pemain, pelatih, jadwal, dan tagihan.", enter: "Masuk sebagai Admin" },
   coach: { label: "Pelatih", home: "/pelatih", icon: Volume2, desc: "Absensi 30 detik, tetap jalan tanpa sinyal.", enter: "Masuk sebagai Pelatih" },
   parent: { label: "Orang tua", home: "/ortu", icon: Users, desc: "RSVP latihan, bayar iuran, dan lihat rapor anak.", enter: "Masuk sebagai Orang tua" },
 };
@@ -47,6 +47,7 @@ export const NAV: Record<Role, NavEntry[]> = {
     { label: "Dashboard", href: "/admin", icon: Home },
     { label: "Pemain", href: "/admin/pemain", icon: Users, match: "/admin/pemain", group: "Akademi" },
     { label: "Verifikasi", href: "/admin/verifikasi", icon: ShieldCheck },
+    { label: "Pelatih", href: "/admin/pelatih", icon: Volume2, match: "/admin/pelatih" },
     { label: "Tim & KU", href: "/admin/tim", icon: Layers, match: "/admin/tim" },
     { label: "Jadwal", href: "/admin/jadwal", icon: Calendar },
     { label: "Iuran & Tagihan", href: "/admin/iuran", icon: Wallet, match: "/admin/iuran", group: "Keuangan" },
