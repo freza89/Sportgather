@@ -1,7 +1,7 @@
 import { kuLabel } from "@/lib/ku";
 import { inisial, rupiah, samarkanWa, sapaan, tambahHari, tanggal } from "@/lib/format";
 import { documentsAfter } from "@/lib/docs";
-import { useDemo } from "../index";
+import { actor, actorLabel, useDemo } from "../index";
 import type { Player, Registration, Team } from "../types";
 import { buildView } from "../view";
 import { addApproval } from "./club";
@@ -95,8 +95,8 @@ export function approveRegistration(id: string, teamId: string | null) {
     kind: "info",
     text: `Selamat, ${sapaan(r.guardian)}! ${r.child} diterima di ${v.club.name}${team ? `, tim ${team.name}` : ""} (${kuLabel(v.ku(player))}).${fee ? `\n\nTagihan pendaftaran ${rupiah(fee.amount)} (${fee.desc.toLowerCase()}), jatuh tempo ${tanggal(due)}: app.sportgather.example/bayar/${invId}` : ""}`,
   });
-  s.addAudit({ actor: "Dewi Lestari", action: "Setujui pendaftar", target: r.child });
-  s.notify("owner", `Pemain baru: ${r.child}${team ? ` di ${team.name}` : ""}`, "/admin/pemain");
+  s.addAudit({ actor: actor().name, action: "Setujui pendaftar", target: r.child });
+  if (s.role !== "owner") s.notify("owner", `Pemain baru: ${r.child}${team ? ` di ${team.name}` : ""}`, "/admin/pemain");
   if (r.guardianId) s.notify("parent", `Pendaftaran ${r.child} disetujui`, "/ortu");
   return player;
 }
@@ -153,21 +153,21 @@ export function movePlayers(ids: string[], teamId: string) {
   });
 }
 
-/** KU sama atau lebih muda langsung masuk; KU lebih tua (play-down) menunggu owner. */
-export function addToTeam(player: Player, team: Team): "added" | "requested" {
+/** KU sama atau lebih muda langsung masuk; KU lebih tua (play-down) menunggu owner, kecuali owner sendiri yang menambahkan. */
+export function addToTeam(player: Player, team: Team): "added" | "requested" | "approved" {
   const v = view();
   const ku = v.ku(player);
   if (ku === "lulus" || ku > team.ku) {
-    addApproval({
+    const direct = addApproval({
       type: "play_down",
       title: `Play-down KU: ${player.name}`,
-      by: "Dewi Lestari (Admin)",
+      by: actorLabel(),
       playerId: player.id,
       toTeamId: team.id,
       detail: `Dari ${v.team(player.teamId)?.name ?? kuLabel(ku)} ke ${team.name} untuk sesi latihan saja.`,
-      reason: "Diajukan admin dari halaman tim.",
+      reason: "Diajukan dari halaman tim.",
     });
-    return "requested";
+    return direct ? "approved" : "requested";
   }
   movePlayers([player.id], team.id);
   return "added";
@@ -216,7 +216,7 @@ export function applyPromotion(moves: { playerId: string; teamId: string | null 
   const target = new Map(moves.map((m) => [m.playerId, m.teamId]));
   useDemo.setState((s) => ({ players: s.players.map((p) => (target.has(p.id) ? { ...p, teamId: target.get(p.id) ?? null, playDownTeamId: undefined } : p)) }));
   const v = view();
-  v.addAudit({ actor: "Dewi Lestari", action: "Kenaikan KU massal", target: `${moves.length} pemain` });
+  v.addAudit({ actor: actor().name, action: "Kenaikan KU massal", target: `${moves.length} pemain` });
   if (!tellParents) return;
   for (const m of moves) {
     const p = v.player(m.playerId);

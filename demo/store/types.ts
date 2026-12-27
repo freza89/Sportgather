@@ -54,6 +54,12 @@ export interface BankAccount {
   /** none: klub baru yang belum mengisi rekening (state kosong). */
   status: "verified" | "none";
 }
+export interface ClubDoc {
+  /** Nama berkas saja; isinya tidak disimpan di demo. */
+  file: string;
+  number?: string;
+  until?: string;
+}
 export interface Club {
   id: string;
   name: string;
@@ -69,6 +75,13 @@ export interface Club {
   instagram?: string;
   website?: string;
   hours?: string;
+  /** Penanggung jawab resmi klub. */
+  picName?: string;
+  picRole?: string;
+  picPhone?: string;
+  picEmail?: string;
+  /** Dokumen legalitas menurut jenisnya, lihat CLUB_DOCS. */
+  docs?: Record<string, ClubDoc>;
   plan: { name: string; price: number; maxAthletes: number; maxCoaches: number; renewsAt: string };
   bankAccount: BankAccount;
   locations: Location[];

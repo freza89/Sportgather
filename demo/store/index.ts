@@ -116,13 +116,15 @@ export const useDemo = create<DemoState>()(
     }),
     {
       name: STORAGE_KEY,
-      version: 15,
+      version: 16,
       storage: createJSONStorage(() => localStorage),
       skipHydration: true, // dimuat oleh StoreHydrator setelah mount agar HTML statis cocok
       migrate: () => initialData() as DemoState, // bentuk data berubah: mulai dari seed
     },
   ),
 );
+
+export const actorLabel = () => `${actor().name} (${useDemo.getState().role === "owner" ? "Owner" : "Admin"})`;
 
 /** Staf yang sedang memakai portal. */
 export function actor() {

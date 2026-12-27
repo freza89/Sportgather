@@ -25,11 +25,15 @@ Konvensi: ⟶ = navigasi, ⚡ = mengubah store, 💬 = menambah pesan ke Kotak W
 
 ### OW-02 · Rekening & lokasi latihan
 **Route** `/owner/pengaturan` · node `5:347`
-- *Isi*: header "Pengaturan klub" + tombol "Simpan perubahan" (nonaktif bila tidak ada perubahan). Tabs: Profil klub / **Rekening penerimaan** / Lokasi latihan. Dua kolom: (tab Rekening) kiri kartu Rekening (badge Terverifikasi, kotak BCA •••• 4821 a.n. Belajar Basket Akademi, input bank/nomor tersamar/nama, Note warning "Ganti rekening butuh persetujuan owner…", tombol "Ajukan ganti rekening"); kanan kartu Lokasi latihan (GOR Pajajaran 2 lapangan · 5 tim; Lapangan Saparua 1 lapangan · 2 tim; tombol Tambah lokasi).
+- *Isi*: header "Pengaturan klub" + tombol "Simpan perubahan" (nonaktif bila tidak ada perubahan). Tabs: Profil klub / **Rekening penerimaan** / Lokasi latihan. Tab Rekening: kartu Rekening (badge Terverifikasi, kotak BCA •••• 4821 a.n. Belajar Basket Akademi, input bank/nomor tersamar/nama, Note warning "Ganti rekening butuh persetujuan owner…", tombol "Ajukan ganti rekening"). Tab Lokasi: daftar lokasi + Tambah lokasi (tidak lagi dobel di tab Rekening).
 - *Tab Profil klub* (dilengkapi 27 Des 2026, jadi tab awal): tampilan baca + tombol "Edit profil" ⟶ formulir (Batal / Simpan perubahan): logo (JPG/PNG, dimuat utuh dengan latar putih), deskripsi, alamat, WhatsApp, email, Instagram, website, jam layanan; isian kosong ditandai "Profil klub belum lengkap". Logo tampil di menu samping, pendaftaran anak, laporan/kuitansi PDF, dan Profil orang tua → Tentang klub.
+- *Penanggung jawab & dokumen klub* (+): nama, jabatan, WhatsApp, email; dokumen opsional (nama file, nomor, berlaku sampai) dengan unggah/lihat/ubah/hapus, daftar jenisnya **[BELUM FINAL]** di `lib/docs.ts`. Hanya terlihat owner.
 - *Interaksi demo*: "Ajukan ganti rekening" → dialog form (bank, nomor, nama) → OTP → ⚡ buat approval `bank_change` baru (atau perbarui ap1) dan catatan "menunggu keputusan"; rekening lama tetap dipakai sampai disetujui. Tambah lokasi → dialog → ⚡ lokasi baru.
 - *Aturan UX*: nomor rekening tersamar untuk staf (4 digit terakhir), utuh hanya di layar bayar orang tua; lokasi yang dipakai jadwal tidak bisa dihapus (hanya nonaktif); keluar dengan perubahan belum disimpan → dialog konfirmasi.
 - *State*: kosong (kartu ajakan tambah rekening), memuat (skeleton), gagal ("Nama pemilik tidak cocok").
+
+### Hak owner
+Owner adalah **super admin** (keputusan owner produk, 27 Des 2026): menu owner memuat semua menu admin, dan semua data bisa diubah. Play-down dan beasiswa yang dibuat owner langsung berlaku (tetap tercatat di Persetujuan → Disetujui); ganti rekening tetap lewat OTP dan Persetujuan. Audit log mencatat nama yang benar-benar melakukan aksi.
 
 ### OW-03 · Staf & peran
 **Route** `/owner/staf` · node `5:531`
@@ -252,8 +256,9 @@ Orang tua demo = Bu Rina Marlina (Ahmad KU12 Elite, Zahra KU8 — saudara, disko
 ### OT-07 · Rapor perkembangan
 **Route** `/ortu/rapor` · node `10:516`
 - *Isi*: chip periode, kartu navy (avatar, nama, tim & pelatih, skor rata-rata 3,8 dari 5), kartu bar skill per aspek (naik ditandai ▲ hijau), kartu Catatan pelatih.
-- *Interaksi demo*: data dari assessments yang `shared`; rapor adalah rekap bulanan dari PL-04 yang sudah dibagikan. Zahra belum ada rapor → state kosong "Pelatih menilai setiap sesi, lalu membagikan rekapnya tiap bulan".
+- *Interaksi demo*: data dari assessments yang `shared`; rapor adalah rekap bulanan dari PL-04 yang sudah dibagikan. Zahra belum ada rapor → state kosong "Pelatih menilai setiap sesi latihan, lalu membagikan rekapnya tiap bulan".
 - (+) Perbandingan rata-rata dengan periode sebelumnya.
+- (+) "Nilai per sesi latihan": orang tua melihat nilai tiap sesi begitu pelatih menyimpannya (keputusan owner produk, 27 Des 2026), dengan notifikasi. Catatan per sesi tetap hanya untuk pelatih.
 
 ### OT-08 · Profil & data
 **Route** `/ortu/profil` · node `10:614`

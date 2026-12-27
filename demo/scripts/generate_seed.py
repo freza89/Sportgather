@@ -31,6 +31,8 @@ club = {
     # Kontak contoh. Logo sengaja kosong agar unggahnya bisa ditunjukkan.
     "about": "Akademi basket untuk usia 7–16 tahun, dari mini basket sampai tim kompetisi.", "address": "GOR Pajajaran, Jl. Pajajaran, Bandung",
     "phone": "0812-0000-2000", "email": "halo@example.com", "instagram": "@belajarbasket.contoh", "website": "belajarbasket.example", "hours": "Sen–Sab, 09.00–20.00",
+    "picName": "Rizky Ramadhan", "picRole": "Ketua klub", "picPhone": "0812-3456-7890", "picEmail": "rizky@example.com",
+    "docs": {"Akta pendirian": {"file": "contoh-akta-pendirian.pdf", "number": "CONTOH-001"}},
     "plan": {"name": "Pro", "price": 699000, "maxAthletes": 150, "maxCoaches": 10, "renewsAt": "2028-01-01"},
     "bankAccount": {"bank": "BCA", "number": "0000004821", "last4": "4821", "holder": "Belajar Basket Akademi", "status": "verified"},
     "locations": [

@@ -14,6 +14,7 @@ import { inisial, rupiah } from "@/lib/format";
 import { useServerAction } from "@/lib/use-server-action";
 import { wajib } from "@/lib/validasi";
 import { useDemo } from "@/store";
+import { actorLabel } from "@/store";
 import { addApproval } from "@/store/actions/club";
 import { removePackage, savePackage, toggleDiscount } from "@/store/actions/money";
 import { toast } from "@/store/toast";
@@ -55,8 +56,9 @@ function ScholarshipDialog({ v, onClose }: { v: View; onClose: () => void }) {
   const { loading, run } = useServerAction();
   const busy = new Set(v.pendingApprovals.filter((a) => a.type === "scholarship").map((a) => a.playerId));
   const p = v.player(id);
+  const owner = v.role === "owner";
   return (
-    <Dialog open onOpenChange={(o) => !o && onClose()} title="Ajukan beasiswa 50%" desc="Berlaku setelah disetujui owner." footer={<><Button variant="secondary" onClick={onClose}>Batal</Button><Button loading={loading} disabled={!p || !reason.trim()} onClick={() => run(() => { addApproval({ type: "scholarship", title: `Beasiswa 50%: ${p?.name}`, by: "Dewi Lestari (Admin)", playerId: id, reason: reason.trim(), detail: "Potongan 50% iuran bulanan selama musim berjalan." }); toast("Pengajuan terkirim ke owner"); onClose(); })}>Ajukan ke owner</Button></>}>
+    <Dialog open onOpenChange={(o) => !o && onClose()} title={owner ? "Beri beasiswa 50%" : "Ajukan beasiswa 50%"} desc={owner ? "Langsung berlaku karena Anda owner." : "Berlaku setelah disetujui owner."} footer={<><Button variant="secondary" onClick={onClose}>Batal</Button><Button loading={loading} disabled={!p || !reason.trim()} onClick={() => run(() => { const direct = addApproval({ type: "scholarship", title: `Beasiswa 50%: ${p?.name}`, by: actorLabel(), playerId: id, reason: reason.trim(), detail: "Potongan 50% iuran bulanan selama musim berjalan." }); toast(direct ? `Beasiswa ${p?.name} berlaku` : "Pengajuan terkirim ke owner"); onClose(); })}>{owner ? "Berikan beasiswa" : "Ajukan ke owner"}</Button></>}>
       <div className="flex flex-col gap-4">
         <Select label="Pemain" value={id} onChange={(e) => setId(e.target.value)}><option value="">Pilih pemain</option>{v.active.filter((x) => x.teamId && !x.scholarship && !busy.has(x.id)).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</Select>
         <Textarea label="Alasan" value={reason} onChange={(e) => setReason(e.target.value)} />
@@ -78,7 +80,7 @@ function PaketPage() {
     <Card className="flex flex-col gap-3">
       <h2 className="t-h3">Diskon & beasiswa</h2>
       {v.discounts.map((d) => <div key={d.id} className="rounded-control bg-canvas px-3 py-2"><Toggle label={d.name} desc={d.id === "d_scholar" ? `${d.desc} · ${scholars} aktif` : d.desc} checked={d.active} onChange={() => run(() => { toggleDiscount(d.id); toast(`${d.name} ${d.active ? "dimatikan" : "diaktifkan"}`); })} /></div>)}
-      <Button variant="secondary" disabled={!v.discounts.find((d) => d.id === "d_scholar")?.active || !v.active.length} onClick={() => setScholar(true)}>Ajukan beasiswa</Button>
+      <Button variant="secondary" disabled={!v.discounts.find((d) => d.id === "d_scholar")?.active || !v.active.length} onClick={() => setScholar(true)}>{v.role === "owner" ? "Beri beasiswa" : "Ajukan beasiswa"}</Button>
       <p className="t-caption text-ink-2">Perubahan berlaku untuk tagihan berikutnya. Diskon saudara dihitung otomatis.</p>
     </Card>
   );

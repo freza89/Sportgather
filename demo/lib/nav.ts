@@ -1,6 +1,6 @@
 import {
   ArrowLeftRight, BarChart3, Calendar, CheckSquare, ClipboardCheck, CreditCard, Home, Layers, Megaphone,
-  Package, ShieldCheck, SlidersHorizontal, Star, Trophy, User, Users, Volume2, Wallet, Crown,
+  Package, ShieldCheck, SlidersHorizontal, Star, Trophy, User, UserCheck, Users, Volume2, Wallet, Crown,
   type LucideIcon,
 } from "lucide-react";
 import type { Role } from "@/store/types";
@@ -25,16 +25,22 @@ export const ROLE_META: Record<Role, { label: string; home: string; icon: Lucide
 };
 
 export const NAV: Record<Role, NavEntry[]> = {
+  // Owner adalah super admin: semua menu admin ada di sini. Kas Klub sudah tercakup di Keuangan.
   owner: [
     { label: "Dashboard", href: "/owner", icon: Home },
-    { label: "Pemain", href: "/admin/pemain", icon: Users, match: "/admin/pemain", group: "Operasional" },
+    { label: "Pemain", href: "/admin/pemain", icon: Users, match: "/admin/pemain", group: "Akademi" },
+    { label: "Verifikasi", href: "/admin/verifikasi", icon: UserCheck },
     { label: "Tim & KU", href: "/admin/tim", icon: Layers, match: "/admin/tim" },
     { label: "Jadwal", href: "/admin/jadwal", icon: Calendar },
-    { label: "Staf & Peran", href: "/owner/staf", icon: ShieldCheck, match: "/owner/staf" },
+    { label: "Musim & Kompetisi", href: "/admin/musim", icon: Trophy },
+    { label: "Pengumuman", href: "/admin/pengumuman", icon: Megaphone },
     { label: "Fasilitas & Inventaris", href: "/admin/fasilitas", icon: Package },
-    { label: "Keuangan", href: "/owner/penyaluran", icon: ArrowLeftRight, group: "Pantau" },
-    { label: "Persetujuan", href: "/owner/persetujuan", icon: CheckSquare },
-    { label: "Pengaturan Klub", href: "/owner/pengaturan", icon: SlidersHorizontal, group: "Kelola klub" },
+    { label: "Keuangan", href: "/owner/penyaluran", icon: ArrowLeftRight, group: "Keuangan" },
+    { label: "Iuran & Tagihan", href: "/admin/iuran", icon: Wallet, match: "/admin/iuran" },
+    { label: "Laporan", href: "/admin/laporan", icon: BarChart3 },
+    { label: "Persetujuan", href: "/owner/persetujuan", icon: CheckSquare, group: "Kelola klub" },
+    { label: "Staf & Peran", href: "/owner/staf", icon: ShieldCheck, match: "/owner/staf" },
+    { label: "Pengaturan Klub", href: "/owner/pengaturan", icon: SlidersHorizontal },
     { label: "Langganan", href: "/owner/langganan", icon: CreditCard },
   ],
   admin: [

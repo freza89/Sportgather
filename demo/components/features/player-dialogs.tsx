@@ -91,7 +91,7 @@ export function MoveDialog({ players, onClose }: { players: Player[]; onClose: (
           {v.teams.map((t) => <option key={t.id} value={t.id}>{t.name} ({v.members(t.id).length}/{t.quota})</option>)}
         </Select>
         {over && <Note tone="warning">Kuota {team?.name} tidak cukup.</Note>}
-        {older.length > 0 && <Note tone="warning">{older.length} pemain berasal dari KU lebih tua. Ajukan play-down satu per satu dari halaman tim agar disetujui owner.</Note>}
+        {older.length > 0 && <Note tone="warning">{older.length} pemain berasal dari KU lebih tua. Tambahkan play-down satu per satu dari halaman tim.</Note>}
       </div>
     </Dialog>
   );

@@ -29,11 +29,11 @@ function AddDialog({ team, v, onClose }: { team: Team; v: View; onClose: () => v
   const kind = pick && playStatus(v.ku(pick), team);
   const add = () => pick && run(() => {
     const r = addToTeam(pick, team);
-    toast(r === "added" ? `${pick.name} masuk ke ${team.name}` : "Permintaan play-down terkirim ke owner", { tone: r === "added" ? "success" : "info" });
+    toast(r === "added" ? `${pick.name} masuk ke ${team.name}` : r === "approved" ? `Play-down ${pick.name} ke ${team.name} berlaku` : "Permintaan play-down terkirim ke owner", { tone: r === "requested" ? "info" : "success" });
     onClose();
   });
   return (
-    <Dialog open onOpenChange={(o) => !o && onClose()} title={`Tambah pemain ke ${team.name}`} footer={<><Button variant="secondary" onClick={onClose}>Batal</Button><Button loading={loading} disabled={!pick} onClick={add}>{kind === "play_down" ? "Ajukan ke owner" : "Tambahkan"}</Button></>}>
+    <Dialog open onOpenChange={(o) => !o && onClose()} title={`Tambah pemain ke ${team.name}`} footer={<><Button variant="secondary" onClick={onClose}>Batal</Button><Button loading={loading} disabled={!pick} onClick={add}>{kind === "play_down" && v.role !== "owner" ? "Ajukan ke owner" : "Tambahkan"}</Button></>}>
       <div className="flex flex-col gap-3">
         <Input label="Cari pemain" type="search" value={q} onChange={(e) => { setQ(e.target.value); setPick(null); }} />
         <div className="flex max-h-72 flex-col overflow-y-auto" role="group" aria-label="Hasil pencarian">
@@ -48,7 +48,7 @@ function AddDialog({ team, v, onClose }: { team: Team; v: View; onClose: () => v
           })}
           {!list.length && <p className="t-small py-4 text-center text-ink-2">Tidak ada pemain yang cocok.</p>}
         </div>
-        {kind === "play_down" && <Note tone="warning">Pemain dari KU lebih tua butuh persetujuan owner dan tidak bisa ikut kompetisi resmi di tim ini.</Note>}
+        {kind === "play_down" && <Note tone="warning">{v.role === "owner" ? "Play-down langsung berlaku karena Anda owner. Pemain" : "Pemain dari KU lebih tua butuh persetujuan owner dan"} tidak bisa ikut kompetisi resmi di tim ini.</Note>}
         {kind === "play_up" && <Note>Play-up langsung berlaku. Pemain pindah dari tim lamanya.</Note>}
       </div>
     </Dialog>

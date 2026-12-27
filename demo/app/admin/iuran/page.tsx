@@ -16,6 +16,7 @@ import { Dialog } from "@/components/ui/overlay";
 import { Table } from "@/components/ui/table";
 import { invoiceBadge } from "@/lib/badges";
 import { periode, persen, rupiah, rupiahRingkas, tanggalBulan } from "@/lib/format";
+import { actor } from "@/store";
 import { useServerAction } from "@/lib/use-server-action";
 import { recordCash, sendReminder, updateInvoice } from "@/store/actions/money";
 import { toast } from "@/store/toast";
@@ -30,7 +31,7 @@ function CashDialog({ invoiceId, onClose }: { invoiceId?: string; onClose: () =>
   const unpaid = v.invoices.filter((i) => i.status !== "paid");
   const [id, setId] = useState(invoiceId ?? "");
   const [date, setDate] = useState(v.today);
-  const [by, setBy] = useState("Dewi Lestari");
+  const [by, setBy] = useState(() => actor().name);
   const { loading, run } = useServerAction();
   const inv = unpaid.find((i) => i.id === id);
   const dateError = date > v.today ? "Tanggal tidak boleh di masa depan" : undefined;

@@ -2,6 +2,7 @@
 import { Star } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { SessionScores } from "@/components/features/session-scores";
 import { SkillBars } from "@/components/features/skill-bars";
 import { MobilePage } from "@/components/shell/mobile-shell";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -9,7 +10,7 @@ import { Avatar, Badge, Card, EmptyState, Note } from "@/components/ui/display";
 import { Textarea } from "@/components/ui/form";
 import { Chip, Tabs } from "@/components/ui/nav";
 import { Dialog } from "@/components/ui/overlay";
-import { bulanPendek, periode, tanggalPendek } from "@/lib/format";
+import { bulanPendek, periode } from "@/lib/format";
 import { averageScore, monthlyRecap, needsSharing, previousScores, reportOf, trend } from "@/lib/rapor";
 import { useServerAction } from "@/lib/use-server-action";
 import { shareReports } from "@/store/actions/assessment";
@@ -76,13 +77,7 @@ export function AssessmentScreen({ playerId }: { playerId: string }) {
             </>
           )}
           {tab === "sesi" && !recap && <Note>Bulan ini dinilai sekali sebulan, sebelum penilaian per sesi dipakai.</Note>}
-          {tab === "sesi" && recap?.rows.map((r) => (
-            <Card key={r.sessionId} className="flex shrink-0 flex-col gap-2 p-4">
-              <div className="flex items-center justify-between"><p className="t-medium">{tanggalPendek(r.date)}</p><span className="t-caption-bold text-ink-2">Rata-rata {averageScore(r)}</span></div>
-              <div className="flex flex-wrap gap-1.5">{Object.entries(r.scores).map(([s, n]) => <Badge key={s}>{s} {n}</Badge>)}</div>
-              {r.note && <p className="t-small text-ink-2">{r.note}</p>}
-            </Card>
-          ))}
+          {tab === "sesi" && recap && <SessionScores rows={recap.rows} showNote />}
         </>
       )}
       <Dialog open={confirm} onOpenChange={setConfirm} title={`${periode(month)} belum selesai`} desc={`Rapor ini baru berisi ${recap?.sessions ?? 0} sesi. Nilai sesi berikutnya bisa Anda kirim lagi lewat Perbarui rapor.`} footer={<><Button variant="secondary" onClick={() => setConfirm(false)}>Tunggu dulu</Button><Button loading={loading} onClick={share}>Bagikan sekarang</Button></>}><span /></Dialog>

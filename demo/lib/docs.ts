@@ -1,6 +1,8 @@
 import type { Player } from "@/store/types";
 
 export const DOCS = ["Akta kelahiran", "Kartu keluarga", "Pas foto"];
+/** Dokumen legalitas klub, semuanya opsional. [BELUM FINAL]: daftar ini masih bisa berubah. */
+export const CLUB_DOCS = ["Akta pendirian", "NPWP klub", "NIB / izin usaha", "Surat keterangan domisili", "Surat keanggotaan federasi"];
 const MAX_MB = 5;
 
 const MISSING: Record<Player["documents"], string[]> = {

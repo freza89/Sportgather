@@ -13,7 +13,7 @@ function emptied(s: DemoState): DemoState {
     ...s,
     ...none,
     staff: s.staff.filter((u) => u.role === "owner"),
-    club: { ...s.club, locations: [], bankAccount: { ...s.club.bankAccount, status: "none" } },
+    club: { ...s.club, docs: undefined, locations: [], bankAccount: { ...s.club.bankAccount, status: "none" } },
   };
 }
 

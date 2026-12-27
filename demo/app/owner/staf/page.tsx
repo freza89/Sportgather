@@ -21,7 +21,7 @@ import type { Staff } from "@/store/types";
 import { useView } from "@/store/view";
 
 const ACCESS = [
-  ["Owner", "Semua akses, termasuk rekening, persetujuan, dan langganan"],
+  ["Owner", "Super admin: bisa mengubah semua data, termasuk pekerjaan admin, rekening, persetujuan, dan langganan"],
   ["Admin", "Pemain, tim, jadwal, tagihan, pengumuman, laporan"],
   ["Pelatih", "Tim sendiri: absensi, penilaian skill, info ke orang tua"],
 ];

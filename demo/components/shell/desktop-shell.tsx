@@ -2,7 +2,7 @@
 import { LogOut } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Fragment, type ReactNode } from "react";
+import { Fragment, useEffect, type ReactNode } from "react";
 import { ClubLogo } from "@/components/features/club-logo";
 import { Avatar, Logo, Note, Skeleton } from "@/components/ui/display";
 import { cn } from "@/lib/cn";
@@ -22,6 +22,11 @@ export function DesktopShell({ area, children }: { area: "owner" | "admin"; chil
   const club = useDemo((s) => s.club);
   const user = useDemo((s) => s.staff.find((u) => u.id === (role === "owner" ? s.demoUsers.owner : s.demoUsers.admin)));
 
+  // Menu owner bisa lebih panjang dari layar: menu aktif selalu terlihat.
+  useEffect(() => {
+    document.querySelector('nav [aria-current="page"]')?.scrollIntoView({ block: "nearest" });
+  }, [path, role, hydrated]);
+
   if (BARE.includes(path)) return <main className="min-h-dvh">{children}</main>;
   if (!user) return null;
 
@@ -32,7 +37,7 @@ export function DesktopShell({ area, children }: { area: "owner" | "admin"; chil
       </div>
       <div className="flex-1 overflow-x-auto lg:overflow-visible">
         <div className="flex min-h-dvh min-w-[1180px]">
-          <aside className="sticky top-0 flex h-dvh w-[248px] shrink-0 flex-col gap-[22px] overflow-y-auto bg-navy-900 px-4 pt-8 pb-6">
+          <aside className="sticky top-0 flex h-dvh w-[248px] shrink-0 flex-col gap-[22px] bg-navy-900 px-4 pt-8 pb-6">
             <div className="flex flex-col gap-3.5">
               <Link href="/" aria-label="Ke halaman peluncur" className="ml-2 self-start">
                 <Logo variant="dark" />
@@ -45,7 +50,7 @@ export function DesktopShell({ area, children }: { area: "owner" | "admin"; chil
                 </div>
               </div>
             </div>
-            <nav aria-label="Menu utama" className="flex flex-1 flex-col gap-0.5">
+            <nav aria-label="Menu utama" className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto [scrollbar-color:var(--color-navy-700)_transparent] [scrollbar-width:thin]">
               {NAV[role].map((n) => {
                 const active = isActive(n, path);
                 return (
@@ -55,8 +60,8 @@ export function DesktopShell({ area, children }: { area: "owner" | "admin"; chil
                     href={n.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "t-medium flex h-10 items-center gap-3 rounded-control px-3",
-                      NAV[role].length > 9 && "[@media(max-height:820px)]:h-8", // menu panjang: tetap muat tanpa scroll di laptop
+                      "t-medium flex shrink-0 items-center gap-3 rounded-control px-3",
+                      NAV[role].length > 12 ? "h-8" : NAV[role].length > 9 ? "h-10 [@media(max-height:820px)]:h-8" : "h-10", // menu panjang: lebih rapat di laptop
                       active ? "bg-brand text-ink-inv" : "text-navy-muted hover:bg-navy-700 hover:text-ink-inv",
                     )}
                   >

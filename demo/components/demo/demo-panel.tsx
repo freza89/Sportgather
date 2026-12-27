@@ -6,6 +6,7 @@ import { Dialog } from "@/components/ui/overlay";
 import { kuChanges } from "@/lib/ku";
 import { serverDelay } from "@/lib/server";
 import { selectAcuan, useDemo } from "@/store";
+import { syncScores } from "@/store/actions/assessment";
 import { syncPending } from "@/store/actions/schedule";
 import { toast } from "@/store/toast";
 import type { KuRule } from "@/store/types";
@@ -28,10 +29,7 @@ export function DemoPanel({ open, onOpenChange }: { open: boolean; onOpenChange:
     if (on || pendingSync.length + pendingScores.length === 0) return;
     await serverDelay();
     if (syncPending()) toast("Absensi terkirim");
-    if (pendingScores.length) {
-      useDemo.setState({ pendingScores: [] });
-      toast("Penilaian terkirim");
-    }
+    if (syncScores()) toast("Penilaian terkirim");
   };
 
   return (

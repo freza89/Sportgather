@@ -49,8 +49,8 @@ export function confirmTransfer(invoiceId: string) {
   if (!done) return;
   const v = view();
   const text = `${invoiceLabel(done.inv)} ${done.player?.name} ${rupiah(done.inv.amount)}`;
-  v.addAudit({ actor: "Dewi Lestari", action: "Konfirmasi transfer", target: text });
-  v.notify("owner", `Uang masuk: ${text}`, "/owner/penyaluran");
+  v.addAudit({ actor: actor().name, action: "Konfirmasi transfer", target: text });
+  if (v.role !== "owner") v.notify("owner", `Uang masuk: ${text}`, "/owner/penyaluran");
   if (v.kids.some((k) => k.id === done.inv.playerId)) v.notify("parent", `Pembayaran diterima: ${text}`, `/ortu/kuitansi/${done.receiptId}`);
 }
 
@@ -61,7 +61,7 @@ export function rejectProof(invoiceId: string, reason: string) {
   patch(invoiceId, { proof: undefined, proofRejected: reason });
   const player = v.player(inv.playerId);
   const g = player && v.guardian(player);
-  v.addAudit({ actor: "Dewi Lestari", action: "Tolak bukti transfer", target: `${player?.name} · ${reason}` });
+  v.addAudit({ actor: actor().name, action: "Tolak bukti transfer", target: `${player?.name} · ${reason}` });
   if (g) v.pushWa({ to: g.phone, toName: g.name, kind: "info", text: `Halo ${sapaan(g.name)}, bukti transfer ${invoiceLabel(inv)} ${player.name} belum bisa kami terima: ${reason}. Kirim ulang di app.sportgather.example/bayar/${inv.id}` });
   if (v.kids.some((k) => k.id === inv.playerId)) v.notify("parent", `Bukti transfer ${player?.name} ditolak: ${reason}`, `/ortu/bayar/${inv.id}`);
 }
@@ -101,7 +101,7 @@ export function updateInvoice(invoiceId: string, change: { amount?: number; canc
       ? s.invoices.filter((i) => i.id !== invoiceId)
       : s.invoices.map((i) => (i.id === invoiceId ? { ...i, amount: change.amount ?? i.amount, note: reason } : i)),
   }));
-  v.addAudit({ actor: "Dewi Lestari", action: change.cancel ? "Batalkan tagihan" : "Ubah tagihan", target: `${v.player(inv.playerId)?.name} · ${reason}` });
+  v.addAudit({ actor: actor().name, action: change.cancel ? "Batalkan tagihan" : "Ubah tagihan", target: `${v.player(inv.playerId)?.name} · ${reason}` });
 }
 
 /** Nominal baru berlaku untuk tagihan berikutnya; tagihan yang sudah terbit tidak berubah. */

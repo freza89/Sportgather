@@ -14,6 +14,7 @@ import { kuFor, kuLabel } from "@/lib/ku";
 import { useServerAction } from "@/lib/use-server-action";
 import { atPlanLimit } from "@/store/actions/club";
 import { approveRegistration, rejectRegistration, requestRevision } from "@/store/actions/people";
+import { actor } from "@/store";
 import { toast } from "@/store/toast";
 import type { Registration } from "@/store/types";
 import { useView } from "@/store/view";
@@ -79,7 +80,7 @@ export default function VerifikasiPage() {
   const r = list.find((x) => x.id === picked) ?? list[0];
   const ku = r && kuLabel(kuFor(r.dob, v.acuan, v.kuRule));
   const pending = of("pending").length;
-  const viewDoc = (type: string) => { v.addAudit({ actor: "Dewi Lestari", action: "Lihat dokumen", target: `${type} · ${r?.child}` }); toast("Akses dokumen dicatat di audit log", { tone: "info" }); };
+  const viewDoc = (type: string) => { v.addAudit({ actor: actor().name, action: "Lihat dokumen", target: `${type} · ${r?.child}` }); toast("Akses dokumen dicatat di audit log", { tone: "info" }); };
 
   return (
     <>

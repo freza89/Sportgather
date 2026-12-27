@@ -1,7 +1,7 @@
 import { PLANS } from "@/lib/constants";
 import { inisial, samarkanRekening, sapaan } from "@/lib/format";
 import { actor, useDemo } from "../index";
-import type { Approval, Club, Competition, KuRule, Role, Staff } from "../types";
+import type { Approval, Club, ClubDoc, Competition, KuRule, Role, Staff } from "../types";
 import { buildView } from "../view";
 
 const view = () => buildView(useDemo.getState());
@@ -50,9 +50,16 @@ export const undoDecision = (id: string) =>
     };
   });
 
+/** Mengembalikan true bila langsung berlaku: pengaju adalah owner, kecuali ganti rekening yang tetap lewat OTP. */
 export function addApproval(a: Omit<Approval, "id" | "status" | "ago">) {
-  useDemo.setState((s) => ({ approvals: [{ ...a, id: `ap-${crypto.randomUUID().slice(0, 8)}`, status: "pending", ago: "baru saja" }, ...s.approvals] }));
+  const id = `ap-${crypto.randomUUID().slice(0, 8)}`;
+  useDemo.setState((s) => ({ approvals: [{ ...a, id, status: "pending", ago: "baru saja" }, ...s.approvals] }));
+  if (useDemo.getState().role === "owner" && a.type !== "bank_change") {
+    approve(id);
+    return true;
+  }
   useDemo.getState().notify("owner", `Butuh persetujuan: ${a.title}`, "/owner/persetujuan");
+  return false;
 }
 
 export function requestBankChange(to: { bank: string; number: string; holder: string }, by: string) {
@@ -71,7 +78,16 @@ export function requestBankChange(to: { bank: string; number: string; holder: st
   });
 }
 
-export const updateClub = (change: Partial<Omit<Club, "id" | "plan" | "bankAccount" | "locations" | "season">>) => useDemo.setState((s) => ({ club: { ...s.club, ...change } }));
+export function saveClubDoc(type: string, doc: ClubDoc) {
+  useDemo.setState((s) => ({ club: { ...s.club, docs: { ...s.club.docs, [type]: doc } } }));
+  useDemo.getState().addAudit({ actor: actor().name, action: "Simpan dokumen klub", target: type });
+}
+export function removeClubDoc(type: string) {
+  useDemo.setState((s) => ({ club: { ...s.club, docs: Object.fromEntries(Object.entries(s.club.docs ?? {}).filter(([k]) => k !== type)) } }));
+  useDemo.getState().addAudit({ actor: actor().name, action: "Hapus dokumen klub", target: type });
+}
+
+export const updateClub = (change: Partial<Omit<Club, "id" | "plan" | "bankAccount" | "locations" | "season" | "docs">>) => useDemo.setState((s) => ({ club: { ...s.club, ...change } }));
 
 export const addLocation = (l: { name: string; address: string; courts: number }) =>
   useDemo.setState((s) => ({ club: { ...s.club, locations: [...s.club.locations, { ...l, id: `loc_${crypto.randomUUID().slice(0, 8)}`, facilities: Array.from({ length: l.courts }, (_, i) => ({ id: `f_${crypto.randomUUID().slice(0, 8)}`, name: `Lapangan ${i + 1}`, kind: "court" as const, status: "ready" as const })) }] } }));
@@ -118,7 +134,7 @@ export function changePlan(name: string) {
 export function applyKuRule(rule: KuRule) {
   const s = useDemo.getState();
   s.setKuRule(rule);
-  s.addAudit({ actor: "Dewi Lestari", action: "Ganti aturan KU", target: rule === "MAX_N" ? "Maksimal N tahun" : "Di bawah N tahun" });
+  s.addAudit({ actor: actor().name, action: "Ganti aturan KU", target: rule === "MAX_N" ? "Maksimal N tahun" : "Di bawah N tahun" });
 }
 export const setPrimaryCompetition = (id: string) =>
   useDemo.setState((s) => ({

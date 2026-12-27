@@ -25,7 +25,7 @@ function NoteSheet({ player, value, onClose, onSave }: { player: Player; value: 
   const [text, setText] = useState(value);
   return (
     <Sheet open onOpenChange={(o) => !o && onClose()} title={`Catatan untuk ${player.name}`} footer={<Button block onClick={() => { onSave(text.trim()); onClose(); }}>Simpan catatan</Button>}>
-      <Textarea label="Catatan sesi ini" rows={4} maxLength={200} value={text} hint="Hanya pelatih yang melihat. Jadi bahan catatan rapor bulanan." onChange={(e) => setText(e.target.value)} />
+      <Textarea label="Catatan sesi ini" rows={4} maxLength={200} value={text} hint="Hanya pelatih yang melihat; orang tua hanya melihat nilainya. Jadi bahan catatan rapor bulanan." onChange={(e) => setText(e.target.value)} />
     </Sheet>
   );
 }

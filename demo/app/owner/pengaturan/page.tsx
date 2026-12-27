@@ -91,10 +91,10 @@ function PengaturanPage({ initial }: { initial: Tab }) {
           : <Button onClick={() => { setF(clubForm(club)); setEdit(true); }}>Edit profil</Button>)}
       </PageHeader>
       <Tabs label="Pengaturan klub" value={tab} onChange={setTab} tabs={[{ value: "profil", label: "Profil klub" }, { value: "rekening", label: "Rekening penerimaan" }, { value: "lokasi", label: "Lokasi latihan" }]} />
-      {tab === "profil" && (edit ? <ClubProfileForm club={club} f={f} setF={setF} err={err} /> : <ClubProfileView club={club} />)}
+      {tab === "profil" && (edit ? <ClubProfileForm club={club} f={f} setF={setF} err={err} /> : <ClubProfileView club={club} today={v.today} />)}
       {tab === "lokasi" && <div className="max-w-[720px]"><LocationsCard v={v} /></div>}
       {tab === "rekening" && (
-        <div className="grid grid-cols-2 items-start gap-6">
+        <div className="max-w-[720px]">
           <Card className="flex flex-col gap-3.5">
             <div className="flex items-center justify-between"><h2 className="t-h3">Rekening penerimaan</h2>{acc.status !== "none" && <Badge tone="success">Terverifikasi</Badge>}</div>
             {acc.status === "none" ? (
@@ -113,7 +113,6 @@ function PengaturanPage({ initial }: { initial: Tab }) {
               </>
             )}
           </Card>
-          <LocationsCard v={v} />
         </div>
       )}
       {bank && <BankDialog v={v} onClose={() => setBank(false)} />}
