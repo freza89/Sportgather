@@ -75,7 +75,7 @@ function KenaikanForm() {
       {over.length > 0 && <Note tone="warning">Melebihi kuota: {over.map((t) => `${t.name} (${load.get(t.id)}/${t.quota})`).join(", ")}. Pilih tim lain atau lepas centang beberapa pemain.</Note>}
       <Table caption="Pemain yang naik KU" rows={[...rows.filter((r) => r.decide), ...rows.filter((r) => !r.decide)]} rowKey={(r) => r.p.id} empty={<EmptyState title="Tidak ada pemain yang perlu naik KU" />} columns={[
         { key: "c", header: <span className="sr-only">Pilih</span>, width: 56, cell: (r) => <Checkbox hideLabel label={`Ikutkan ${r.p.name}`} checked={!off.includes(r.p.id)} onChange={(c) => setOff(c ? off.filter((x) => x !== r.p.id) : [...off, r.p.id])} /> },
-        { key: "p", header: "Pemain", cell: (r) => <span className="flex items-center gap-2.5"><Avatar initials={r.p.initials} /><span className="t-medium">{r.p.name}</span></span> },
+        { key: "p", header: "Pemain", cell: (r) => <span className="flex items-center gap-2.5"><Avatar initials={r.p.initials} photo={r.p.photo} /><span className="t-medium">{r.p.name}</span></span> },
         { key: "u", header: "Usia di acuan baru", cell: (r) => usia(ageAt(r.p.dob, NEXT_ACUAN)) },
         { key: "d", header: "Dari", cell: (r) => <Badge>{v.team(r.p.teamId)?.name}</Badge> },
         { key: "k", header: "Ke", width: 250, cell: (r) => r.decide ? (

@@ -52,7 +52,7 @@ function PreviewDialog({ change, onClose }: { change: Change | null; onClose: ()
         <ul className="flex flex-col">
           {changes.slice(0, 5).map((c) => (
             <li key={c.player.id} className="flex items-center gap-3 border-b border-line py-2.5">
-              <Avatar initials={c.player.initials} />
+              <Avatar initials={c.player.initials} photo={c.player.photo} />
               <span className="min-w-0 flex-1"><span className="t-medium block">{c.player.name}</span><span className="t-caption text-ink-2">{ageAt(c.player.dob, to.ref).years} tahun di tanggal acuan</span></span>
               <Badge>{kuLabel(c.before)}</Badge><span aria-label="menjadi">→</span><Badge tone="green">{kuLabel(c.after)}</Badge>
             </li>

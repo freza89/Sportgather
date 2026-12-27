@@ -8,6 +8,7 @@ import { Avatar, Badge, Card, EmptyState, Note } from "@/components/ui/display";
 import { Checkbox, Dropzone, KV } from "@/components/ui/extra";
 import { Input, Select } from "@/components/ui/form";
 import { cn } from "@/lib/cn";
+import { docFileError, DOCS } from "@/lib/docs";
 import { inisial } from "@/lib/format";
 import { kuFor, kuLabel } from "@/lib/ku";
 import { useServerAction } from "@/lib/use-server-action";
@@ -19,7 +20,6 @@ import { useView } from "@/store/view";
 
 const KEY = "daftar-anak";
 const INITIAL = { step: 1, name: "", dob: "", sex: "", school: "", medical: "", docs: {} as Record<string, string> };
-const DOCS = ["Akta kelahiran", "Kartu keluarga", "Pas foto"];
 
 export default function DaftarAnak() {
   const v = useView();
@@ -37,7 +37,7 @@ export default function DaftarAnak() {
   const go = (step: number) => run(() => { set({ step }); setTouched(false); });
 
   if (sent) return <MobilePage title="Pendaftaran terkirim" sub={v.club.name}><Card><EmptyState icon={CheckCircle2} title={`${sent} sudah didaftarkan`} desc="Admin memeriksa dokumen, biasanya dalam 1 hari kerja. Kabar berikutnya dikirim lewat WhatsApp."><ButtonLink href="/ortu">Ke beranda</ButtonLink><Button variant="secondary" onClick={() => setSent(null)}>Daftarkan anak lain</Button></EmptyState></Card></MobilePage>;
-  const file = (doc: string) => (f: File) => { const e = !/\.(png|jpe?g|pdf)$/i.test(f.name) ? "Gunakan JPG, PNG, atau PDF" : f.size > 5 * 1024 * 1024 ? "Ukuran file melebihi 5 MB" : undefined; setBad({ ...bad, [doc]: e }); if (!e) set({ docs: { ...d.docs, [doc]: f.name } }); };
+  const file = (doc: string) => (f: File) => { const e = docFileError(f); setBad({ ...bad, [doc]: e }); if (!e) set({ docs: { ...d.docs, [doc]: f.name } }); };
   const submit = () => run(() => {
     submitRegistration({ child: d.name.trim(), dob: d.dob, sex: d.sex as "M" | "F", school: d.school.trim(), medical: d.medical.trim() || "Tidak ada" });
     if (photo) updateConsent({ photoConsent: true });

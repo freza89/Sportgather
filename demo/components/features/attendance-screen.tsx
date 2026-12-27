@@ -81,7 +81,7 @@ export function AttendanceScreen({ sessionId }: { sessionId: string }) {
       {todo && left.length === 0 && <Card><EmptyState title="Semua pemain sudah ditandai" /></Card>}
       {(todo ? left : members).map((p) => (
         <Card key={p.id} role="group" aria-label={p.name} className="flex shrink-0 items-center gap-2.5 px-3 py-2">
-          <Avatar initials={p.initials} size={36} />
+          <Avatar initials={p.initials} photo={p.photo} size={36} />
           <span className="min-w-0 flex-1"><span className="t-medium block truncate">{p.name}</span>{RSVP_TEXT[reply(p.id)] && <span className="t-caption text-ink-2">{RSVP_TEXT[reply(p.id)]}</span>}</span>
           <span className="-mr-1.5 flex">
             {OPTIONS.map((o) => {

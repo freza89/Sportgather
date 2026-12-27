@@ -29,7 +29,7 @@ POS = ["Point Guard", "Shooting Guard", "Small Forward", "Power Forward", "Cente
 club = {
     "id": "club_bba", "name": "Belajar Basket Akademi", "sport": "Basket", "city": "Bandung", "founded": 2019,
     "plan": {"name": "Pro", "price": 699000, "maxAthletes": 150, "maxCoaches": 10, "renewsAt": "2028-01-01"},
-    "bankAccount": {"bank": "BCA", "last4": "4821", "holder": "Belajar Basket Akademi", "status": "verified"},
+    "bankAccount": {"bank": "BCA", "number": "0000004821", "last4": "4821", "holder": "Belajar Basket Akademi", "status": "verified"},
     "locations": [
         {"id": "loc_paj", "name": "GOR Pajajaran", "address": "Jl. Pajajaran, Bandung", "courts": 2},
         {"id": "loc_sap", "name": "Lapangan Saparua", "address": "Jl. Banda, Bandung", "courts": 1},
@@ -157,7 +157,7 @@ for f, l, t, s, d, gname, gphone, pos, num in fixed:
     p = add_player(f, l, t, s, d, g, pos, num)
     used.add(p["name"])
 players[0]["medical"] = "Asma ringan — bawa inhaler saat latihan"
-players[0]["attendance30d"] = 0.92
+players[0]["attendance30d"] = 0.88  # 7 dari 8 latihan, sama dengan riwayat di aplikasi
 players[5]["documents"] = "missing_birth_cert"
 players[7]["documents"] = "missing_photo"
 
@@ -266,7 +266,7 @@ fee_amount = {"fee_reg": 300000, "fee_elite": 450000, "fee_dev": 350000}
 statuses = ["paid"] * 125 + ["pending"] * 6 + ["overdue"] * 11
 random.shuffle(statuses)
 force = {"Raka Pratama": "overdue", "Nadia Azzahra": "pending", "Ahmad Fauzan": "pending", "Kayla Maharani": "paid", "Dimas Saputra": "paid", "Fikri Hakim": "paid", "Zahra Fauziah": "paid"}
-methods = ["QRIS", "QRIS", "QRIS", "VA BCA", "VA Mandiri", "GoPay", "ShopeePay", "Tunai"]
+methods = ["Transfer bank"] * 7 + ["Tunai"]
 for i, p in enumerate(active):
     team = next((t for t in teams if t["id"] == p["teamId"]), None)
     pkg = team["fee"] if team else "fee_dev"
@@ -280,34 +280,37 @@ for i, p in enumerate(active):
     inv = {"id": f"inv{i + 1:03d}", "playerId": p["id"], "period": "2027-10", "packageId": pkg, "amount": amount, "due": "2027-10-01" if st == "overdue" else "2027-10-10",
            "status": st, "note": note}
     if st == "paid":
-        m = "Tunai" if p["name"] == "Dimas Saputra" else ("GoPay" if p["name"] == "Fikri Hakim" else ("VA BCA" if p["name"] == "Kayla Maharani" else random.choice(methods)))
+        m = "Tunai" if p["name"] == "Dimas Saputra" else ("Transfer bank" if p["name"] in ("Fikri Hakim", "Kayla Maharani") else random.choice(methods))
         inv["method"] = m
         inv["paidAt"] = f"2027-10-0{min(5, random.randint(1, 7))}"  # tidak melewati TODAY
         if p["name"] == "Zahra Fauziah":  # selaras dengan riwayat h1
-            inv["method"], inv["paidAt"] = "QRIS", "2027-10-01"
+            inv["method"], inv["paidAt"] = "Transfer bank", "2027-10-01"
     invoices.append(inv)
+
+# Dua orang tua sudah mengirim bukti transfer dan menunggu dicek admin
+name_of = {p["id"]: p["name"] for p in players}
+guardian_of = {p["id"]: next(g["name"] for g in guardians if g["id"] == p["guardianIds"][0]) for p in players}
+waiting = [i for i in invoices if i["status"] == "pending" and name_of[i["playerId"]] not in ("Ahmad Fauzan", "Nadia Azzahra")][:2]
+for inv, day in zip(waiting, ("2027-10-04", "2027-10-05")):
+    inv["proof"] = {"at": day, "sender": guardian_of[inv["playerId"]].split(" ", 1)[1], "file": f"bukti-transfer-{inv['id']}.jpg"}
+
+zahra["attendance30d"] = 0.89
+zahra["school"] = players[0]["school"]
+zahra["documents"] = "missing_docs"  # contoh alur unggah akta & KK oleh orang tua
 
 # history for Ahmad + Zahra (parent demo)
 history = [
-    {"id": "h1", "playerId": zahra["id"], "label": "Iuran Okt", "date": "2027-10-01", "method": "QRIS", "amount": 255000},
-    {"id": "h2", "playerId": players[0]["id"], "label": "Iuran Sep", "date": "2027-09-05", "method": "VA BCA", "amount": 450000},
-    {"id": "h3", "playerId": zahra["id"], "label": "Iuran Sep", "date": "2027-09-05", "method": "QRIS", "amount": 255000},
-    {"id": "h4", "playerId": players[0]["id"], "label": "Iuran Agu", "date": "2027-08-03", "method": "GoPay", "amount": 450000},
-]
-
-payouts = [
-    {"id": "po1", "date": "2027-10-08", "tx": 18, "gross": 6350000, "midtransFee": 63500, "platformFee": 45000, "net": 6241500, "status": "scheduled", "scheme": "split"},
-    {"id": "po2", "date": "2027-10-01", "tx": 38, "gross": 12950000, "midtransFee": 129500, "platformFee": 95000, "net": 12725500, "status": "paid", "scheme": "split"},
-    {"id": "po3", "date": "2027-09-24", "tx": 12, "gross": 4200000, "midtransFee": 42000, "platformFee": 30000, "net": 4128000, "status": "paid", "scheme": "split"},
-    {"id": "po4", "date": "2027-09-17", "tx": 9, "gross": 3150000, "midtransFee": 31500, "platformFee": 22500, "net": 3096000, "status": "paid", "scheme": "iris"},
-    {"id": "po5", "date": "2027-09-10", "tx": 41, "gross": 14300000, "midtransFee": 143000, "platformFee": 102500, "net": 14054500, "status": "paid", "scheme": "split"},
+    {"id": "h1", "playerId": zahra["id"], "label": "Iuran Okt", "date": "2027-10-01", "method": "Transfer bank", "amount": 255000},
+    {"id": "h2", "playerId": players[0]["id"], "label": "Iuran Sep", "date": "2027-09-05", "method": "Transfer bank", "amount": 450000},
+    {"id": "h3", "playerId": zahra["id"], "label": "Iuran Sep", "date": "2027-09-05", "method": "Transfer bank", "amount": 255000},
+    {"id": "h4", "playerId": players[0]["id"], "label": "Iuran Agu", "date": "2027-08-03", "method": "Transfer bank", "amount": 450000},
 ]
 
 # Penerima beasiswa yang masih menunggu: pemain elite yang belum mendapat potongan
 scholar = next(p for p in players if p["teamId"] == "t_ku14e")
 approvals = [
     {"id": "ap1", "type": "bank_change", "title": "Ganti rekening penerimaan", "by": "Dewi Lestari (Admin)", "ago": "2 jam lalu", "status": "pending",
-     "from": {"bank": "BCA", "last4": "4821", "holder": "Belajar Basket Akademi"}, "to": {"bank": "Mandiri", "last4": "1907", "holder": "Belajar Basket Akademi", "nameMatch": True},
+     "from": {"bank": "BCA", "number": "0000004821", "last4": "4821", "holder": "Belajar Basket Akademi"}, "to": {"bank": "Mandiri", "number": "0000000001907", "last4": "1907", "holder": "Belajar Basket Akademi", "nameMatch": True},
      "reason": "Rekening BCA akan ditutup akhir bulan; klub memindahkan operasional ke Mandiri."},
     {"id": "ap2", "type": "play_down", "title": "Play-down KU: Kayla Maharani", "playerId": players[1]["id"], "toTeamId": "t_ku10", "by": "Coach Andi", "ago": "kemarin", "status": "pending",
      "detail": "Dari KU12 Elite ke KU10 Development untuk sesi latihan saja (cedera ringan, adaptasi).", "reason": "Pemulihan cedera pergelangan kaki."},
@@ -333,7 +336,7 @@ assessments = [
 
 announcements = [
     {"id": "an1", "title": "Jadwal uji tanding KU12", "teamIds": ["t_ku12e", "t_ku12d"], "body": "Uji tanding vs Sky Academy, Sabtu 9 Okt pukul 08.00 di GOR Pajajaran. Kumpul 07.30.", "audience": "Tim KU12", "date": "2027-10-03", "read": 28, "total": 31, "by": "Coach Andi"},
-    {"id": "an2", "title": "Pembayaran iuran Oktober", "teamIds": None, "body": "Iuran Oktober sudah terbit. Bayar lewat aplikasi dengan QRIS, Virtual Account, atau e-wallet paling lambat 10 Okt.", "audience": "Semua", "date": "2027-10-01", "read": 131, "total": 142, "by": "Admin"},
+    {"id": "an2", "title": "Pembayaran iuran Oktober", "teamIds": None, "body": "Iuran Oktober sudah terbit. Transfer ke rekening klub, lalu kirim buktinya di aplikasi paling lambat 10 Okt.", "audience": "Semua", "date": "2027-10-01", "read": 131, "total": 142, "by": "Admin"},
     {"id": "an3", "title": "Foto kegiatan festival", "teamIds": None, "body": "Foto Festival Mini Basket sudah tersedia di galeri klub. Terima kasih sudah hadir.", "audience": "Semua", "date": "2027-09-25", "read": 120, "total": 142, "by": "Admin"},
 ]
 
@@ -364,8 +367,7 @@ for m in range(5, 11):
     trx(f"{ym}-03", "out", "Operasional", "Internet, air minum, dan kebersihan", 950000, "Tunai")
     if m in IURAN:
         n, amount = IURAN[m]
-        trx(f"{ym}-10", "in", "Iuran", f"Iuran {NAMA_BULAN[m]}, {n} pembayaran", amount, "Online & tunai")
-        trx(f"{ym}-10", "out", "Biaya transaksi", f"Midtrans & fee platform, {n} transaksi", round(amount * 0.01) + n * 2500, "Dipotong otomatis")
+        trx(f"{ym}-10", "in", "Iuran", f"Iuran {NAMA_BULAN[m]}, {n} pembayaran", amount, "Transfer & tunai")
     for day, kind, category, desc, amount in LAIN[m]:
         trx(f"{ym}-{day}", kind, category, desc, amount)
 
@@ -386,7 +388,7 @@ seed = {
     "club": club, "staff": staff, "teams": teams, "players": players, "guardians": guardians,
     "registrations": registrations, "competitions": competitions, "sessions": sessions, "rsvp": rsvp,
     "feePackages": fee_packages, "discounts": discounts, "invoices": invoices, "paymentHistory": history,
-    "payouts": payouts, "transactions": transactions, "openingBalance": {"date": "2027-05-01", "amount": 12500000}, "approvals": approvals, "skillAspects": skill_aspects, "assessments": assessments,
+    "transactions": transactions, "openingBalance": {"date": "2027-05-01", "amount": 12500000}, "approvals": approvals, "skillAspects": skill_aspects, "assessments": assessments,
     "announcements": announcements, "importPreview": import_preview,
     "demoUsers": {
         "owner": "u_owner", "admin": "u_admin", "coach": "u_andi",

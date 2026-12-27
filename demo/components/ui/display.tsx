@@ -16,17 +16,17 @@ export function Logo({ variant = "light" }: { variant?: "light" | "dark" }) {
   );
 }
 
-export function Avatar({ initials, size = 32 }: { initials: string; size?: number }) {
+export function Avatar({ initials, photo, size = 32 }: { initials: string; photo?: string; size?: number }) {
   return (
     <span
       aria-hidden
-      style={{ width: size, height: size }}
+      style={{ width: size, height: size, backgroundImage: photo && `url(${photo})` }}
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-full bg-brand-tint text-brand-dark",
+        "inline-flex shrink-0 items-center justify-center rounded-full bg-brand-tint bg-cover bg-center text-brand-dark",
         size >= 56 ? "t-h2" : "t-caption-bold",
       )}
     >
-      {initials}
+      {!photo && initials}
     </span>
   );
 }

@@ -14,8 +14,8 @@ Sebelum mulai: tekan **Reset data demo** di halaman `/`.
 | 5 | 2:45 | Orang tua | `/ortu` Beranda Bu Rina → Jadwal → RSVP Kamis: Izin (alasan) | "Orang tua cukup satu ketukan." |
 | 6 | 3:15 | Pelatih | `/pelatih` → angka Izin di kartu "Minggu ini" hari Kamis bertambah (0 → 1) → Mulai absensi → aktifkan Mode offline → simpan → matikan offline | "Pelatih tahu siapa yang datang. Absen 30 detik, tetap jalan tanpa sinyal di GOR." |
 | 7 | 4:15 | Owner | Dashboard → sesi hari ini "Selesai · n hadir" | "Owner melihat sesi berjalan tanpa bertanya." |
-| 8 | 4:45 | Orang tua | Bayar iuran Ahmad → QRIS → Simulasikan berhasil → kuitansi | "Bayar lewat QRIS/VA/e-wallet; kuitansi otomatis ke WhatsApp." |
-| 9 | 5:30 | Admin → Owner | Tagihan: Ahmad jadi Lunas · QRIS → Owner Penyaluran: nominal menunggu bertambah | "Tidak ada rekap manual. Dana masuk ke rekening klub lewat Midtrans Split, potongannya transparan." |
+| 8 | 4:45 | Orang tua | Bayar iuran Ahmad → lihat rekening klub → Pakai bukti contoh → Kirim bukti transfer | "Uang langsung masuk ke rekening klub, tanpa potongan. Orang tua cukup transfer dan kirim bukti." |
+| 9 | 5:30 | Admin → Owner | Tagihan: Ahmad "Bukti perlu dicek" → Cek bukti → Uang sudah masuk → Lunas + kuitansi WhatsApp → Owner Keuangan: saldo bertambah Rp450.000 | "Admin tidak perlu mencari bukti di chat. Sekali klik, tagihan lunas dan saldo klub ikut berubah." |
 | 10 | 6:15 | Owner | Persetujuan → ganti rekening → perbandingan → (jangan disetujui) | "Hal sensitif butuh persetujuan owner + OTP — aman dari penyalahgunaan." |
 | 11 | 6:45 | Orang tua | Rapor Ahmad | "Orang tua melihat perkembangan anak, bukan hanya tagihan." Tutup. |
 

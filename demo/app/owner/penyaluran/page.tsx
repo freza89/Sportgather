@@ -4,11 +4,10 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
 import { BalanceCard } from "@/components/features/balance-card";
 import { CashflowChart } from "@/components/features/cashflow-chart";
-import { PayoutTab } from "@/components/features/payout-tab";
 import { TransactionDialog } from "@/components/features/transaction-dialog";
 import { PageHeader } from "@/components/shell/desktop-shell";
 import { Button, IconButton } from "@/components/ui/button";
-import { Badge, Card, EmptyState, Note, StatCard } from "@/components/ui/display";
+import { Badge, Card, EmptyState, StatCard } from "@/components/ui/display";
 import { MoreMenu } from "@/components/ui/extra";
 import { Select } from "@/components/ui/form";
 import { Chip, Tabs } from "@/components/ui/nav";
@@ -18,14 +17,13 @@ import { downloadCsv } from "@/lib/csv";
 import { byCategory, lastMonths, ledger, sumOf, type LedgerRow } from "@/lib/finance";
 import { bulanPendek, periode, persen, rupiah, rupiahRingkas, tanggalSaja } from "@/lib/format";
 import { useServerAction } from "@/lib/use-server-action";
-import { finishBankVerification } from "@/store/actions/club";
 import { removeTransaction, restoreTransaction } from "@/store/actions/money";
 import { toast } from "@/store/toast";
 import { useView } from "@/store/view";
 
-type Tab = "ringkasan" | "transaksi" | "penyaluran";
+type Tab = "ringkasan" | "transaksi";
 type Kind = "all" | "in" | "out";
-const TABS: { value: Tab; label: string }[] = [{ value: "ringkasan", label: "Ringkasan" }, { value: "transaksi", label: "Transaksi" }, { value: "penyaluran", label: "Penyaluran" }];
+const TABS: { value: Tab; label: string }[] = [{ value: "ringkasan", label: "Ringkasan" }, { value: "transaksi", label: "Transaksi" }];
 const signed = (n: number) => `${n < 0 ? "-" : ""}${rupiahRingkas(Math.abs(n))}`;
 
 function Amount({ r }: { r: LedgerRow }) {
@@ -60,7 +58,7 @@ function KeuanganPage({ initial }: { initial: Tab }) {
   const [kind, setKind] = useState<Kind>("all");
   const [category, setCategory] = useState("");
   const [form, setForm] = useState<{ type: "in" | "out"; row?: LedgerRow } | null>(null);
-  const { loading, run } = useServerAction();
+  const { run } = useServerAction();
   const all = useMemo(() => ledger(v), [v]);
   const months = lastMonths(v.period);
   const flows = months.map((period) => { const r = all.filter((x) => x.date.startsWith(period)); return { period, in: sumOf(r, "in"), out: sumOf(r, "out") }; });
@@ -69,8 +67,6 @@ function KeuanganPage({ initial }: { initial: Tab }) {
   const now = flows[at];
   const before = flows[at - 1];
   const net = now.in - now.out;
-  const next = v.waitingPayout;
-  const held = next?.status === "held";
   const listed = rows.filter((r) => (kind === "all" || r.type === kind) && (!category || r.category === category));
   const categories = [...new Set(rows.filter((r) => kind === "all" || r.type === kind).map((r) => r.category))].sort();
   const open = (k: Kind, c = "") => { setKind(k); setCategory(c); setTab("transaksi"); };
@@ -84,31 +80,17 @@ function KeuanganPage({ initial }: { initial: Tab }) {
 
   return (
     <>
-      <PageHeader title="Keuangan" sub="Uang masuk, uang keluar, dan penyaluran dana klub">{first}</PageHeader>
-      {held && (
-        <Note tone="warning">
-          <span className="flex flex-wrap items-center gap-x-4">
-            Penyaluran ditahan: {next.heldReason}.
-            <button type="button" disabled={loading} className="t-button h-8 underline underline-offset-4" onClick={() => run(() => { finishBankVerification(); toast("Rekening terverifikasi, penyaluran terjadwal lagi"); })}>
-              {loading ? "Memverifikasi…" : "Simulasikan verifikasi selesai"}
-            </button>
-          </span>
-        </Note>
-      )}
-      {!held && v.club.bankAccount.status === "pending" && <Note tone="warning">Pengajuan ganti rekening menunggu keputusan di halaman Persetujuan.</Note>}
+      <PageHeader title="Keuangan" sub="Uang masuk, uang keluar, dan saldo klub">{first}</PageHeader>
       <div className="relative">
         <Tabs label="Keuangan" tabs={TABS} value={tab} onChange={setTab} />
-        {tab !== "penyaluran" && (
-          <div className="absolute top-0 right-0 flex items-center gap-1">
-            <IconButton label="Bulan sebelumnya" className="hover:bg-line disabled:opacity-40" disabled={at <= 0} onClick={() => { setMonth(months[at - 1]); setCategory(""); }}><ChevronLeft size={18} strokeWidth={1.75} aria-hidden /></IconButton>
-            <p className="t-h3 min-w-36 text-center" aria-live="polite">{periode(month)}</p>
-            <IconButton label="Bulan berikutnya" className="hover:bg-line disabled:opacity-40" disabled={at >= months.length - 1} onClick={() => { setMonth(months[at + 1]); setCategory(""); }}><ChevronRight size={18} strokeWidth={1.75} aria-hidden /></IconButton>
-          </div>
-        )}
+        <div className="absolute top-0 right-0 flex items-center gap-1">
+          <IconButton label="Bulan sebelumnya" className="hover:bg-line disabled:opacity-40" disabled={at <= 0} onClick={() => { setMonth(months[at - 1]); setCategory(""); }}><ChevronLeft size={18} strokeWidth={1.75} aria-hidden /></IconButton>
+          <p className="t-h3 min-w-36 text-center" aria-live="polite">{periode(month)}</p>
+          <IconButton label="Bulan berikutnya" className="hover:bg-line disabled:opacity-40" disabled={at >= months.length - 1} onClick={() => { setMonth(months[at + 1]); setCategory(""); }}><ChevronRight size={18} strokeWidth={1.75} aria-hidden /></IconButton>
+        </div>
       </div>
 
-      {tab === "penyaluran" && <PayoutTab v={v} />}
-      {tab !== "penyaluran" && all.length === 0 && <Card><EmptyState icon={Receipt} title="Belum ada uang masuk atau keluar" desc="Iuran yang lunas masuk otomatis. Pengeluaran seperti sewa lapangan dan honor pelatih bisa Anda catat sendiri.">{first}</EmptyState></Card>}
+      {all.length === 0 && <Card><EmptyState icon={Receipt} title="Belum ada uang masuk atau keluar" desc="Iuran yang lunas masuk otomatis. Pengeluaran seperti sewa lapangan dan honor pelatih bisa Anda catat sendiri.">{first}</EmptyState></Card>}
 
       {tab === "ringkasan" && all.length > 0 && (
         <>
@@ -134,7 +116,7 @@ function KeuanganPage({ initial }: { initial: Tab }) {
               </li>
             ))}</ul>
           </Card>
-          <p className="t-caption text-ink-2">Iuran dihitung saat orang tua membayar, sebelum cair ke rekening. Pengeluaran dan pemasukan lain adalah angka contoh.</p>
+          <p className="t-caption text-ink-2">Iuran transfer dihitung setelah admin memastikan uangnya masuk ke rekening klub. Pengeluaran dan pemasukan lain adalah angka contoh.</p>
         </>
       )}
 

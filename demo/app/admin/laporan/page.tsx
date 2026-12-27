@@ -6,9 +6,10 @@ import { Button } from "@/components/ui/button";
 import { Badge, Card } from "@/components/ui/display";
 import { IconBox } from "@/components/ui/extra";
 import { Input, Select } from "@/components/ui/form";
-import { DOC_BADGE, invoiceBadge, PAYOUT_BADGE } from "@/lib/badges";
+import { DOC_BADGE, invoiceBadge } from "@/lib/badges";
 import { KU_LIST } from "@/lib/constants";
 import { downloadCsv, type Cell } from "@/lib/csv";
+import { ledger } from "@/lib/finance";
 import { periode, persen, rentang, tanggalSaja, usia } from "@/lib/format";
 import { ageAt, kuLabel } from "@/lib/ku";
 import { averageScore } from "@/lib/rapor";
@@ -25,8 +26,8 @@ interface Report { id: string; title: string; desc: string; icon: LucideIcon; ow
 const REPORTS: Report[] = [
   { id: "pemain-per-ku", title: "Daftar pemain per KU", desc: "Nama, tgl lahir, KU, tim — untuk pendaftaran kompetisi", icon: Users, build: (v, ps) => [["KU", "Nama", "Tgl lahir", "Usia di tgl acuan", "Tim", "Dokumen"], ps.toSorted((a, b) => (Number(v.ku(a)) || 99) - (Number(v.ku(b)) || 99) || a.name.localeCompare(b.name)).map((p) => [kuLabel(v.ku(p)), p.name, tanggalSaja(p.dob), usia(ageAt(p.dob, v.acuan)), v.team(p.teamId)?.name ?? "Belum ada tim", DOC_BADGE[p.documents][1]])] },
   { id: "kehadiran", title: "Rekap kehadiran", desc: "Per pemain dan tim, 30 hari terakhir", icon: ClipboardCheck, build: (v, ps) => [["Nama", "Tim", "Kehadiran 30 hari"], ps.filter((p) => p.teamId).map((p) => [p.name, v.team(p.teamId)?.name, p.attendance30d === null ? "Belum ada" : persen(p.attendance30d)])] },
-  { id: "iuran", title: "Rekap iuran", desc: "Tagihan, terbayar, terlambat, tunai vs online", icon: Wallet, build: (v, ps, f) => { const ids = new Set(ps.map((p) => p.id)); return [["Nama", "Tagihan", "Nominal", "Jatuh tempo", "Status", "Metode"], v.invoices.filter((i) => ids.has(i.playerId) && i.due >= f.from && i.due <= f.to).map((i) => [v.player(i.playerId)?.name, invoiceLabel(i), i.amount, tanggalSaja(i.due), invoiceBadge(i, v.today)[1], i.method ?? ""])]; } },
-  { id: "penyaluran", title: "Penyaluran dana", desc: "Bruto, biaya Midtrans, fee platform, diterima", icon: ArrowLeftRight, build: (v, _, f) => [["Tanggal cair", "Transaksi", "Bruto", "Biaya Midtrans", "Fee platform", "Diterima", "Status"], v.payouts.filter((p) => p.date >= f.from && p.date <= f.to).map((p) => [tanggalSaja(p.date), p.tx, p.gross, p.midtransFee, p.platformFee, p.net, PAYOUT_BADGE[p.status][1]])] },
+  { id: "iuran", title: "Rekap iuran", desc: "Tagihan, terbayar, terlambat, tunai vs transfer", icon: Wallet, build: (v, ps, f) => { const ids = new Set(ps.map((p) => p.id)); return [["Nama", "Tagihan", "Nominal", "Jatuh tempo", "Status", "Metode"], v.invoices.filter((i) => ids.has(i.playerId) && i.due >= f.from && i.due <= f.to).map((i) => [v.player(i.playerId)?.name, invoiceLabel(i), i.amount, tanggalSaja(i.due), invoiceBadge(i, v.today)[1], i.method ?? ""])]; } },
+  { id: "buku-kas", title: "Buku kas", desc: "Uang masuk dan keluar klub", icon: ArrowLeftRight, owner: true, build: (v, _, f) => [["Tanggal", "Keterangan", "Kategori", "Metode", "Masuk", "Keluar"], ledger(v).filter((r) => r.date >= f.from && r.date <= f.to).map((r) => [tanggalSaja(r.date), r.desc, r.category, r.method, r.type === "in" ? r.amount : "", r.type === "out" ? r.amount : ""])] },
   { id: "rapor", title: "Rapor perkembangan", desc: "Penilaian skill per pemain, semua periode", icon: Star, build: (v, ps) => { const ids = new Set(ps.map((p) => p.id)); return [["Nama", "Periode", ...v.skillAspects, "Rata-rata"], v.assessments.filter((a) => ids.has(a.playerId)).map((a) => [v.player(a.playerId)?.name, periode(a.period), ...v.skillAspects.map((s) => a.scores[s] ?? ""), averageScore(a)])]; } },
   { id: "audit-log", title: "Audit log", desc: "Akses dokumen & perubahan sensitif", icon: FileText, owner: true, build: (v) => [["Waktu", "Pelaku", "Aksi", "Objek"], v.auditLog.map((a) => [a.at.replace("T", " "), a.actor, a.action, a.target])] },
 ];
@@ -72,7 +73,7 @@ export default function LaporanPage() {
           <Select label="Tim" value={f.team} onChange={(e) => setF({ ...f, team: e.target.value })}><option value="">Semua tim</option>{v.teams.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</Select>
           <Select label="KU" value={f.ku} onChange={(e) => setF({ ...f, ku: e.target.value })}><option value="">Semua KU</option>{KU_LIST.map((k) => <option key={k} value={k}>KU{k}</option>)}</Select>
         </div>
-        <p className="t-caption text-ink-2">{players.length} pemain cocok dengan filter. Periode dipakai untuk rekap iuran dan penyaluran dana.</p>
+        <p className="t-caption text-ink-2">{players.length} pemain cocok dengan filter. Periode dipakai untuk rekap iuran dan buku kas.</p>
       </Card>
     </>
   );

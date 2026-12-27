@@ -12,6 +12,7 @@ import { Chip } from "@/components/ui/nav";
 import { Table } from "@/components/ui/table";
 import { DOC_BADGE, invoiceBadge } from "@/lib/badges";
 import { KU_LIST } from "@/lib/constants";
+import { docsToReview } from "@/lib/docs";
 import { usia } from "@/lib/format";
 import { ageAt, kuLabel } from "@/lib/ku";
 import type { Player } from "@/store/types";
@@ -37,7 +38,7 @@ function PemainPage() {
     const g = v.guardian(p);
     return !term || p.name.toLowerCase().includes(term) || !!g?.name.toLowerCase().includes(term) || (digits.length >= 4 && !!g?.phone.replace(/\D/g, "").includes(digits));
   };
-  const rows = v.active.filter((p) => (ku === null || String(v.ku(p)) === ku) && (!incomplete || p.documents !== "complete") && match(p));
+  const rows = v.active.filter((p) => (ku === null || String(v.ku(p)) === ku) && (!incomplete || p.documents !== "complete" || docsToReview(p).length > 0) && match(p));
   if (sort) {
     const val = (p: Player) => (sort.key === "name" ? p.name : sort.key === "age" ? p.dob : (v.team(p.teamId)?.name ?? "~"));
     rows.sort((a, b) => val(a).localeCompare(val(b)) * sort.dir * (sort.key === "age" ? -1 : 1));
@@ -92,11 +93,11 @@ function PemainPage() {
           : <EmptyState icon={Search} title="Tidak ada pemain yang cocok"><Button variant="secondary" onClick={reset}>Reset filter</Button></EmptyState>}
         columns={[
           { key: "c", width: 56, header: <Checkbox hideLabel label="Pilih semua di halaman ini" checked={shown.length > 0 && shown.every((p) => sel.includes(p.id))} onChange={(c) => setSel(c ? [...new Set([...sel, ...shown.map((p) => p.id)])] : sel.filter((id) => !shown.some((p) => p.id === id)))} />, cell: (p) => <span onClick={(e) => e.stopPropagation()}><Checkbox hideLabel label={`Pilih ${p.name}`} checked={sel.includes(p.id)} onChange={(c) => setSel(c ? [...sel, p.id] : sel.filter((x) => x !== p.id))} /></span> },
-          { key: "p", header: head("name", "Pemain"), width: "26%", cell: (p) => <span className="flex items-center gap-2.5"><Avatar initials={p.initials} /><span><Link href={`/admin/pemain/${p.id}`} className="t-medium flex min-h-6 items-center hover:underline">{p.name}</Link><span className="t-caption text-ink-2">Orang tua terhubung</span></span></span> },
+          { key: "p", header: head("name", "Pemain"), width: "26%", cell: (p) => <span className="flex items-center gap-2.5"><Avatar initials={p.initials} photo={p.photo} /><span><Link href={`/admin/pemain/${p.id}`} className="t-medium flex min-h-6 items-center hover:underline">{p.name}</Link><span className="t-caption text-ink-2">Orang tua terhubung</span></span></span> },
           { key: "u", header: head("age", "Usia di tgl acuan"), cell: (p) => usia(ageAt(p.dob, v.acuan)) },
           { key: "k", header: "KU", cell: (p) => <Badge tone="green">{kuLabel(v.ku(p))}</Badge> },
           { key: "t", header: head("team", "Tim"), cell: (p) => v.team(p.teamId)?.name ?? <span className="text-ink-2">Belum ada tim</span> },
-          { key: "d", header: "Dokumen", cell: (p) => <Badge tone={DOC_BADGE[p.documents][0]}>{DOC_BADGE[p.documents][1]}</Badge> },
+          { key: "d", header: "Dokumen", cell: (p) => (docsToReview(p).length ? <Badge tone="info">Perlu diperiksa</Badge> : <Badge tone={DOC_BADGE[p.documents][0]}>{DOC_BADGE[p.documents][1]}</Badge>) },
           { key: "i", header: "Iuran Okt", cell: (p) => { const inv = v.currentInvoice(p.id); if (!inv) return <span className="text-ink-2">–</span>; const b = inv.note?.startsWith("Beasiswa") ? (["brand", inv.note] as const) : inv.status === "paid" ? (["success", "Lunas"] as const) : inv.status === "overdue" ? (["danger", "Terlambat"] as const) : invoiceBadge(inv, v.today); return <Badge tone={b[0]}>{b[1]}</Badge>; } },
           { key: "x", header: <span className="sr-only">Buka</span>, width: 48, cell: () => <ChevronRight size={18} strokeWidth={1.75} className="text-ink-2" aria-hidden /> },
         ]}

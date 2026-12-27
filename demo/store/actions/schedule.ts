@@ -54,8 +54,10 @@ export function syncPending() {
   return pendingSync.length;
 }
 
-function tellTeam(teamId: string | null, text: (guardian: string) => string) {
+/** `short` masuk ke notifikasi aplikasi orang tua demo, `text` ke WhatsApp. */
+function tellTeam(teamId: string | null, short: string, text: (guardian: string) => string) {
   const v = view();
+  if (v.kids.some((k) => !teamId || v.members(teamId).includes(k))) v.notify("parent", short, "/ortu/jadwal");
   const seen = new Set<string>();
   // Contoh pesan cukup untuk keluarga demo + 4 orang tua lain agar kotak WhatsApp tetap terbaca.
   const members = (teamId ? v.members(teamId) : v.active).toSorted((a, b) => Number(v.kids.includes(b)) - Number(v.kids.includes(a)));
@@ -105,7 +107,7 @@ export function createSession(input: NewSession) {
     rsvp: [...st.rsvp, ...made.flatMap((x) => members.map((p) => ({ sessionId: x.id, playerId: p.id, status: "pending" as const, reason: null })))],
   }));
   const v = view();
-  const told = tellTeam(input.teamId, (g) => `Halo ${g}, jadwal baru: ${sessionTitle(v, made[0])}, ${tanggalPendek(input.date)} pukul ${input.start} di ${v.location(input.locationId)?.name}.${weeks > 1 ? ` Berulang ${weeks} minggu.` : ""} Mohon isi RSVP di aplikasi.`);
+  const told = tellTeam(input.teamId, `Jadwal baru: ${sessionTitle(v, made[0])}, ${tanggalPendek(input.date)} pukul ${input.start}`, (g) => `Halo ${g}, jadwal baru: ${sessionTitle(v, made[0])}, ${tanggalPendek(input.date)} pukul ${input.start} di ${v.location(input.locationId)?.name}.${weeks > 1 ? ` Berulang ${weeks} minggu.` : ""} Mohon isi RSVP di aplikasi.`);
   v.notify("coach", `Jadwal baru: ${sessionTitle(v, made[0])}, ${tanggalPendek(input.date)}`, "/pelatih");
   return told;
 }
@@ -118,14 +120,14 @@ export function updateSession(id: string, change: Pick<Session, "start" | "end" 
   if (!x) return;
   useDemo.setState((s) => ({ sessions: s.sessions.map((y) => (y.id === id || (all && sameSeries(x, y)) ? { ...y, ...change } : y)) }));
   const v = view();
-  tellTeam(x.teamId, (g) => `Halo ${g}, ${sessionTitle(v, x)} ${tanggalPendek(x.date)} berubah menjadi pukul ${change.start} di ${v.location(change.locationId)?.name}.`);
+  tellTeam(x.teamId, `Jadwal berubah: ${sessionTitle(v, x)}, ${tanggalPendek(x.date)} menjadi pukul ${change.start}`, (g) => `Halo ${g}, ${sessionTitle(v, x)} ${tanggalPendek(x.date)} berubah menjadi pukul ${change.start} di ${v.location(change.locationId)?.name}.`);
 }
 export function cancelSession(id: string, all: boolean) {
   const x = useDemo.getState().sessions.find((y) => y.id === id);
   if (!x) return;
   useDemo.setState((s) => ({ sessions: s.sessions.map((y) => (y.id === id || (all && sameSeries(x, y)) ? { ...y, status: "cancelled" } : y)) }));
   const v = view();
-  tellTeam(x.teamId, (g) => `Halo ${g}, ${sessionTitle(v, x)} ${tanggalPendek(x.date)} pukul ${x.start} dibatalkan.`);
+  tellTeam(x.teamId, `Dibatalkan: ${sessionTitle(v, x)}, ${tanggalPendek(x.date)}`, (g) => `Halo ${g}, ${sessionTitle(v, x)} ${tanggalPendek(x.date)} pukul ${x.start} dibatalkan.`);
   v.notify("coach", `Dibatalkan: ${sessionTitle(v, x)}, ${tanggalPendek(x.date)}`, "/pelatih");
 }
 export function markHoliday(date: string, title: string) {
@@ -136,5 +138,5 @@ export function markHoliday(date: string, title: string) {
       { id, date, start: null, end: null, teamId: null, type: "holiday", title, status: "holiday" },
     ],
   }));
-  return tellTeam(null, (g) => `Halo ${g}, latihan ${tanggalPendek(date)} diliburkan: ${title}.`);
+  return tellTeam(null, `Latihan ${tanggalPendek(date)} diliburkan: ${title}`, (g) => `Halo ${g}, latihan ${tanggalPendek(date)} diliburkan: ${title}.`);
 }

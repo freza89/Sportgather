@@ -20,6 +20,7 @@
   },
   "bankAccount": {
    "bank": "BCA",
+   "number": "0000004821",
    "last4": "4821",
    "holder": "Belajar Basket Akademi",
    "status": "verified"
@@ -215,7 +216,7 @@
    "documents": "complete",
    "school": "SD Al Azhar 30",
    "medical": "Asma ringan — bawa inhaler saat latihan",
-   "attendance30d": 0.92,
+   "attendance30d": 0.88,
    "joinedAt": "2025-03-01",
    "status": "active",
    "playStatus": "ok"
@@ -3478,10 +3479,10 @@
    "guardianIds": [
     "g001"
    ],
-   "documents": "complete",
-   "school": "SMA 3 Bandung",
+   "documents": "missing_docs",
+   "school": "SD Al Azhar 30",
    "medical": null,
-   "attendance30d": 0.86,
+   "attendance30d": 0.89,
    "joinedAt": "2024-05-01",
    "status": "active",
    "playStatus": "ok"
@@ -5791,7 +5792,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA BCA",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -5813,7 +5814,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-04"
   },
   {
@@ -5847,7 +5848,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": "Beasiswa 50%",
-   "method": "GoPay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -5883,7 +5884,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA BCA",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -5895,7 +5896,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-03"
   },
   {
@@ -5907,7 +5908,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "ShopeePay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -5919,7 +5920,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA BCA",
+   "method": "Transfer bank",
    "paidAt": "2027-10-02"
   },
   {
@@ -5931,7 +5932,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "GoPay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -5943,7 +5944,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -5955,7 +5956,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -5967,7 +5968,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -5979,7 +5980,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA BCA",
+   "method": "Transfer bank",
    "paidAt": "2027-10-03"
   },
   {
@@ -5991,7 +5992,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "GoPay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6003,7 +6004,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6015,7 +6016,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6027,7 +6028,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-04"
   },
   {
@@ -6051,7 +6052,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "GoPay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6063,7 +6064,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-04"
   },
   {
@@ -6075,7 +6076,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6087,7 +6088,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -6099,7 +6100,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA BCA",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6111,7 +6112,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA Mandiri",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6123,7 +6124,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "GoPay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6135,7 +6136,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "GoPay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6147,7 +6148,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA BCA",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6171,7 +6172,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA BCA",
+   "method": "Transfer bank",
    "paidAt": "2027-10-02"
   },
   {
@@ -6183,7 +6184,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "ShopeePay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -6195,7 +6196,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -6206,7 +6207,12 @@
    "amount": 300000,
    "due": "2027-10-10",
    "status": "pending",
-   "note": null
+   "note": null,
+   "proof": {
+    "at": "2027-10-04",
+    "sender": "Maya Putri",
+    "file": "bukti-transfer-inv037.jpg"
+   }
   },
   {
    "id": "inv038",
@@ -6217,7 +6223,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6229,7 +6235,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "ShopeePay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-02"
   },
   {
@@ -6241,7 +6247,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6253,7 +6259,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA Mandiri",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6265,7 +6271,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA Mandiri",
+   "method": "Transfer bank",
    "paidAt": "2027-10-03"
   },
   {
@@ -6277,7 +6283,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "ShopeePay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-02"
   },
   {
@@ -6289,7 +6295,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-04"
   },
   {
@@ -6301,7 +6307,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -6313,7 +6319,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA Mandiri",
+   "method": "Transfer bank",
    "paidAt": "2027-10-02"
   },
   {
@@ -6325,7 +6331,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA Mandiri",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6347,7 +6353,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA BCA",
+   "method": "Transfer bank",
    "paidAt": "2027-10-03"
   },
   {
@@ -6359,7 +6365,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA BCA",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6371,7 +6377,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA BCA",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -6383,7 +6389,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6395,7 +6401,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "ShopeePay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -6407,7 +6413,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA Mandiri",
+   "method": "Transfer bank",
    "paidAt": "2027-10-02"
   },
   {
@@ -6419,7 +6425,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "GoPay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6431,7 +6437,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA BCA",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -6443,7 +6449,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "ShopeePay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-03"
   },
   {
@@ -6455,7 +6461,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "ShopeePay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-04"
   },
   {
@@ -6479,7 +6485,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6501,7 +6507,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "GoPay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6513,7 +6519,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-02"
   },
   {
@@ -6524,7 +6530,12 @@
    "amount": 350000,
    "due": "2027-10-10",
    "status": "pending",
-   "note": null
+   "note": null,
+   "proof": {
+    "at": "2027-10-05",
+    "sender": "Yanto Hidayat",
+    "file": "bukti-transfer-inv064.jpg"
+   }
   },
   {
    "id": "inv065",
@@ -6535,7 +6546,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA Mandiri",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6547,7 +6558,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "GoPay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-02"
   },
   {
@@ -6559,7 +6570,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-03"
   },
   {
@@ -6607,7 +6618,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "GoPay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6629,7 +6640,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-03"
   },
   {
@@ -6641,7 +6652,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-02"
   },
   {
@@ -6653,7 +6664,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "GoPay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -6665,7 +6676,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-03"
   },
   {
@@ -6677,7 +6688,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "GoPay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-04"
   },
   {
@@ -6689,7 +6700,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA Mandiri",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -6711,7 +6722,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6723,7 +6734,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-04"
   },
   {
@@ -6735,7 +6746,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "GoPay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-04"
   },
   {
@@ -6757,7 +6768,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-03"
   },
   {
@@ -6769,7 +6780,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "GoPay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6781,7 +6792,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "ShopeePay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-03"
   },
   {
@@ -6793,7 +6804,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "ShopeePay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -6815,7 +6826,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -6839,7 +6850,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6861,7 +6872,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA Mandiri",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6873,7 +6884,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "GoPay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-04"
   },
   {
@@ -6905,7 +6916,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "GoPay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6917,7 +6928,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-04"
   },
   {
@@ -6939,7 +6950,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -6951,7 +6962,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA BCA",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -6963,7 +6974,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA BCA",
+   "method": "Transfer bank",
    "paidAt": "2027-10-03"
   },
   {
@@ -6975,7 +6986,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-04"
   },
   {
@@ -6987,7 +6998,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA BCA",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -6999,7 +7010,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA BCA",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -7023,7 +7034,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "GoPay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -7035,7 +7046,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "GoPay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-02"
   },
   {
@@ -7047,7 +7058,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-04"
   },
   {
@@ -7059,7 +7070,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA Mandiri",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -7071,7 +7082,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -7083,7 +7094,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA Mandiri",
+   "method": "Transfer bank",
    "paidAt": "2027-10-04"
   },
   {
@@ -7095,7 +7106,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -7107,7 +7118,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "ShopeePay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -7119,7 +7130,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-03"
   },
   {
@@ -7131,7 +7142,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-04"
   },
   {
@@ -7143,7 +7154,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "GoPay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -7155,7 +7166,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -7167,7 +7178,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-02"
   },
   {
@@ -7179,7 +7190,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "ShopeePay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -7191,7 +7202,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-04"
   },
   {
@@ -7203,7 +7214,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA BCA",
+   "method": "Transfer bank",
    "paidAt": "2027-10-02"
   },
   {
@@ -7215,7 +7226,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA BCA",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -7227,7 +7238,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA Mandiri",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -7259,7 +7270,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "GoPay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-03"
   },
   {
@@ -7271,7 +7282,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA Mandiri",
+   "method": "Transfer bank",
    "paidAt": "2027-10-02"
   },
   {
@@ -7283,7 +7294,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA BCA",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -7295,7 +7306,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "GoPay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -7329,7 +7340,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "ShopeePay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -7341,7 +7352,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -7353,7 +7364,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "ShopeePay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-02"
   },
   {
@@ -7365,7 +7376,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -7377,7 +7388,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "VA Mandiri",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   },
   {
@@ -7411,7 +7422,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "GoPay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-04"
   },
   {
@@ -7423,7 +7434,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": null,
-   "method": "ShopeePay",
+   "method": "Transfer bank",
    "paidAt": "2027-10-05"
   },
   {
@@ -7435,7 +7446,7 @@
    "due": "2027-10-10",
    "status": "paid",
    "note": "Diskon saudara 15%",
-   "method": "QRIS",
+   "method": "Transfer bank",
    "paidAt": "2027-10-01"
   }
  ],
@@ -7445,7 +7456,7 @@
    "playerId": "p143",
    "label": "Iuran Okt",
    "date": "2027-10-01",
-   "method": "QRIS",
+   "method": "Transfer bank",
    "amount": 255000
   },
   {
@@ -7453,7 +7464,7 @@
    "playerId": "p001",
    "label": "Iuran Sep",
    "date": "2027-09-05",
-   "method": "VA BCA",
+   "method": "Transfer bank",
    "amount": 450000
   },
   {
@@ -7461,7 +7472,7 @@
    "playerId": "p143",
    "label": "Iuran Sep",
    "date": "2027-09-05",
-   "method": "QRIS",
+   "method": "Transfer bank",
    "amount": 255000
   },
   {
@@ -7469,65 +7480,8 @@
    "playerId": "p001",
    "label": "Iuran Agu",
    "date": "2027-08-03",
-   "method": "GoPay",
+   "method": "Transfer bank",
    "amount": 450000
-  }
- ],
- "payouts": [
-  {
-   "id": "po1",
-   "date": "2027-10-08",
-   "tx": 18,
-   "gross": 6350000,
-   "midtransFee": 63500,
-   "platformFee": 45000,
-   "net": 6241500,
-   "status": "scheduled",
-   "scheme": "split"
-  },
-  {
-   "id": "po2",
-   "date": "2027-10-01",
-   "tx": 38,
-   "gross": 12950000,
-   "midtransFee": 129500,
-   "platformFee": 95000,
-   "net": 12725500,
-   "status": "paid",
-   "scheme": "split"
-  },
-  {
-   "id": "po3",
-   "date": "2027-09-24",
-   "tx": 12,
-   "gross": 4200000,
-   "midtransFee": 42000,
-   "platformFee": 30000,
-   "net": 4128000,
-   "status": "paid",
-   "scheme": "split"
-  },
-  {
-   "id": "po4",
-   "date": "2027-09-17",
-   "tx": 9,
-   "gross": 3150000,
-   "midtransFee": 31500,
-   "platformFee": 22500,
-   "net": 3096000,
-   "status": "paid",
-   "scheme": "iris"
-  },
-  {
-   "id": "po5",
-   "date": "2027-09-10",
-   "tx": 41,
-   "gross": 14300000,
-   "midtransFee": 143000,
-   "platformFee": 102500,
-   "net": 14054500,
-   "status": "paid",
-   "scheme": "split"
   }
  ],
  "transactions": [
@@ -7610,19 +7564,10 @@
    "category": "Iuran",
    "desc": "Iuran Mei, 112 pembayaran",
    "amount": 40150000,
-   "method": "Online & tunai"
+   "method": "Transfer & tunai"
   },
   {
    "id": "tr010",
-   "date": "2027-05-10",
-   "type": "out",
-   "category": "Biaya transaksi",
-   "desc": "Midtrans & fee platform, 112 transaksi",
-   "amount": 681500,
-   "method": "Dipotong otomatis"
-  },
-  {
-   "id": "tr011",
    "date": "2027-05-20",
    "type": "out",
    "category": "Perlengkapan",
@@ -7631,7 +7576,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr012",
+   "id": "tr011",
    "date": "2027-05-22",
    "type": "in",
    "category": "Pendaftaran",
@@ -7640,7 +7585,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr013",
+   "id": "tr012",
    "date": "2027-06-01",
    "type": "out",
    "category": "Honor pelatih",
@@ -7649,7 +7594,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr014",
+   "id": "tr013",
    "date": "2027-06-01",
    "type": "out",
    "category": "Honor pelatih",
@@ -7658,7 +7603,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr015",
+   "id": "tr014",
    "date": "2027-06-01",
    "type": "out",
    "category": "Honor pelatih",
@@ -7667,7 +7612,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr016",
+   "id": "tr015",
    "date": "2027-06-01",
    "type": "out",
    "category": "Honor pelatih",
@@ -7676,7 +7621,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr017",
+   "id": "tr016",
    "date": "2027-06-01",
    "type": "out",
    "category": "Sewa lapangan",
@@ -7685,7 +7630,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr018",
+   "id": "tr017",
    "date": "2027-06-01",
    "type": "out",
    "category": "Sewa lapangan",
@@ -7694,7 +7639,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr019",
+   "id": "tr018",
    "date": "2027-06-01",
    "type": "out",
    "category": "Langganan aplikasi",
@@ -7703,7 +7648,7 @@
    "method": "VA BCA"
   },
   {
-   "id": "tr020",
+   "id": "tr019",
    "date": "2027-06-03",
    "type": "out",
    "category": "Operasional",
@@ -7712,25 +7657,16 @@
    "method": "Tunai"
   },
   {
-   "id": "tr021",
+   "id": "tr020",
    "date": "2027-06-10",
    "type": "in",
    "category": "Iuran",
    "desc": "Iuran Juni, 115 pembayaran",
    "amount": 41200000,
-   "method": "Online & tunai"
+   "method": "Transfer & tunai"
   },
   {
-   "id": "tr022",
-   "date": "2027-06-10",
-   "type": "out",
-   "category": "Biaya transaksi",
-   "desc": "Midtrans & fee platform, 115 transaksi",
-   "amount": 699500,
-   "method": "Dipotong otomatis"
-  },
-  {
-   "id": "tr023",
+   "id": "tr021",
    "date": "2027-06-05",
    "type": "out",
    "category": "Kompetisi",
@@ -7739,7 +7675,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr024",
+   "id": "tr022",
    "date": "2027-06-12",
    "type": "out",
    "category": "Kompetisi",
@@ -7748,7 +7684,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr025",
+   "id": "tr023",
    "date": "2027-06-02",
    "type": "in",
    "category": "Sponsor",
@@ -7757,7 +7693,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr026",
+   "id": "tr024",
    "date": "2027-07-01",
    "type": "out",
    "category": "Honor pelatih",
@@ -7766,7 +7702,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr027",
+   "id": "tr025",
    "date": "2027-07-01",
    "type": "out",
    "category": "Honor pelatih",
@@ -7775,7 +7711,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr028",
+   "id": "tr026",
    "date": "2027-07-01",
    "type": "out",
    "category": "Honor pelatih",
@@ -7784,7 +7720,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr029",
+   "id": "tr027",
    "date": "2027-07-01",
    "type": "out",
    "category": "Honor pelatih",
@@ -7793,7 +7729,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr030",
+   "id": "tr028",
    "date": "2027-07-01",
    "type": "out",
    "category": "Sewa lapangan",
@@ -7802,7 +7738,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr031",
+   "id": "tr029",
    "date": "2027-07-01",
    "type": "out",
    "category": "Sewa lapangan",
@@ -7811,7 +7747,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr032",
+   "id": "tr030",
    "date": "2027-07-01",
    "type": "out",
    "category": "Langganan aplikasi",
@@ -7820,7 +7756,7 @@
    "method": "VA BCA"
   },
   {
-   "id": "tr033",
+   "id": "tr031",
    "date": "2027-07-03",
    "type": "out",
    "category": "Operasional",
@@ -7829,25 +7765,16 @@
    "method": "Tunai"
   },
   {
-   "id": "tr034",
+   "id": "tr032",
    "date": "2027-07-10",
    "type": "in",
    "category": "Iuran",
    "desc": "Iuran Juli, 118 pembayaran",
    "amount": 42350000,
-   "method": "Online & tunai"
+   "method": "Transfer & tunai"
   },
   {
-   "id": "tr035",
-   "date": "2027-07-10",
-   "type": "out",
-   "category": "Biaya transaksi",
-   "desc": "Midtrans & fee platform, 118 transaksi",
-   "amount": 718500,
-   "method": "Dipotong otomatis"
-  },
-  {
-   "id": "tr036",
+   "id": "tr033",
    "date": "2027-07-08",
    "type": "in",
    "category": "Pendaftaran",
@@ -7856,7 +7783,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr037",
+   "id": "tr034",
    "date": "2027-07-15",
    "type": "out",
    "category": "Perlengkapan",
@@ -7865,7 +7792,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr038",
+   "id": "tr035",
    "date": "2027-08-01",
    "type": "out",
    "category": "Honor pelatih",
@@ -7874,7 +7801,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr039",
+   "id": "tr036",
    "date": "2027-08-01",
    "type": "out",
    "category": "Honor pelatih",
@@ -7883,7 +7810,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr040",
+   "id": "tr037",
    "date": "2027-08-01",
    "type": "out",
    "category": "Honor pelatih",
@@ -7892,7 +7819,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr041",
+   "id": "tr038",
    "date": "2027-08-01",
    "type": "out",
    "category": "Honor pelatih",
@@ -7901,7 +7828,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr042",
+   "id": "tr039",
    "date": "2027-08-01",
    "type": "out",
    "category": "Sewa lapangan",
@@ -7910,7 +7837,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr043",
+   "id": "tr040",
    "date": "2027-08-01",
    "type": "out",
    "category": "Sewa lapangan",
@@ -7919,7 +7846,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr044",
+   "id": "tr041",
    "date": "2027-08-01",
    "type": "out",
    "category": "Langganan aplikasi",
@@ -7928,7 +7855,7 @@
    "method": "VA BCA"
   },
   {
-   "id": "tr045",
+   "id": "tr042",
    "date": "2027-08-03",
    "type": "out",
    "category": "Operasional",
@@ -7937,25 +7864,16 @@
    "method": "Tunai"
   },
   {
-   "id": "tr046",
+   "id": "tr043",
    "date": "2027-08-10",
    "type": "in",
    "category": "Iuran",
    "desc": "Iuran Agustus, 121 pembayaran",
    "amount": 43300000,
-   "method": "Online & tunai"
+   "method": "Transfer & tunai"
   },
   {
-   "id": "tr047",
-   "date": "2027-08-10",
-   "type": "out",
-   "category": "Biaya transaksi",
-   "desc": "Midtrans & fee platform, 121 transaksi",
-   "amount": 735500,
-   "method": "Dipotong otomatis"
-  },
-  {
-   "id": "tr048",
+   "id": "tr044",
    "date": "2027-08-01",
    "type": "out",
    "category": "Kompetisi",
@@ -7964,7 +7882,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr049",
+   "id": "tr045",
    "date": "2027-08-14",
    "type": "in",
    "category": "Jersey & merchandise",
@@ -7973,7 +7891,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr050",
+   "id": "tr046",
    "date": "2027-08-18",
    "type": "out",
    "category": "Perlengkapan",
@@ -7982,7 +7900,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr051",
+   "id": "tr047",
    "date": "2027-09-01",
    "type": "out",
    "category": "Honor pelatih",
@@ -7991,7 +7909,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr052",
+   "id": "tr048",
    "date": "2027-09-01",
    "type": "out",
    "category": "Honor pelatih",
@@ -8000,7 +7918,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr053",
+   "id": "tr049",
    "date": "2027-09-01",
    "type": "out",
    "category": "Honor pelatih",
@@ -8009,7 +7927,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr054",
+   "id": "tr050",
    "date": "2027-09-01",
    "type": "out",
    "category": "Honor pelatih",
@@ -8018,7 +7936,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr055",
+   "id": "tr051",
    "date": "2027-09-01",
    "type": "out",
    "category": "Sewa lapangan",
@@ -8027,7 +7945,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr056",
+   "id": "tr052",
    "date": "2027-09-01",
    "type": "out",
    "category": "Sewa lapangan",
@@ -8036,7 +7954,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr057",
+   "id": "tr053",
    "date": "2027-09-01",
    "type": "out",
    "category": "Langganan aplikasi",
@@ -8045,7 +7963,7 @@
    "method": "VA BCA"
   },
   {
-   "id": "tr058",
+   "id": "tr054",
    "date": "2027-09-03",
    "type": "out",
    "category": "Operasional",
@@ -8054,25 +7972,16 @@
    "method": "Tunai"
   },
   {
-   "id": "tr059",
+   "id": "tr055",
    "date": "2027-09-10",
    "type": "in",
    "category": "Iuran",
    "desc": "Iuran September, 124 pembayaran",
    "amount": 44150000,
-   "method": "Online & tunai"
+   "method": "Transfer & tunai"
   },
   {
-   "id": "tr060",
-   "date": "2027-09-10",
-   "type": "out",
-   "category": "Biaya transaksi",
-   "desc": "Midtrans & fee platform, 124 transaksi",
-   "amount": 751500,
-   "method": "Dipotong otomatis"
-  },
-  {
-   "id": "tr061",
+   "id": "tr056",
    "date": "2027-09-10",
    "type": "in",
    "category": "Pendaftaran",
@@ -8081,7 +7990,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr062",
+   "id": "tr057",
    "date": "2027-09-16",
    "type": "out",
    "category": "Perlengkapan",
@@ -8090,7 +7999,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr063",
+   "id": "tr058",
    "date": "2027-09-24",
    "type": "out",
    "category": "Operasional",
@@ -8099,7 +8008,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr064",
+   "id": "tr059",
    "date": "2027-10-01",
    "type": "out",
    "category": "Honor pelatih",
@@ -8108,7 +8017,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr065",
+   "id": "tr060",
    "date": "2027-10-01",
    "type": "out",
    "category": "Honor pelatih",
@@ -8117,7 +8026,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr066",
+   "id": "tr061",
    "date": "2027-10-01",
    "type": "out",
    "category": "Honor pelatih",
@@ -8126,7 +8035,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr067",
+   "id": "tr062",
    "date": "2027-10-01",
    "type": "out",
    "category": "Honor pelatih",
@@ -8135,7 +8044,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr068",
+   "id": "tr063",
    "date": "2027-10-01",
    "type": "out",
    "category": "Sewa lapangan",
@@ -8144,7 +8053,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr069",
+   "id": "tr064",
    "date": "2027-10-01",
    "type": "out",
    "category": "Sewa lapangan",
@@ -8153,7 +8062,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr070",
+   "id": "tr065",
    "date": "2027-10-01",
    "type": "out",
    "category": "Langganan aplikasi",
@@ -8162,7 +8071,7 @@
    "method": "VA BCA"
   },
   {
-   "id": "tr071",
+   "id": "tr066",
    "date": "2027-10-03",
    "type": "out",
    "category": "Operasional",
@@ -8171,7 +8080,7 @@
    "method": "Tunai"
   },
   {
-   "id": "tr072",
+   "id": "tr067",
    "date": "2027-10-02",
    "type": "in",
    "category": "Sponsor",
@@ -8180,7 +8089,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr073",
+   "id": "tr068",
    "date": "2027-10-03",
    "type": "out",
    "category": "Perlengkapan",
@@ -8189,7 +8098,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr074",
+   "id": "tr069",
    "date": "2027-10-04",
    "type": "in",
    "category": "Jersey & merchandise",
@@ -8198,7 +8107,7 @@
    "method": "Transfer bank"
   },
   {
-   "id": "tr075",
+   "id": "tr070",
    "date": "2027-10-05",
    "type": "out",
    "category": "Kompetisi",
@@ -8221,11 +8130,13 @@
    "status": "pending",
    "from": {
     "bank": "BCA",
+    "number": "0000004821",
     "last4": "4821",
     "holder": "Belajar Basket Akademi"
    },
    "to": {
     "bank": "Mandiri",
+    "number": "0000000001907",
     "last4": "1907",
     "holder": "Belajar Basket Akademi",
     "nameMatch": true
@@ -8354,7 +8265,7 @@
    "id": "an2",
    "title": "Pembayaran iuran Oktober",
    "teamIds": null,
-   "body": "Iuran Oktober sudah terbit. Bayar lewat aplikasi dengan QRIS, Virtual Account, atau e-wallet paling lambat 10 Okt.",
+   "body": "Iuran Oktober sudah terbit. Transfer ke rekening klub, lalu kirim buktinya di aplikasi paling lambat 10 Okt.",
    "audience": "Semua",
    "date": "2027-10-01",
    "read": 131,

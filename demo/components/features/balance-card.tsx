@@ -1,12 +1,11 @@
 "use client";
 import { useState } from "react";
-import { WithdrawButton } from "./withdraw-button";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/display";
 import { Input } from "@/components/ui/form";
 import { Dialog } from "@/components/ui/overlay";
 import { balance, type LedgerRow } from "@/lib/finance";
-import { rupiah, tanggalPendek, tanggalSaja } from "@/lib/format";
+import { rupiah, samarkanRekening, tanggalSaja } from "@/lib/format";
 import { useServerAction } from "@/lib/use-server-action";
 import { setOpeningBalance } from "@/store/actions/money";
 import { toast } from "@/store/toast";
@@ -27,22 +26,21 @@ function OpeningDialog({ v, onClose }: { v: View; onClose: () => void }) {
 
 export function BalanceCard({ v, rows }: { v: View; rows: LedgerRow[] }) {
   const [open, setOpen] = useState(false);
-  const b = balance(v, rows);
-  const next = v.waitingPayout;
-  const held = next?.status === "held";
+  const bank = v.club.bankAccount;
+  const waiting = v.proofs.reduce((n, i) => n + i.amount, 0);
   return (
     <Card tone="navy" className="flex items-center gap-10 p-6">
       <div className="flex flex-1 flex-col gap-1.5">
         <p className="t-caption-bold text-navy-muted">Saldo klub per {tanggalSaja(v.today)}</p>
-        <p className="t-hero">{money(b.total)}</p>
+        <p className="t-hero">{money(balance(v, rows))}</p>
         <p className="t-small text-navy-muted">Saldo awal {rupiah(v.openingBalance.amount)} + uang masuk - uang keluar</p>
       </div>
       <dl className="flex gap-10">
-        <div><dt className="t-caption text-navy-muted">Di rekening & kas</dt><dd className="t-h2">{money(b.available)}</dd><dd className="t-caption text-navy-muted">Bisa dipakai sekarang</dd></div>
-        <div><dt className="t-caption text-navy-muted">{held ? "Dana tertahan" : "Menunggu cair ke rekening"}</dt><dd className="t-h2">{rupiah(b.waiting)}</dd><dd className="t-caption text-navy-muted">{next?.tx ? `${held ? "Jadwal semula" : "Cair"} ${tanggalPendek(next.date)} · ${next.tx} transaksi` : "Belum ada pembayaran baru"}</dd></div>
+        <div><dt className="t-caption text-navy-muted">Rekening penerimaan</dt><dd className="t-h2">{bank.status === "none" ? "Belum diisi" : `${bank.bank} ${samarkanRekening(bank.last4)}`}</dd><dd className="t-caption text-navy-muted">Iuran masuk langsung ke sini</dd></div>
+        <div><dt className="t-caption text-navy-muted">Bukti transfer perlu dicek</dt><dd className="t-h2">{rupiah(waiting)}</dd><dd className="t-caption text-navy-muted">{v.proofs.length ? `${v.proofs.length} pembayaran, belum masuk saldo` : "Semua sudah dicek"}</dd></div>
       </dl>
       <div className="flex flex-col gap-2">
-        <WithdrawButton v={v} />
+        {v.proofs.length > 0 && <ButtonLink href="/admin/iuran?status=proof">Cek bukti transfer</ButtonLink>}
         <Button variant="secondary" onClick={() => setOpen(true)}>Atur saldo awal</Button>
       </div>
       {open && <OpeningDialog v={v} onClose={() => setOpen(false)} />}

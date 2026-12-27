@@ -11,6 +11,8 @@ export interface NavEntry {
   icon: LucideIcon;
   /** Awalan rute yang juga menandai menu ini aktif. */
   match?: string;
+  /** Halaman lain yang termasuk menu ini. */
+  also?: string;
 }
 
 export const ROLE_META: Record<Role, { label: string; home: string; icon: LucideIcon; desc: string; enter: string }> = {
@@ -25,7 +27,7 @@ export const NAV: Record<Role, NavEntry[]> = {
     { label: "Dashboard", href: "/owner", icon: Home },
     { label: "Keuangan", href: "/owner/penyaluran", icon: ArrowLeftRight },
     { label: "Persetujuan", href: "/owner/persetujuan", icon: CheckSquare },
-    { label: "Staf & Peran", href: "/owner/staf", icon: Users },
+    { label: "Staf & Peran", href: "/owner/staf", icon: Users, match: "/owner/staf" },
     { label: "Pengaturan Klub", href: "/owner/pengaturan", icon: SlidersHorizontal },
     { label: "Langganan", href: "/owner/langganan", icon: CreditCard },
   ],
@@ -48,9 +50,9 @@ export const NAV: Record<Role, NavEntry[]> = {
   ],
   parent: [
     { label: "Beranda", href: "/ortu", icon: Home },
+    { label: "Anak", href: "/ortu/anak", icon: Users, match: "/ortu/anak", also: "/ortu/rapor" },
     { label: "Jadwal", href: "/ortu/jadwal", icon: Calendar },
     { label: "Bayar", href: "/ortu/pembayaran", icon: Wallet, match: "/ortu/bayar" },
-    { label: "Rapor", href: "/ortu/rapor", icon: Star },
     { label: "Profil", href: "/ortu/profil", icon: User },
   ],
 };
@@ -59,7 +61,7 @@ export const NAV: Record<Role, NavEntry[]> = {
 export const cleanPath = (path: string) => (path.length > 1 ? path.replace(/\/$/, "") : path);
 
 export function isActive(entry: NavEntry, path: string) {
-  return path === entry.href || (!!entry.match && (path === entry.match || path.startsWith(`${entry.match}/`)));
+  return path === entry.href || path === entry.also || (!!entry.match && (path === entry.match || path.startsWith(`${entry.match}/`)));
 }
 
 /** Layar mobile tanpa navigasi bawah. */

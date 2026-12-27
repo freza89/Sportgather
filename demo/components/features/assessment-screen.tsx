@@ -45,7 +45,7 @@ export function AssessmentScreen({ playerId }: { playerId: string }) {
   };
   return (
     <MobilePage title="Penilaian skill" sub={`${p.name} · ${periode(v.period, true)}`} back="/pelatih/tim" footer={<div className="flex flex-col gap-2">{left.length > 0 && <p className="t-caption text-center text-ink-2">{left.length} aspek belum dinilai</p>}<Button block loading={loading} disabled={left.length > 0} onClick={save}>Simpan & bagikan ke orang tua</Button></div>}>
-      <Card className="flex shrink-0 items-center gap-2.5 p-3"><Avatar initials={p.initials} size={40} /><span className="flex-1"><span className="t-medium block">{p.name}</span><span className="t-caption text-ink-2">Pemain {at + 1} dari {members.length}{now ? " · sudah dibagikan" : ""}</span></span>{next.id !== playerId && <ButtonLink variant="ghost" className="px-2" href={`/pelatih/penilaian/${next.id}`}>Berikutnya ›</ButtonLink>}</Card>
+      <Card className="flex shrink-0 items-center gap-2.5 p-3"><Avatar initials={p.initials} photo={p.photo} size={40} /><span className="flex-1"><span className="t-medium block">{p.name}</span><span className="t-caption text-ink-2">Pemain {at + 1} dari {members.length}{now ? " · sudah dibagikan" : ""}</span></span>{next.id !== playerId && <ButtonLink variant="ghost" className="px-2" href={`/pelatih/penilaian/${next.id}`}>Berikutnya ›</ButtonLink>}</Card>
       <Card className="flex shrink-0 flex-col gap-3 p-4">
         {v.skillAspects.map((s) => (
           <fieldset key={s} className="flex flex-col gap-1.5">

@@ -1,16 +1,16 @@
 "use client";
-import { ArrowLeftRight, CheckCircle2, CheckSquare, Circle, CreditCard, Wallet, type LucideIcon } from "lucide-react";
+import { CheckCircle2, CheckSquare, Circle, CreditCard, Receipt, Wallet, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { PageHeader } from "@/components/shell/desktop-shell";
 import { Button, ButtonLink } from "@/components/ui/button";
-import { Avatar, Badge, Card, EmptyState, Note, StatCard, type BadgeTone } from "@/components/ui/display";
+import { Avatar, Badge, Card, EmptyState, StatCard, type BadgeTone } from "@/components/ui/display";
 import { BarChart, IconBox } from "@/components/ui/extra";
 import { Table } from "@/components/ui/table";
 import { sessionBadge } from "@/lib/badges";
 import { KU_LIST } from "@/lib/constants";
 import { downloadCsv } from "@/lib/csv";
-import { namaDepan, periode, persen, rupiah, rupiahRingkas, samarkanRekening, tanggalPendek, tanggalSaja } from "@/lib/format";
+import { namaDepan, periode, persen, rupiah, rupiahRingkas, tanggalSaja } from "@/lib/format";
 import { attendanceRate, duesSummary } from "@/lib/stats";
 import { toast } from "@/store/toast";
 import { byTime, useView, type View } from "@/store/view";
@@ -24,11 +24,7 @@ function attention(v: View, overdue: { count: number; amount: number }) {
     const kinds = [...new Set(pend.map((a) => APPROVAL_WORD[a.type]))].join(", ");
     items.push({ icon: CheckSquare, title: `${pend.length} permintaan persetujuan`, sub: kinds[0].toUpperCase() + kinds.slice(1), cta: "Tinjau", tone: "warning", href: "/owner/persetujuan" });
   }
-  const pay = v.waitingPayout;
-  if (pay && (pay.tx > 0 || pay.status === "held")) {
-    const held = pay.status === "held";
-    items.push({ icon: ArrowLeftRight, title: `${held ? "Dana tertahan" : "Dana cair"} ${rupiahRingkas(pay.net)}`, sub: held ? `Ditahan: ${pay.heldReason}` : `Cair ${tanggalPendek(pay.date)} ke ${v.club.bankAccount.bank} ${samarkanRekening(v.club.bankAccount.last4)}`, cta: held ? "Ditahan" : "Detail", tone: held ? "warning" : "success", href: "/owner/penyaluran/?tab=penyaluran" });
-  }
+  if (v.proofs.length) items.push({ icon: Receipt, title: `${v.proofs.length} bukti transfer perlu dicek`, sub: `${rupiah(v.proofs.reduce((n, i) => n + i.amount, 0))} menunggu konfirmasi admin`, cta: "Cek", tone: "info", href: "/admin/iuran?status=proof" });
   if (overdue.count) items.push({ icon: Wallet, title: `${overdue.count} tagihan terlambat`, sub: "Pengingat H+7 terkirim otomatis", cta: "Lihat", tone: "danger", href: "/admin/iuran?status=overdue" });
   if (v.active.length >= v.club.plan.maxAthletes * 0.9) items.push({ icon: CreditCard, title: `Pemakaian ${v.active.length} / ${v.club.plan.maxAthletes} pemain`, sub: `Paket ${v.club.plan.name} hampir penuh`, cta: "Upgrade", tone: "info", href: "/owner/langganan" });
   return items;
@@ -70,8 +66,6 @@ export default function DashboardPage() {
         <Button variant="secondary" onClick={download}>Unduh laporan</Button>
         <ButtonLink href="/owner/penyaluran">Lihat keuangan</ButtonLink>
       </PageHeader>
-
-      {v.club.bankAccount.status === "pending" && <Note tone="warning">Rekening penerimaan sedang menunggu verifikasi. Penyaluran bisa tertunda sampai proses ini selesai.</Note>}
 
       <div className="grid grid-cols-4 gap-5">
         <Link href="/admin/pemain" className="rounded-card"><StatCard label="Pemain aktif" value={String(v.active.length)} hint={joined ? `+${joined} pemain bulan ini` : isNew ? "Belum ada pemain" : v.club.season.name} hintTone={joined ? "success" : "neutral"} /></Link>

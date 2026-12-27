@@ -2,11 +2,6 @@
 export const APP_NAME = "SportGather";
 export const STORAGE_KEY = "sportgather-demo-v1";
 export const KU_LIST = [8, 10, 12, 14, 16] as const;
-/** Angka biaya contoh [BELUM FINAL]. */
-export const MIDTRANS_FEE_RATE = 0.01;
-export const PLATFORM_FEE = 2500;
-/** Biaya sekali pencairan sebelum jadwal. */
-export const WITHDRAW_FEE = 5000;
 export const PLANS = [
   { name: "Starter", price: 299_000, maxAthletes: 30, maxCoaches: 2, features: ["Hingga 30 atlet", "2 pelatih", "Analitik dasar", "Portal orang tua"] },
   { name: "Pro", price: 699_000, maxAthletes: 150, maxCoaches: 10, features: ["Hingga 150 atlet", "10 pelatih", "Analitik lanjutan", "Kelola pembayaran", "Dukungan prioritas"] },

@@ -1,5 +1,5 @@
 "use client";
-import { Calendar, Megaphone, Plus, Star, Users, Wallet } from "lucide-react";
+import { Calendar, CheckCircle2, Megaphone, Plus, Star, Users, Wallet } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { MobilePage } from "@/components/shell/mobile-shell";
@@ -11,7 +11,7 @@ import { IconBox, RowCard } from "@/components/ui/extra";
 import { Sheet } from "@/components/ui/overlay";
 import { RSVP_BADGE } from "@/lib/badges";
 import { cn } from "@/lib/cn";
-import { namaDepan, periode, persen, rupiah, sapaan, tanggalBulan, tanggalPendek } from "@/lib/format";
+import { mingguDari, namaDepan, periode, persen, rupiah, sapaan, tanggalBulan, tanggalPendek } from "@/lib/format";
 import { kuLabel } from "@/lib/ku";
 import { averageScore } from "@/lib/rapor";
 import { invoiceLabel } from "@/store/actions/money";
@@ -40,6 +40,15 @@ export default function BerandaOrtu() {
   const latest = v.assessments.filter((a) => a.playerId === child.id && a.shared).toSorted((a, b) => b.period.localeCompare(a.period))[0];
   const news = v.announcements.filter((a) => !a.scheduledFor && (a.guardianIds ? a.guardianIds.includes(parent.guardianId) : a.teamIds === null || v.kids.some((k) => k.teamId && a.teamIds?.includes(k.teamId)))).slice(0, 4);
   const team = v.team(child.teamId);
+  const week = upcoming.filter((x) => mingguDari(v.today).includes(x.date)).length;
+  const debt = bills.filter((b) => !b.proof).reduce((n, b) => n + b.amount, 0);
+  const detail = (tab: string) => `/ortu/anak/detail/?id=${child.id}&tab=${tab}`;
+  const tiles = [
+    { label: "Kehadiran", icon: CheckCircle2, value: child.attendance30d === null ? "–" : persen(child.attendance30d), hint: "30 hari terakhir", href: detail("kehadiran") },
+    { label: "Rapor", icon: Star, value: latest ? averageScore(latest) : "–", hint: latest ? `dari 5 · ${periode(latest.period, true)}` : "Belum ada penilaian", href: detail("rapor") },
+    { label: "Jadwal", icon: Calendar, value: `${week} kegiatan`, hint: "Sisa minggu ini", href: "/ortu/jadwal" },
+    { label: "Tagihan", icon: Wallet, value: debt ? rupiah(debt) : bills.length ? "Dicek admin" : "Lunas", hint: debt ? "Belum dibayar" : bills.length ? "Bukti sudah terkirim" : "Tidak ada tunggakan", href: "/ortu/pembayaran" },
+  ];
 
   return (
     <MobilePage title={`Halo, ${sapaan(parent.name)}`} sub={v.club.name} action={<NotificationBell role="parent" />}>
@@ -48,7 +57,7 @@ export default function BerandaOrtu() {
           const on = k.id === child.id;
           return (
             <button key={k.id} type="button" aria-pressed={on} onClick={() => v.setActiveChild(k.id)} className={cn("t-caption-bold flex h-10 shrink-0 items-center gap-2 rounded-full border pr-3.5 pl-1.5", on ? "border-navy-900 bg-navy-900 text-ink-inv" : "border-line bg-surface text-ink-2")}>
-              <Avatar initials={k.initials} size={28} />{namaDepan(k.name)} · {kuLabel(v.ku(k))}
+              <Avatar initials={k.initials} photo={k.photo} size={28} />{namaDepan(k.name)} · {kuLabel(v.ku(k))}
             </button>
           );
         })}
@@ -69,14 +78,17 @@ export default function BerandaOrtu() {
       {bills.map((b) => (
         <div key={b.id} className="flex shrink-0 items-center gap-3 rounded-card bg-warning-bg p-3.5">
           <Wallet size={20} strokeWidth={1.75} className="text-warning" aria-hidden />
-          <span className="min-w-0 flex-1"><span className="t-medium block">{b.packageId === "fee_reg_once" ? invoiceLabel(b) : `Iuran ${periode(b.period).split(" ")[0]}`} {rupiah(b.amount)}</span><span className="t-caption text-warning">Jatuh tempo {tanggalBulan(b.due)}</span></span>
-          <ButtonLink href={`/ortu/bayar/${b.id}`}>Bayar</ButtonLink>
+          <span className="min-w-0 flex-1"><span className="t-medium block">{b.packageId === "fee_reg_once" ? invoiceLabel(b) : `Iuran ${periode(b.period).split(" ")[0]}`} {rupiah(b.amount)}</span><span className="t-caption text-warning">{b.proof ? "Bukti terkirim, menunggu dicek admin" : b.proofRejected ? "Bukti ditolak, kirim ulang" : `Jatuh tempo ${tanggalBulan(b.due)}`}</span></span>
+          <ButtonLink variant={b.proof ? "secondary" : "primary"} href={`/ortu/bayar/${b.id}`}>{b.proof ? "Lihat" : "Bayar"}</ButtonLink>
         </div>
       ))}
 
       <div className="grid shrink-0 grid-cols-2 gap-2.5">
-        <Card className="p-3.5"><p className="t-caption text-ink-2">Kehadiran</p><p className="t-stat">{child.attendance30d === null ? "–" : persen(child.attendance30d)}</p></Card>
-        <Link href="/ortu/rapor" className="rounded-card"><Card className="p-3.5"><p className="t-caption text-ink-2">Skill rata-rata</p><p className="t-stat">{latest ? averageScore(latest) : "–"}</p></Card></Link>
+        {tiles.map((t) => (
+          <Link key={t.label} href={t.href} className="rounded-card">
+            <Card className="flex h-full flex-col gap-1 p-3.5"><span className="t-caption flex items-center gap-1.5 text-ink-2"><t.icon size={16} strokeWidth={1.75} className="text-brand-dark" aria-hidden />{t.label}</span><span className="t-h2">{t.value}</span><span className="t-caption text-ink-2">{t.hint}</span></Card>
+          </Link>
+        ))}
       </div>
 
       <h2 className="t-h3">Info terbaru</h2>

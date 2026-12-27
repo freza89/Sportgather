@@ -18,10 +18,12 @@ export interface Location {
 }
 export interface BankAccount {
   bank: string;
+  /** Hanya tampil utuh di layar bayar orang tua. */
+  number: string;
   last4: string;
   holder: string;
   /** none: klub baru yang belum mengisi rekening (state kosong). */
-  status: "verified" | "pending" | "none";
+  status: "verified" | "none";
 }
 export interface Club {
   id: string;
@@ -64,7 +66,9 @@ export interface Player {
   position: string;
   number: number;
   guardianIds: string[];
-  documents: "complete" | "missing_birth_cert" | "missing_photo";
+  documents: "complete" | "missing_docs" | "missing_birth_cert" | "missing_family_card" | "missing_photo";
+  /** Kiriman orang tua yang belum diverifikasi, per jenis dokumen. */
+  docUploads?: Record<string, { file: string; at: string; status: "review" | "rejected"; reason?: string }>;
   school: string;
   medical: string | null;
   /** null: pemain baru, belum punya riwayat kehadiran. */
@@ -75,11 +79,16 @@ export interface Player {
   playDownTeamId?: string;
   /** Potongan beasiswa (%) untuk tagihan berikutnya. */
   scholarship?: number;
+  /** Foto kecil (data URL), hanya di browser ini. */
+  photo?: string;
 }
 export interface Guardian {
   id: string;
   name: string;
   phone: string;
+  photo?: string;
+  email?: string;
+  address?: string;
   waOptIn: boolean;
   photoConsent: boolean;
 }
@@ -153,6 +162,9 @@ export interface Invoice {
   note: string | null;
   method?: string;
   paidAt?: string;
+  /** Bukti transfer yang menunggu dicek admin; tetap disimpan setelah lunas. */
+  proof?: { at: string; sender: string; file: string };
+  proofRejected?: string;
   /** Tanggal pengingat manual terakhir (maks. 1x per hari). */
   remindedAt?: string;
 }
@@ -164,21 +176,7 @@ export interface Payment {
   method: string;
   amount: number;
 }
-export interface Payout {
-  id: string;
-  date: string;
-  tx: number;
-  gross: number;
-  midtransFee: number;
-  platformFee: number;
-  net: number;
-  status: "scheduled" | "processing" | "paid" | "held" | "failed";
-  scheme: "split" | "iris";
-  heldReason?: string;
-  /** Diisi bila dicairkan owner sebelum jadwal; sudah dipotong dari `net`. */
-  withdrawFee?: number;
-}
-/** Baris buku kas yang dicatat manual. Iuran bulan berjalan dan biayanya dihitung dari tagihan (lib/finance.ts). */
+/** Baris buku kas yang dicatat manual. Iuran bulan berjalan dihitung dari tagihan (lib/finance.ts). */
 export interface Transaction {
   id: string;
   date: string;
@@ -200,8 +198,8 @@ export interface Approval {
   playerId?: string;
   toTeamId?: string;
   rejectReason?: string;
-  from?: { bank: string; last4: string; holder: string };
-  to?: { bank: string; last4: string; holder: string; nameMatch: boolean };
+  from?: { bank: string; number: string; last4: string; holder: string };
+  to?: { bank: string; number: string; last4: string; holder: string; nameMatch: boolean };
 }
 export interface Assessment {
   playerId: string;
@@ -261,7 +259,6 @@ export interface SeedData {
   discounts: Discount[];
   invoices: Invoice[];
   paymentHistory: Payment[];
-  payouts: Payout[];
   transactions: Transaction[];
   /** Uang klub sebelum catatan pertama di buku kas. */
   openingBalance: { date: string; amount: number };
@@ -308,13 +305,6 @@ export interface Notification {
   href: string;
   at: string;
   read: boolean;
-}
-/** Transaksi yang dibayar selama demo, untuk rincian penyaluran. */
-export interface PayoutTx {
-  payoutId: string;
-  playerId: string;
-  method: string;
-  gross: number;
 }
 export interface BillingSettings {
   issueDay: string;

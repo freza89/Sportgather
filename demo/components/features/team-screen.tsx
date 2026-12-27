@@ -41,7 +41,7 @@ function AddDialog({ team, v, onClose }: { team: Team; v: View; onClose: () => v
             const s = playStatus(v.ku(p), team);
             return (
               <button key={p.id} type="button" aria-pressed={pick === p} onClick={() => setPick(p)} className={`flex items-center gap-3 rounded-control px-3 py-2.5 text-left ${pick === p ? "bg-brand-tint" : "hover:bg-canvas"}`}>
-                <Avatar initials={p.initials} /><span className="flex-1"><span className="t-medium block">{p.name}</span><span className="t-caption text-ink-2">{kuLabel(v.ku(p))} · {v.team(p.teamId)?.name ?? "belum ada tim"}</span></span>
+                <Avatar initials={p.initials} photo={p.photo} /><span className="flex-1"><span className="t-medium block">{p.name}</span><span className="t-caption text-ink-2">{kuLabel(v.ku(p))} · {v.team(p.teamId)?.name ?? "belum ada tim"}</span></span>
                 {s !== "ok" && <Badge tone={s === "play_up" ? "info" : "warning"}>{s === "play_up" ? "Play-up" : "Play-down"}</Badge>}
               </button>
             );
@@ -83,7 +83,7 @@ export function TeamScreen({ id }: { id: string }) {
         <StatCard label="Sesi bulan ini" value={String(month.length)} hint={matches ? `${matches} pertandingan` : "Belum ada pertandingan"} />
       </div>
       <Table caption={`Pemain ${team.name}`} rows={m} rowKey={(p) => p.id} empty={<EmptyState icon={Users} title="Belum ada pemain di tim ini"><Button onClick={() => setAdding(true)}><Search size={18} strokeWidth={1.75} aria-hidden />Cari pemain</Button></EmptyState>} columns={[
-        { key: "p", header: "Pemain", width: "34%", cell: (p) => <span className="flex items-center gap-2.5"><Avatar initials={p.initials} /><Link href={`/admin/pemain/${p.id}`} className="t-medium flex min-h-6 items-center hover:underline">{p.name}</Link></span> },
+        { key: "p", header: "Pemain", width: "34%", cell: (p) => <span className="flex items-center gap-2.5"><Avatar initials={p.initials} photo={p.photo} /><Link href={`/admin/pemain/${p.id}`} className="t-medium flex min-h-6 items-center hover:underline">{p.name}</Link></span> },
         { key: "n", header: "No.", cell: (p) => p.number },
         { key: "o", header: "Posisi", cell: (p) => p.position },
         { key: "u", header: "Usia", cell: (p) => usia(ageAt(p.dob, v.acuan)) },

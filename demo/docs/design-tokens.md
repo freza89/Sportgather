@@ -85,6 +85,6 @@ Ukuran 18–22, stroke 1.75.
 - **Owner (sidebar)**: Dashboard, Keuangan, Persetujuan, Staf & Peran, Pengaturan Klub, Langganan.
 - **Admin (sidebar)**: Pemain, Verifikasi, Tim & KU, Jadwal, Iuran & Tagihan, Pengumuman, Laporan, Musim & Kompetisi.
 - **Pelatih (bottom nav)**: Beranda, Absensi, Tim, Penilaian, Pesan.
-- **Orang tua (bottom nav)**: Beranda, Jadwal, Bayar, Rapor, Profil.
+- **Orang tua (bottom nav)**: Beranda, Anak, Jadwal, Bayar, Profil.
 - Sidebar: logo (dark) → club switcher (avatar BB, "Belajar Basket Akademi", "Owner · Musim 2027") → nav → profil + logout di bawah.
 - Topbar desktop: kotak cari 380 px (placeholder "Cari pemain, tim, atau tagihan…"), lonceng, avatar.

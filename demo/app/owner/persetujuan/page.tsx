@@ -19,7 +19,7 @@ import { useView, type View } from "@/store/view";
 
 const ICON: Record<Approval["type"], LucideIcon> = { bank_change: Landmark, play_down: Layers, scholarship: Wallet, data_deletion: Trash2 };
 const NOTE: Record<Approval["type"], string> = {
-  bank_change: "Setelah disetujui, penyaluran dana ditahan sampai rekening baru selesai diverifikasi (1–2 hari kerja).",
+  bank_change: "Setelah disetujui, orang tua langsung melihat rekening baru di layar bayar. Pastikan rekeningnya benar milik klub.",
   play_down: "Play-down hanya untuk sesi latihan dan tidak berlaku di kompetisi resmi.",
   scholarship: "Potongan berlaku mulai tagihan berikutnya. Tagihan yang sudah terbit tidak berubah.",
   data_deletion: "Setelah disetujui, data dihapus dalam 14 hari sesuai UU PDP dan tidak bisa dikembalikan.",
@@ -73,7 +73,7 @@ export default function PersetujuanPage() {
   const undo = (x: Approval) => (x.type === "bank_change" ? undefined : { label: "Urungkan", onClick: () => undoDecision(x.id) });
   const doApprove = (x: Approval) => {
     approve(x.id);
-    toast(x.type === "bank_change" ? "Rekening diganti, penyaluran ditahan sampai terverifikasi" : "Permintaan disetujui", { action: undo(x) });
+    toast(x.type === "bank_change" ? "Rekening penerimaan diganti" : "Permintaan disetujui", { action: undo(x) });
   };
   const start = () => {
     if (!a) return;

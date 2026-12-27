@@ -2,10 +2,10 @@ import { useSyncExternalStore } from "react";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { STORAGE_KEY } from "@/lib/constants";
-import { freshSeed } from "./seed";
+import { freshSeed, STARTER_NOTIFICATIONS } from "./seed";
 import { slotId, type SlotKind } from "@/lib/ids";
 import type {
-  Attendance, AuditEntry, BillingSettings, KuRule, Notification, PayoutTx, Role, SeedData, WaMessage,
+  Attendance, AuditEntry, BillingSettings, KuRule, Notification, Role, SeedData, WaMessage,
 } from "./types";
 
 interface RuntimeData {
@@ -22,7 +22,6 @@ interface RuntimeData {
   startFromLogin: boolean;
   failDemo: boolean;
   notifications: Notification[];
-  payoutTx: PayoutTx[];
   billing: BillingSettings;
   paymentMethod: string;
   /** Isian yang belum dikirim, disimpan otomatis per formulir. */
@@ -65,8 +64,7 @@ function initialData(): SeedData & RuntimeData {
     emptyStateDemo: false,
     startFromLogin: false,
     failDemo: false,
-    notifications: [],
-    payoutTx: [],
+    notifications: STARTER_NOTIFICATIONS,
     billing: { issueDay: "Setiap tanggal 1", dueDay: "Tanggal 10", reminders: "H-3, H+0, H+7" },
     paymentMethod: "Virtual Account BCA",
     drafts: {},
@@ -115,7 +113,7 @@ export const useDemo = create<DemoState>()(
     }),
     {
       name: STORAGE_KEY,
-      version: 4,
+      version: 10,
       storage: createJSONStorage(() => localStorage),
       skipHydration: true, // dimuat oleh StoreHydrator setelah mount agar HTML statis cocok
       migrate: () => initialData() as DemoState, // bentuk data berubah: mulai dari seed

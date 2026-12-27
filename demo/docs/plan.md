@@ -1,6 +1,7 @@
 # Rencana demo klikable SportGather (M0)
 
 Status: disetujui 26 Des 2026 dengan semua rekomendasi P1–P9. Bagian 1 mencatat kondisi sebelum seed diperbaiki.
+Catatan 27 Des 2026: Midtrans ditunda, iuran masuk langsung ke rekening klub. Bagian yang menyebut Midtrans, payInvoice, atau penyaluran di bawah ini tidak berlaku lagi; lihat `screens.md`.
 Semua dokumen, `seed.json`, dan 3 screenshot Figma (OW-04, AD-03, OT-03) sudah dibaca.
 
 ## 1. Keputusan P1–P9 (rekomendasi dipakai)

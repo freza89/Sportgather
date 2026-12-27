@@ -31,7 +31,7 @@ export default function TimSaya() {
             return (
               <div key={p.id} className={`shrink-0 rounded-card border bg-surface ${open ? "border-brand" : "border-line"}`}>
                 <button type="button" aria-expanded={open} onClick={() => setOpenId(open ? null : p.id)} className="flex w-full items-center gap-2.5 rounded-card p-3 text-left">
-                  <Avatar initials={p.initials} size={open ? 44 : 36} />
+                  <Avatar initials={p.initials} photo={p.photo} size={open ? 44 : 36} />
                   <span className="min-w-0 flex-1"><span className={`block ${open ? "t-h3" : "t-medium"}`}>{p.name}</span><span className="t-caption text-ink-2">#{p.number} · {p.position}{open ? ` · ${ageAt(p.dob, v.today).years} th` : s === "play_up" ? " · play-up" : ""}</span></span>
                   {open ? <Badge tone="green">{rate}</Badge> : <><span className="t-caption-bold text-ink-2">{rate}</span><ChevronRight size={18} strokeWidth={1.75} className="text-ink-2" aria-hidden /></>}
                 </button>

@@ -37,7 +37,7 @@ export function AddPlayerDialog({ onClose }: { onClose: () => void }) {
     setTouched(true);
     if (Object.values(err).some(Boolean)) return;
     void run(() => {
-      addPlayer({ name: f.name.trim(), dob: f.dob, sex: f.sex, school: "Belum diisi", medical: null, teamId: f.teamId || null, guardianName: f.guardian.trim(), phone: formatWa(f.phone), documents: "missing_birth_cert" });
+      addPlayer({ name: f.name.trim(), dob: f.dob, sex: f.sex, school: "Belum diisi", medical: null, teamId: f.teamId || null, guardianName: f.guardian.trim(), phone: formatWa(f.phone), documents: "missing_docs" });
       toast(`${f.name.trim()} ditambahkan`);
       onClose();
     });

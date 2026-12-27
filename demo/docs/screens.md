@@ -26,8 +26,8 @@ Konvensi: ⟶ = navigasi, ⚡ = mengubah store, 💬 = menambah pesan ke Kotak W
 ### OW-02 · Rekening & lokasi latihan
 **Route** `/owner/pengaturan` · node `5:347`
 - *Isi*: header "Pengaturan klub" + tombol "Simpan perubahan" (nonaktif bila tidak ada perubahan). Tabs: Profil klub / **Rekening penerimaan** / Lokasi latihan. Dua kolom: kiri kartu Rekening (badge Terverifikasi, kotak BCA •••• 4821 a.n. Belajar Basket Akademi, input bank/nomor tersamar/nama, Note warning "Ganti rekening butuh persetujuan owner…", tombol "Ajukan ganti rekening"); kanan kartu Lokasi latihan (GOR Pajajaran 2 lapangan · 5 tim; Lapangan Saparua 1 lapangan · 2 tim; tombol Tambah lokasi) dan kartu Profil klub ringkas.
-- *Interaksi demo*: "Ajukan ganti rekening" → dialog form (bank, nomor, nama) → OTP → ⚡ buat approval `bank_change` baru (atau perbarui ap1) dan badge rekening jadi "Menunggu verifikasi". Tambah lokasi → dialog → ⚡ lokasi baru.
-- *Aturan UX*: nomor rekening selalu tersamar (4 digit terakhir); selama verifikasi penyaluran ditahan + banner kuning di Dashboard & Penyaluran; lokasi yang dipakai jadwal tidak bisa dihapus (hanya nonaktif); keluar dengan perubahan belum disimpan → dialog konfirmasi.
+- *Interaksi demo*: "Ajukan ganti rekening" → dialog form (bank, nomor, nama) → OTP → ⚡ buat approval `bank_change` baru (atau perbarui ap1) dan catatan "menunggu keputusan"; rekening lama tetap dipakai sampai disetujui. Tambah lokasi → dialog → ⚡ lokasi baru.
+- *Aturan UX*: nomor rekening tersamar untuk staf (4 digit terakhir), utuh hanya di layar bayar orang tua; lokasi yang dipakai jadwal tidak bisa dihapus (hanya nonaktif); keluar dengan perubahan belum disimpan → dialog konfirmasi.
 - *State*: kosong (kartu ajakan tambah rekening), memuat (skeleton), gagal ("Nama pemilik tidak cocok").
 
 ### OW-03 · Staf & peran
@@ -39,26 +39,23 @@ Konvensi: ⟶ = navigasi, ⚡ = mengubah store, 💬 = menambah pesan ke Kotak W
 
 ### OW-04 · Dashboard owner
 **Route** `/owner` · node `5:83`
-- *Isi*: header "Selamat pagi, Rizky", sub "Ringkasan Belajar Basket Akademi · Oktober 2027", tombol "Unduh laporan" & "Lihat keuangan". 4 StatCard: Pemain aktif, Kehadiran 30 hari, Iuran Oktober terbayar (% + Rp terbayar dari total), Tagihan terlambat (jumlah + Rp). Baris 2: kartu grafik batang "Pemain aktif per KU" (KU8–KU16, batang KU terbanyak hijau, lainnya navy-700, badge "Acuan: Liga Pelajar 14 Jun 2027") dan kartu "Perlu persetujuan & perhatian Anda" (4 item: persetujuan, penyaluran, tagihan terlambat, pemakaian paket). Tabel "Sesi hari ini" (waktu, tim, pelatih, lokasi, RSVP, status absensi).
+- *Isi*: header "Selamat pagi, Rizky", sub "Ringkasan Belajar Basket Akademi · Oktober 2027", tombol "Unduh laporan" & "Lihat keuangan". 4 StatCard: Pemain aktif, Kehadiran 30 hari, Iuran Oktober terbayar (% + Rp terbayar dari total), Tagihan terlambat (jumlah + Rp). Baris 2: kartu grafik batang "Pemain aktif per KU" (KU8–KU16, batang KU terbanyak hijau, lainnya navy-700, badge "Acuan: Liga Pelajar 14 Jun 2027") dan kartu "Perlu persetujuan & perhatian Anda" (4 item: persetujuan, bukti transfer, tagihan terlambat, pemakaian paket). Tabel "Sesi hari ini" (waktu, tim, pelatih, lokasi, RSVP, status absensi).
 - *Interaksi demo*: semua angka dihitung dari store. Klik stat/item ⟶ layar terkait. Status sesi berubah jadi "Selesai · 13 hadir" setelah pelatih menyimpan absensi.
-- *Aturan UX*: urutan "perlu tindakan" = persetujuan → penyaluran → terlambat → kuota; klik batang KU ⟶ daftar pemain terfilter.
+- *Aturan UX*: urutan "perlu tindakan" = persetujuan → bukti transfer → terlambat → kuota; klik batang KU ⟶ daftar pemain terfilter.
 - *State*: kosong (klub baru → checklist setup 4 langkah menggantikan grafik), memuat (skeleton per kartu), gagal per kartu ("Muat ulang").
 
 ### OW-05 · Keuangan
 **Route** `/owner/penyaluran` · node `6:286` (Figma baru mencakup tab Penyaluran)
-- *Tab Ringkasan* (tambahan, belum ada di Figma): saldo klub (saldo awal + masuk - keluar; dipisah "di rekening & kas" dan "menunggu cair"; saldo awal bisa diatur), uang masuk, uang keluar, selisih; grafik 6 bulan (klik bulan ⟶ rincian); rincian per kategori (klik ⟶ transaksi terfilter); 5 transaksi terbaru.
-- *Tab Transaksi* (tambahan): buku kas per bulan, filter masuk/keluar & kategori, unduh, catat/ubah/hapus (Urungkan 5 detik). Iuran dan biaya transaksi dihitung otomatis dari tagihan, tidak bisa diubah.
+Figma masih menggambarkan penyaluran Midtrans; sejak 27 Des 2026 iuran masuk langsung ke rekening klub, jadi tab Penyaluran dihapus.
+- *Tab Ringkasan*: saldo klub (saldo awal + masuk - keluar; saldo awal bisa diatur), rekening penerimaan, bukti transfer yang perlu dicek (belum masuk saldo); uang masuk, uang keluar, selisih; grafik 6 bulan (klik bulan ⟶ rincian); rincian per kategori (klik ⟶ transaksi terfilter); 5 transaksi terbaru.
+- *Tab Transaksi*: buku kas per bulan, filter masuk/keluar & kategori, unduh, catat/ubah/hapus (Urungkan 5 detik). Iuran dihitung otomatis dari tagihan lunas, tidak bisa diubah.
 - *Kategori dan angka pengeluaran* **[BELUM FINAL]**: daftar kategori di `lib/finance.ts`.
-- **Tab Penyaluran:** otomatis lewat Midtrans; owner boleh mencairkan sebelum jadwal lewat "Cairkan sekarang" (tinjau → OTP → masuk rekening via Iris); biaya per pencairan **[BELUM FINAL]** di `lib/constants.ts`. Nonaktif bila tidak ada dana, dana ditahan, atau rekening belum terverifikasi. Tombol "Simulasikan tanggal cair" hanya untuk demo.
-- *Isi*: header + "Unduh laporan". 3 kartu: hero navy "Menunggu penyaluran Rp6.241.500 · Cair Jumat, 8 Okt 2027 · 18 transaksi" (badge Terjadwal); "Skema penyaluran: Midtrans Transaction Split (Utama), cadangan Iris"; "Rekening tujuan BCA •••• 4821". Tabel riwayat (Tanggal cair, Transaksi, Bruto, Biaya Midtrans, Fee platform, Diterima klub, Status, Bukti ↓). Catatan kecil "Angka biaya contoh".
-- *Interaksi demo*: klik baris → drawer rincian transaksi (pemain, metode, bruto, potongan, bersih). Pembayaran orang tua di demo ⚡ menambah transaksi & nominal ke penyaluran terjadwal. Bila ada approval rekening pending yang disetujui → status penyaluran "Ditahan" + banner.
-- *Aturan UX*: status Terjadwal/Diproses/Tersalurkan/Ditahan/Gagal; Ditahan selalu dengan alasan; tunai tidak masuk penyaluran; label skema per baris (Split/Iris).
-- *State*: kosong ("Belum ada pembayaran online"), gagal (banner merah + coba ulang otomatis).
+- *State*: kosong ("Belum ada uang masuk atau keluar").
 
 ### OW-06 · Persetujuan
 **Route** `/owner/persetujuan` · node `6:524`
-- *Isi*: chip Menunggu (n) / Disetujui / Ditolak. Kiri 420 px daftar permintaan (ikon, judul, pengaju · waktu, badge jenis; terpilih border hijau 2 px). Kanan kartu detail: judul, pengaju+waktu, badge Menunggu, dua kotak perbandingan (Rekening saat ini vs Rekening baru), Alasan, Note warning "penyaluran ditahan…", tombol Tolak (danger) & "Setujui ganti rekening".
-- *Interaksi demo*: detail berbeda per jenis (rekening = perbandingan; play-down = KU asal → tujuan; beasiswa = potongan & periode). Setujui rekening → OTP → ⚡ rekening diperbarui (status verifikasi), penyaluran ditahan. Tolak → wajib alasan. Toast + Urungkan 5 detik (kecuali rekening). Pengaju menerima notifikasi.
+- *Isi*: chip Menunggu (n) / Disetujui / Ditolak. Kiri 420 px daftar permintaan (ikon, judul, pengaju · waktu, badge jenis; terpilih border hijau 2 px). Kanan kartu detail: judul, pengaju+waktu, badge Menunggu, dua kotak perbandingan (Rekening saat ini vs Rekening baru), Alasan, Note warning "orang tua langsung melihat rekening baru…", tombol Tolak (danger) & "Setujui ganti rekening".
+- *Interaksi demo*: detail berbeda per jenis (rekening = perbandingan; play-down = KU asal → tujuan; beasiswa = potongan & periode). Setujui rekening → OTP → ⚡ rekening baru langsung tampil di layar bayar orang tua. Tolak → wajib alasan. Toast + Urungkan 5 detik (kecuali rekening). Pengaju menerima notifikasi.
 - *State*: kosong ("Tidak ada permintaan menunggu" + ilustrasi centang).
 
 ### OW-07 · Langganan
@@ -130,7 +127,7 @@ Konvensi: ⟶ = navigasi, ⚡ = mengubah store, 💬 = menambah pesan ke Kotak W
 ### AD-11 · Tagihan
 **Route** `/admin/iuran` · node `8:1300`
 - *Isi*: header + "Kirim pengingat" & "Catat bayar tunai". Tabs (Tagihan aktif). 4 StatCard (Total, Terbayar %, Menunggu, Terlambat — angka dari invoices). Chip filter. Tabel (Pemain+orang tua, Paket, Nominal, Jatuh tempo, Metode, Status badge — Terlambat n hr / Menunggu / Lunas / Lunas · tunai / Lunas · beasiswa / Lunas · diskon saudara, ⋯).
-- *Interaksi demo*: Kirim pengingat (pilih / massal terlambat) 💬, Catat tunai → dialog (nominal, tanggal, penerima) ⚡ lunas + kuitansi 💬. Tagihan dibayar orang tua di demo langsung berubah Lunas (metode sesuai simulasi).
+- *Interaksi demo*: chip "Bukti perlu dicek (n)" → Cek bukti → dialog (file, jumlah, pengirim, rekening) → "Uang sudah masuk" ⚡ lunas + kuitansi 💬, atau "Tolak bukti" (wajib alasan) 💬. Kirim pengingat (pilih / massal terlambat; yang sudah kirim bukti dilewati) 💬, Catat tunai → dialog (nominal, tanggal, penerima) ⚡ lunas + kuitansi 💬.
 - *Aturan UX*: pengingat manual maks 1×/hari per tagihan; ubah/batal wajib alasan.
 
 ### AD-12 · Pengumuman
@@ -140,7 +137,7 @@ Konvensi: ⟶ = navigasi, ⚡ = mengubah store, 💬 = menambah pesan ke Kotak W
 
 ### AD-13 · Laporan
 **Route** `/admin/laporan` · node `8:1776`
-- *Isi*: grid 6 kartu laporan (ikon, judul, deskripsi, tombol Excel & PDF): Daftar pemain per KU, Rekap kehadiran, Rekap iuran, Penyaluran dana, Rapor perkembangan, Audit log. Kartu "Periode & filter" (3 input).
+- *Isi*: grid 6 kartu laporan (ikon, judul, deskripsi, tombol Excel & PDF): Daftar pemain per KU, Rekap kehadiran, Rekap iuran, Buku kas (khusus owner), Rapor perkembangan, Audit log. Kartu "Periode & filter" (3 input).
 - *Interaksi demo*: Excel → unduh CSV asli dari data store (nama file sesuai laporan). PDF → toast "Menyiapkan file…" lalu `window.print()` halaman ringkas. Audit log hanya untuk owner (admin melihat badge kunci).
 
 ---
@@ -177,6 +174,7 @@ Shell: status bar, app bar (judul H2 + sub), konten, footer aksi (opsional), bot
 ---
 
 ## ORANG TUA (mobile)
+Menu bawah: Beranda, Anak, Jadwal, Bayar, Profil. Fitur bertanda (+) diambil dari referensi portal orang tua (Des 2026), dengan warna, nilai 1–5, dan pembayaran transfer milik SportGather.
 Orang tua demo = Bu Rina Marlina (Ahmad KU12 Elite, Zahra KU8 — saudara, diskon 15%).
 
 ### OT-01 · Daftarkan anak
@@ -193,28 +191,41 @@ Orang tua demo = Bu Rina Marlina (Ahmad KU12 Elite, Zahra KU8 — saudara, disko
 **Route** `/ortu` · node `10:110`
 - *Isi*: app bar "Halo, Bu Rina" + lonceng. Switcher anak (pill Ahmad · KU12 aktif, Zahra · KU8, +). Kartu hero navy "Latihan berikutnya" + tombol Hadir/Izin. Kartu tagihan warning (bila belum lunas) + Bayar. 2 kartu stat (Kehadiran, Skill rata-rata). "Info terbaru" (pengumuman).
 - *Interaksi demo*: ganti anak → semua kartu berganti. RSVP dari kartu ⚡ (terlihat di PL-01). Tagihan lunas → kartu hilang.
+- (+) 4 kartu ringkas menggantikan 2 kartu stat: Kehadiran, Rapor, Jadwal, Tagihan ⟶ halaman terkait. Notifikasi bisa disaring Jadwal/Pembayaran/Klub; perubahan jadwal dan pengingat tagihan ikut masuk.
 
 ### OT-04 · Jadwal & RSVP
 **Route** `/ortu/jadwal` · node `10:224`
 - *Isi*: strip 7 hari (hari terpilih hijau, titik = ada kegiatan). Kartu sesi: tanggal/jam, badge status (Belum dijawab/Libur/Hadir/Izin/Sakit), judul, lokasi; sesi yang perlu dijawab punya 3 tombol Hadir/Izin/Sakit.
 - *Interaksi demo*: Izin/Sakit → bottom sheet alasan opsional ⚡ RSVP. Lokasi → buka Google Maps.
+- (+) Pindah minggu sampai 8 minggu ke depan; minggu tanpa jadwal menampilkan jadwal rutin tim.
 
 ### OT-05 · Bayar iuran
 **Route** `/ortu/bayar/[invoiceId]` · node `10:346`
-- *Isi*: kartu ringkasan (Iuran elite · Oktober 2027, Iuran, Biaya layanan Rp0, Total). "Metode pembayaran" 3 opsi radio (QRIS, Virtual Account, GoPay/ShopeePay). Note info Midtrans. Footer "Bayar Rp450.000".
-- *Interaksi demo*: Bayar → sheet **simulasi Midtrans**: QRIS (gambar QR placeholder + "Simpan gambar"), VA (nomor + Salin + hitung mundur), e-wallet (tombol buka aplikasi). Tombol "Simulasikan pembayaran berhasil" ⏳ ⚡ invoice paid (metode), riwayat + kuitansi, penyaluran terjadwal bertambah 💬 kuitansi → layar sukses (centang besar + "Lihat kuitansi"). "Simulasikan kedaluwarsa" → state gagal + Bayar ulang.
+- *Isi* (berbeda dari Figma, Midtrans ditunda): kartu ringkasan + total; "1. Transfer ke rekening klub" (bank, nomor utuh + Salin, jumlah + Salin); "2. Kirim bukti transfer" (nama pengirim, unggah foto/PDF maks. 5 MB, "Pakai bukti contoh"). Footer "Kirim bukti transfer".
+- *Interaksi demo*: Kirim ⏳ ⚡ tagihan "Bukti perlu dicek" di AD-11 + notifikasi admin. Setelah admin mengonfirmasi 💬 kuitansi → layar "Pembayaran diterima" + Lihat kuitansi.
+- *State*: menunggu dicek, ditolak (alasan + kirim ulang), klub belum punya rekening (bayar tunai).
 
 ### OT-06 · Riwayat & kuitansi
 **Route** `/ortu/pembayaran` · node `10:409`
 - *Isi*: chip Semua/Ahmad/Zahra, kartu warning "Belum dibayar" + Bayar, "Riwayat" (ikon centang hijau, label, tanggal · metode, nominal, "Kuitansi ↓"), keterangan diskon saudara.
 - *Interaksi demo*: Kuitansi → halaman kuitansi printable (`/ortu/kuitansi/[id]`) dengan tombol Unduh PDF (print).
+- (+) Tab Tagihan (total belum dibayar, Bayar sekarang, Unduh tagihan), Riwayat, Cara bayar (rekening klub & tunai).
 
 ### OT-07 · Rapor perkembangan
 **Route** `/ortu/rapor` · node `10:516`
 - *Isi*: chip periode, kartu navy (avatar, nama, tim & pelatih, skor rata-rata 3,8 dari 5), kartu bar skill per aspek (naik ditandai ▲ hijau), kartu Catatan pelatih.
 - *Interaksi demo*: data dari assessments yang `shared`; penilaian baru dari PL-04 langsung tampil. Zahra belum ada rapor → state kosong "Rapor pertama terbit setelah penilaian pelatih".
+- (+) Perbandingan rata-rata dengan periode sebelumnya.
 
 ### OT-08 · Profil & data
 **Route** `/ortu/profil` · node `10:614`
 - *Isi*: "Anak terdaftar" (2 baris), "Privasi data anak" (toggle Izin foto & video, toggle Notifikasi WhatsApp), "Unduh data anak", "Minta hapus data" (ikon merah).
 - *Interaksi demo*: toggle ⚡ guardian; unduh → toast "File dikirim dalam 24 jam" 💬; hapus → dialog konfirmasi + alasan ⚡ approval `data_deletion` di OW-06.
+- (+) Edit profil saya (foto, nama, email, alamat; nomor WA lewat admin), Bantuan (pertanyaan umum & pesan ke admin ⚡ notifikasi admin), Keluar.
+
+### Tambahan · Anak saya & detail anak
+**Route** `/ortu/anak`, `/ortu/anak/detail/?id=&tab=` · belum ada di Figma
+- *Isi*: daftar anak + pendaftaran yang masih diperiksa. Detail 4 tab: Informasi, Rapor, Kehadiran (persentase, jumlah hadir/izin/sakit/tidak hadir, riwayat per tanggal), Dokumen (akta kelahiran, kartu keluarga, pas foto: status, lihat, unggah/ganti).
+- *Unggah dokumen*: orang tua mengunggah ⚡ admin mendapat notifikasi → profil pemain, tab Dokumen → Periksa → Verifikasi atau Tolak + alasan 💬 ⚡ orang tua. Akta & KK wajib; Zahra sengaja belum punya keduanya. Demo hanya mencatat nama file.
+- *Edit profil & foto*: orang tua mengubah foto, sekolah, dan riwayat medis (⚡ notifikasi admin & pelatih). Nama, tanggal lahir, dan tim tetap dikelola admin. Foto dipotong persegi 256 px, disimpan hanya di browser, dan tampil di semua peran.
+- *State*: belum ada anak, belum ada rapor, belum ada riwayat kehadiran, dokumen belum ada.

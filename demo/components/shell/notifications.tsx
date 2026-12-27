@@ -3,15 +3,24 @@ import { Bell } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { EmptyState } from "@/components/ui/display";
+import { Chip } from "@/components/ui/nav";
 import { Drawer, Sheet } from "@/components/ui/overlay";
 import { tanggalPendek } from "@/lib/format";
 import { useDemo } from "@/store";
 import type { Role } from "@/store/types";
 
+const KINDS = ["Semua", "Jadwal", "Pembayaran", "Klub"] as const;
+type Kind = (typeof KINDS)[number];
+/** Jenis notifikasi orang tua dibaca dari halaman tujuannya. */
+const kindOf = (href: string): Kind => (/^\/ortu\/(bayar|kuitansi|pembayaran)/.test(href) ? "Pembayaran" : href.startsWith("/ortu/jadwal") ? "Jadwal" : "Klub");
+
 export function NotificationBell({ role }: { role: Role }) {
   const all = useDemo((s) => s.notifications);
   const [open, setOpen] = useState(false);
-  const items = all.filter((n) => n.role === role);
+  const [kind, setKind] = useState<Kind>("Semua");
+  const empty = useDemo((s) => s.emptyStateDemo);
+  const items = empty ? [] : all.filter((n) => n.role === role);
+  const shown = role === "parent" && kind !== "Semua" ? items.filter((n) => kindOf(n.href) === kind) : items;
   const unread = items.filter((n) => !n.read).length;
   const Panel = role === "coach" || role === "parent" ? Sheet : Drawer;
   const change = (o: boolean) => {
@@ -25,11 +34,12 @@ export function NotificationBell({ role }: { role: Role }) {
         {unread > 0 && <span className="absolute top-2 right-2 size-2.5 rounded-full border-2 border-surface bg-danger" />}
       </button>
       <Panel open={open} onOpenChange={change} title="Notifikasi">
-        {items.length === 0 ? (
-          <EmptyState icon={Bell} title="Belum ada notifikasi" desc="Kabar baru dari peran lain muncul di sini." />
+        {role === "parent" && <div role="group" aria-label="Jenis notifikasi" className="flex gap-2">{KINDS.map((k) => <Chip key={k} active={k === kind} onClick={() => setKind(k)}>{k}</Chip>)}</div>}
+        {shown.length === 0 ? (
+          <EmptyState icon={Bell} title="Belum ada notifikasi" desc={role === "parent" ? "Kabar dari klub muncul di sini." : "Kabar baru dari peran lain muncul di sini."} />
         ) : (
           <ul className="flex flex-col">
-            {items.map((n) => (
+            {shown.map((n) => (
               <li key={n.id} className="border-t border-line first:border-t-0">
                 <Link href={n.href} onClick={() => change(false)} className="flex items-start gap-3 py-3 hover:bg-canvas">
                   <span className={`mt-1.5 size-2 shrink-0 rounded-full ${n.read ? "bg-line" : "bg-brand"}`} />

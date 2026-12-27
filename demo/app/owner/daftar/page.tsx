@@ -25,7 +25,7 @@ const INITIAL: Draft = {
 };
 /** Klub lain yang sudah terdaftar, untuk contoh peringatan nama ganda. */
 const REGISTERED = [{ name: "sky academy", city: "bandung" }];
-const POINTS = ["KU dihitung otomatis dari tanggal kompetisi", "Iuran tertagih otomatis lewat QRIS dan VA", "Orang tua melihat progres anak secara transparan"];
+const POINTS = ["KU dihitung otomatis dari tanggal kompetisi", "Iuran ditagih otomatis dan masuk langsung ke rekening klub", "Orang tua melihat progres anak secara transparan"];
 
 function Form() {
   const router = useRouter();
@@ -93,9 +93,9 @@ function Form() {
       {d.step === 2 && (
         <>
           <h1 className="t-h1">Rekening penerimaan</h1>
-          <p className="t-body text-ink-2">Iuran yang dibayar online disalurkan ke rekening ini.</p>
+          <p className="t-body text-ink-2">Orang tua mentransfer iuran langsung ke rekening ini.</p>
           <BankFields value={d.bank} onChange={(bank) => set({ bank })} errors={{ number: d.bank.number ? bankErr.number : undefined, holder: d.bank.holder ? bankErr.holder : undefined }} />
-          <Note>Bila dilewati, penagihan online belum aktif sampai rekening diisi.</Note>
+          <Note>Bila dilewati, orang tua hanya bisa membayar tunai sampai rekening diisi.</Note>
           <Button block loading={loading && !skip} disabled={Object.values(bankErr).some(Boolean) || loading} onClick={() => askOtp(false)}>Selesai & verifikasi</Button>
           <div className="flex justify-between"><Button variant="secondary" onClick={() => set({ step: 1 })}>Kembali</Button><Button variant="ghost" disabled={loading} onClick={() => askOtp(true)}>Lewati dulu</Button></div>
         </>

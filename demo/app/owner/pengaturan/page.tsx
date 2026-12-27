@@ -77,6 +77,7 @@ export default function PengaturanPage() {
   const dirty = f.name !== club.name || f.city !== club.city || f.founded !== String(club.founded);
   const err = { name: wajib(f.name, "Nama klub"), city: wajib(f.city, "Kota"), founded: /^(19|20)\d{2}$/.test(f.founded) && Number(f.founded) <= Number(v.today.slice(0, 4)) ? undefined : "Isi tahun yang benar" };
   const acc = club.bankAccount;
+  const changing = v.pendingApprovals.some((a) => a.type === "bank_change");
 
   return (
     <>
@@ -97,20 +98,20 @@ export default function PengaturanPage() {
       {tab === "rekening" && (
         <div className="grid grid-cols-2 items-start gap-6">
           <Card className="flex flex-col gap-3.5">
-            <div className="flex items-center justify-between"><h2 className="t-h3">Rekening penerimaan</h2>{acc.status !== "none" && <Badge tone={acc.status === "verified" ? "success" : "warning"}>{acc.status === "verified" ? "Terverifikasi" : "Menunggu verifikasi"}</Badge>}</div>
+            <div className="flex items-center justify-between"><h2 className="t-h3">Rekening penerimaan</h2>{acc.status !== "none" && <Badge tone="success">Terverifikasi</Badge>}</div>
             {acc.status === "none" ? (
-              <EmptyState icon={Landmark} title="Belum ada rekening" desc="Tambahkan rekening agar iuran online bisa disalurkan."><Button onClick={() => setBank(true)}>Tambah rekening</Button></EmptyState>
+              <EmptyState icon={Landmark} title="Belum ada rekening" desc="Tambahkan rekening agar orang tua bisa mentransfer iuran."><Button onClick={() => setBank(true)}>Tambah rekening</Button></EmptyState>
             ) : (
               <>
                 <div className="flex items-center gap-3 rounded-control bg-canvas p-4">
                   <Building2 size={22} strokeWidth={1.75} aria-hidden />
-                  <span><span className="t-h3 block">{acc.bank} {samarkanRekening(acc.last4)}</span><span className="t-caption text-ink-2">a.n. {acc.holder}{acc.status === "verified" && " · terverifikasi"}</span></span>
+                  <span><span className="t-h3 block">{acc.bank} {samarkanRekening(acc.last4)}</span><span className="t-caption text-ink-2">a.n. {acc.holder} · terverifikasi</span></span>
                 </div>
                 <Input label="Bank" value={acc.bank} readOnly />
                 <Input label="Nomor rekening" value={`••••••${acc.last4}`} readOnly />
                 <Input label="Nama pemilik" value={acc.holder} readOnly />
-                <Note tone="warning" icon={ShieldCheck}>Ganti rekening butuh persetujuan owner dan verifikasi ulang. Penyaluran dana ditahan sampai rekening baru terverifikasi.</Note>
-                <Button variant="secondary" className="self-start" disabled={acc.status === "pending"} onClick={() => setBank(true)}>{acc.status === "pending" ? "Pengajuan sedang diproses" : "Ajukan ganti rekening"}</Button>
+                <Note tone="warning" icon={ShieldCheck}>{changing ? "Pengajuan ganti rekening menunggu keputusan di halaman Persetujuan. Orang tua tetap melihat rekening ini sampai disetujui." : "Orang tua mentransfer iuran langsung ke rekening ini. Menggantinya butuh persetujuan owner dan OTP."}</Note>
+                <Button variant="secondary" className="self-start" onClick={() => setBank(true)}>Ajukan ganti rekening</Button>
               </>
             )}
           </Card>

@@ -49,7 +49,7 @@ export default function BerandaPelatih() {
               const p = v.player(r.playerId);
               return p && (
                 <div key={r.playerId} className="flex items-center gap-2.5">
-                  <Avatar initials={p.initials} />
+                  <Avatar initials={p.initials} photo={p.photo} />
                   <span className="t-medium flex-1">{p.name}</span>
                   <Badge tone={r.status === "pending" ? "neutral" : "warning"}>{r.status === "pending" ? "Belum menjawab" : `${r.status === "sick" ? "Sakit" : "Izin"}${r.reason ? ` · ${r.reason.toLowerCase()}` : ""}`}</Badge>
                 </div>

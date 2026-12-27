@@ -5,11 +5,11 @@ Baca file ini dulu, lalu `docs/` sesuai urutan di bawah.
 
 ## Tujuan demo
 - Menunjukkan 33 layar dari desain Figma untuk 4 peran: **Owner**, **Admin**, **Pelatih**, **Orang tua**.
-- Interaksi utama benar-benar bisa diklik, dan efeknya terlihat di peran lain (contoh: orang tua RSVP → pelatih melihatnya; orang tua bayar → admin melihat tagihan lunas → owner melihat dana menunggu penyaluran).
+- Interaksi utama benar-benar bisa diklik, dan efeknya terlihat di peran lain (contoh: orang tua RSVP → pelatih melihatnya; orang tua kirim bukti transfer → admin menandai lunas → owner melihat saldo klub bertambah).
 - Bisa dibuka di laptop (proyektor) dan di HP, dan bisa di-deploy sebagai situs statis.
 
 ## BUKAN tujuan demo
-- Tidak ada backend, database, autentikasi asli, Midtrans asli, atau WhatsApp asli. Semua **disimulasikan** di browser.
+- Tidak ada backend, database, autentikasi asli, pembayaran asli, atau WhatsApp asli. Semua **disimulasikan** di browser.
 - Jangan menulis kode produksi (RLS, API, webhook nyata). Demo ini terpisah dari aplikasi utama di root repo.
 - Jangan memasukkan kunci API, token, atau data pribadi asli. Semua data di `mock/seed.json` fiktif.
 
@@ -36,7 +36,7 @@ Baca file ini dulu, lalu `docs/` sesuai urutan di bawah.
 - **Pengalih peran mengambang** di pojok kanan bawah di semua halaman: ganti peran tanpa kembali ke `/`.
 - **Panel demo** (ikon ⚙ di pengalih peran): reset data, toggle *Mode offline* (untuk absensi pelatih), toggle *Tampilkan state kosong* (klub baru), pilihan aturan KU.
 - **Kotak WhatsApp simulasi**: setiap "kirim WhatsApp" (undangan, OTP, pengingat, pengumuman, kuitansi) masuk ke laci *WhatsApp (simulasi)* yang bisa dibuka dari pengalih peran. Ini untuk menunjukkan apa yang diterima orang tua.
-- **Simulasi Midtrans**: layar bayar membuka sheet pembayaran tiruan (QRIS / VA / e-wallet) dengan tombol *Simulasikan pembayaran berhasil* dan *Simulasikan kedaluwarsa*. Saat berhasil: tagihan → lunas, riwayat + kuitansi bertambah, penyaluran "menunggu" bertambah (bruto – biaya Midtrans 1% – fee platform Rp2.500 per transaksi, angka contoh).
+- **Bayar iuran lewat transfer langsung**: layar bayar menampilkan rekening klub; orang tua mengirim bukti transfer → admin mengecek di Tagihan → tagihan lunas, riwayat + kuitansi bertambah, saldo klub di Keuangan bertambah. Tunai dicatat admin.
 - Layar mobile (Pelatih & Orang tua) di desktop tampil di tengah dalam bingkai HP 390×844; di HP asli tampil penuh layar.
 
 ## Urutan membaca
@@ -49,7 +49,7 @@ Baca file ini dulu, lalu `docs/` sesuai urutan di bawah.
 
 ## Keputusan yang sudah final (jangan diubah)
 - Olahraga awal basket; kelompok umur KU8–KU16 (genap), klub pilot Belajar Basket Akademi, Bandung.
-- Satu akun Midtrans milik platform; dana ke klub via **Transaction Split** (utama), **Midtrans Iris** (cadangan).
+- Semua iuran dibayar **langsung ke rekening klub** (transfer bank atau tunai), dicek manual oleh admin. Midtrans **ditunda** (keputusan owner produk, 27 Des 2026; sebelumnya: satu akun Midtrans platform dengan Transaction Split/Iris).
 - Tanggal acuan KU mengikuti tanggal kompetisi (satu kompetisi ditandai acuan utama).
 - Orang tua masuk dengan OTP WhatsApp, satu akun untuk semua anak.
 - Aplikasi web PWA. Nama aplikasi: **SportGather**.
@@ -57,4 +57,4 @@ Baca file ini dulu, lalu `docs/` sesuai urutan di bawah.
 ## [BELUM FINAL]
 - **Aturan KU**: `MAX_N` (KU-N = usia ≤ N di tanggal acuan) atau `UNDER_N` (usia < N). Default demo `MAX_N` karena cocok dengan contoh pemain di Figma. Harus bisa diganti di layar Musim & kompetisi dan menghitung ulang KU semua pemain (tampilkan pratinjau "X pemain berubah KU").
 - Nama brand di website adalah "SportAcademy"; demo memakai "SportGather". Simpan nama aplikasi di satu konstanta (`APP_NAME`).
-- Angka biaya (fee platform, tarif Midtrans, harga paket) hanya contoh.
+- Harga paket langganan hanya contoh.

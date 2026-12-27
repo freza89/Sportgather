@@ -19,7 +19,7 @@ Semua langkah di `docs/demo-script.md` bisa dijalankan dari awal sampai akhir ta
 - [ ] OW-04, OW-05, OW-06
 - [ ] AD-02 (ganti aturan KU + pratinjau + hitung ulang), AD-03, AD-05, AD-11
 - [ ] PL-01, PL-02 (offline + sinkron)
-- [ ] OT-03, OT-04, OT-05 (simulasi Midtrans), OT-06, OT-07
+- [ ] OT-03, OT-04, OT-05 (transfer + bukti), OT-06, OT-07
 - [ ] Efek lintas peran: RSVP → PL-01; absensi → OW-04; bayar → AD-11 & OW-05; setujui pendaftar → AD-03 & Kotak WA
 
 ## M3 — Sisa layar

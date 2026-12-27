@@ -2,6 +2,7 @@
 import { Check, FileText, MessageCircle, ShieldAlert, Star, X } from "lucide-react";
 import { useState } from "react";
 import { EditPlayerDialog, MessageDialog } from "./player-dialogs";
+import { ReasonDialog } from "./reason-dialog";
 import { PageHeader } from "@/components/shell/desktop-shell";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Avatar, Badge, Card, EmptyState, Note, ScoreDots } from "@/components/ui/display";
@@ -11,11 +12,15 @@ import { Dialog } from "@/components/ui/overlay";
 import { Table } from "@/components/ui/table";
 import { DOC_BADGE, invoiceBadge } from "@/lib/badges";
 import { cn } from "@/lib/cn";
-import { hariTanggal, mingguDari, periode, persen, rupiah, tambahHari, tanggalBulan, tanggalSaja, usia } from "@/lib/format";
-import { attendanceHistory } from "@/lib/history";
+import { docsToReview, DOCS, missingDocs } from "@/lib/docs";
+import { hariTanggal, inisial, mingguDari, periode, persen, rupiah, tambahHari, tanggalBulan, tanggalSaja, usia } from "@/lib/format";
+import { attendanceMarks } from "@/lib/history";
 import { ageAt, kuLabel } from "@/lib/ku";
 import { averageScore } from "@/lib/rapor";
+import { useServerAction } from "@/lib/use-server-action";
 import { invoiceLabel } from "@/store/actions/money";
+import { reviewDocument } from "@/store/actions/people";
+import { toast } from "@/store/toast";
 import type { Player } from "@/store/types";
 import { useView, type View } from "@/store/view";
 
@@ -23,11 +28,7 @@ type Tab = "ringkasan" | "kehadiran" | "skill" | "iuran" | "dokumen";
 const TABS: { value: Tab; label: string }[] = [{ value: "ringkasan", label: "Ringkasan" }, { value: "kehadiran", label: "Kehadiran" }, { value: "skill", label: "Penilaian skill" }, { value: "iuran", label: "Iuran" }, { value: "dokumen", label: "Dokumen" }];
 
 function Calendar({ p, v }: { p: Player; v: View }) {
-  const marks = new Map(attendanceHistory(p, v.team(p.teamId), v.today).map((h) => [h.date, h.present ? "H" : "A"]));
-  for (const a of v.attendance) {
-    const x = v.sessions.find((y) => y.id === a.sessionId);
-    if (a.playerId === p.id && x && a.syncedAt) marks.set(x.date, a.status);
-  }
+  const marks = new Map(attendanceMarks(p, v.team(p.teamId), v).map((m) => [m.date, m.status]));
   if (!marks.size) return <Card><EmptyState title="Belum ada riwayat kehadiran" desc="Terisi setelah pelatih menyimpan absensi pertama." /></Card>;
   const first = mingguDari(tambahHari(v.today, -30))[0];
   const days = Array.from({ length: 42 }, (_, i) => tambahHari(first, i)).filter((d) => d <= mingguDari(v.today)[6]);
@@ -52,14 +53,13 @@ function Calendar({ p, v }: { p: Player; v: View }) {
   );
 }
 
-const DOCS = ["Akta kelahiran", "Kartu keluarga", "Pas foto"];
-const missing = (p: Player, d: string) => (p.documents === "missing_birth_cert" && d === "Akta kelahiran") || (p.documents === "missing_photo" && d === "Pas foto");
-
 export function PlayerScreen({ id }: { id: string }) {
   const v = useView();
   const [tab, setTab] = useState<Tab>("ringkasan");
   const [dialog, setDialog] = useState<"edit" | "message" | null>(null);
   const [doc, setDoc] = useState<string | null>(null);
+  const [rejecting, setRejecting] = useState<string | null>(null);
+  const { loading, run } = useServerAction();
   const p = v.player(id);
   if (!p) return <><PageHeader title="Profil pemain" /><Card><EmptyState title="Pemain tidak ditemukan" desc="Data mungkin sudah diatur ulang."><ButtonLink href="/admin/pemain">Ke daftar pemain</ButtonLink></EmptyState></Card></>;
   const team = v.team(p.teamId);
@@ -68,7 +68,11 @@ export function PlayerScreen({ id }: { id: string }) {
   const last = reports[0];
   const inv = v.currentInvoice(p.id);
   const parents = v.guardians.filter((g) => p.guardianIds.includes(g.id));
-  const open = (d: string) => { v.addAudit({ actor: v.role === "owner" ? "Rizky Ramadhan" : "Dewi Lestari", action: "Lihat dokumen", target: `${d} · ${p.name}` }); setDoc(d); };
+  const actor = v.role === "owner" ? "Rizky Ramadhan" : "Dewi Lestari";
+  const review = docsToReview(p);
+  const notSent = missingDocs(p).filter((d) => !review.includes(d));
+  const checking = !!doc && review.includes(doc);
+  const open = (d: string) => { v.addAudit({ actor, action: "Lihat dokumen", target: `${d} · ${p.name}` }); setDoc(d); };
   const invoices = v.invoices.filter((i) => i.playerId === p.id);
   const past = v.paymentHistory.filter((h) => h.playerId === p.id && !h.id.startsWith("k-baru") && !invoices.some((i) => i.paidAt === h.date && i.amount === h.amount));
 
@@ -78,9 +82,10 @@ export function PlayerScreen({ id }: { id: string }) {
         <Button variant="secondary" onClick={() => setDialog("edit")}>Edit data</Button>
         <Button onClick={() => setDialog("message")}>Kirim pesan ke orang tua</Button>
       </PageHeader>
-      {p.documents !== "complete" && <Note tone="warning">Data belum lengkap: {DOC_BADGE[p.documents][1].toLowerCase()} diunggah.</Note>}
+      {review.length > 0 && tab !== "dokumen" && <div className="flex items-center justify-between gap-4 rounded-control bg-brand-tint px-4 py-2"><span className="t-medium">{review.join(" dan ")} dari orang tua perlu diperiksa</span><Button onClick={() => setTab("dokumen")}>Periksa dokumen</Button></div>}
+      {notSent.length > 0 && <Note tone="warning">Data belum lengkap: {notSent.join(" dan ")} belum diunggah.</Note>}
       <Card className="flex items-center gap-5">
-        <Avatar initials={p.initials} size={72} />
+        <Avatar initials={p.initials} photo={p.photo} size={72} />
         <div className="flex min-w-0 flex-1 flex-col gap-2"><p className="t-h1">{p.name}</p><div className="flex flex-wrap gap-2"><Badge tone="green">{kuLabel(ku)}</Badge><Badge>{p.position}</Badge><Badge>#{p.number}</Badge><Badge tone={DOC_BADGE[p.documents][0]}>{p.documents === "complete" ? "Dokumen lengkap" : DOC_BADGE[p.documents][1]}</Badge>{p.scholarship && <Badge tone="brand">Beasiswa {p.scholarship}%</Badge>}</div></div>
         <dl className="flex gap-12 pr-4">
           {[["Kehadiran 30 hr", p.attendance30d === null ? "–" : persen(p.attendance30d)], ["Rata-rata skill", last ? `${averageScore(last)} / 5` : "–"], [`Iuran`, inv ? (inv.status === "paid" ? "Lunas" : inv.status === "overdue" ? "Terlambat" : "Menunggu") : "–"]].map(([k, val]) => <div key={k}><dt className="t-caption text-ink-2">{k}</dt><dd className="t-h2">{val}</dd></div>)}
@@ -98,7 +103,7 @@ export function PlayerScreen({ id }: { id: string }) {
           </Card>
           <Card className="flex flex-col gap-3">
             <h2 className="t-h3">Orang tua & kontak darurat</h2>
-            {parents.map((g) => <div key={g.id} className="flex items-center gap-2.5"><Avatar initials={g.name.replace(/^(Bu|Pak) /, "").split(" ").map((w) => w[0]).join("").slice(0, 2)} /><span><span className="t-medium block">{g.name}</span><span className="t-caption text-ink-2">{g.phone}</span></span></div>)}
+            {parents.map((g) => <div key={g.id} className="flex items-center gap-2.5"><Avatar initials={inisial(g.name)} photo={g.photo} /><span><span className="t-medium block">{g.name}</span><span className="t-caption text-ink-2">{g.phone}</span></span></div>)}
             {p.medical && <Note tone="danger" icon={ShieldAlert}>Riwayat medis: {p.medical}</Note>}
           </Card>
           <Card className="flex flex-col gap-3">
@@ -130,12 +135,26 @@ export function PlayerScreen({ id }: { id: string }) {
       {tab === "dokumen" && (
         <Card className="flex max-w-[640px] flex-col gap-3">
           <Note>Dokumen anak hanya terlihat oleh owner & admin. Setiap akses dicatat di audit log.</Note>
-          {DOCS.map((d) => <div key={d} className="flex items-center gap-3 rounded-control bg-canvas px-3 py-2"><IconBox icon={FileText} tone="plain" /><span className="t-medium flex-1">{d}</span>{missing(p, d) ? <><Badge tone="warning">Belum ada</Badge><Button variant="ghost" onClick={() => setDialog("message")}><MessageCircle size={18} strokeWidth={1.75} aria-hidden />Minta</Button></> : <><Badge tone="success">Terverifikasi</Badge><Button variant="ghost" onClick={() => open(d)}>Lihat</Button></>}</div>)}
+          {DOCS.map((d) => {
+            const sent = p.docUploads?.[d];
+            const none = missingDocs(p).includes(d);
+            const reviewing = sent?.status === "review";
+            return (
+              <div key={d} className="flex items-center gap-3 rounded-control bg-canvas px-3 py-2">
+                <IconBox icon={FileText} tone="plain" /><span className="min-w-0 flex-1"><span className="t-medium block">{d}</span>{sent && <span className="t-caption block truncate text-ink-2">{reviewing ? `${sent.file} · dikirim ${tanggalSaja(sent.at)}` : `Kiriman ditolak: ${sent.reason}`}</span>}</span>
+                {reviewing ? <Badge tone="info">Perlu diperiksa</Badge> : none ? <Badge tone="warning">Belum ada</Badge> : <Badge tone="success">Terverifikasi</Badge>}
+                {reviewing ? <Button aria-label={`Periksa ${d}`} onClick={() => open(d)}>Periksa</Button> : none ? <Button variant="ghost" onClick={() => setDialog("message")}><MessageCircle size={18} strokeWidth={1.75} aria-hidden />Minta</Button> : <Button variant="ghost" onClick={() => open(d)}>Lihat</Button>}
+              </div>
+            );
+          })}
         </Card>
       )}
-      <Dialog open={!!doc} onOpenChange={(o) => !o && setDoc(null)} title={doc ?? ""} desc={`${p.name} · akses dicatat di audit log`}>
+      <Dialog open={!!doc} onOpenChange={(o) => !o && setDoc(null)} title={doc ?? ""} desc={`${p.name} · akses dicatat di audit log`}
+        footer={checking && doc && <><Button variant="danger" disabled={loading} onClick={() => { setRejecting(doc); setDoc(null); }}>Tolak</Button><Button loading={loading} onClick={() => run(() => { reviewDocument(p.id, doc, actor); toast(`${doc} diverifikasi`); setDoc(null); })}>Verifikasi</Button></>}>
         <div className="flex h-72 flex-col items-center justify-center gap-3 rounded-control bg-canvas text-ink-2"><FileText size={40} strokeWidth={1.25} aria-hidden /><p className="t-small">Gambar contoh, bukan dokumen asli</p></div>
+        {checking && <p className="t-small mt-3 text-ink-2">Cocokkan dengan data pemain: {p.name}, lahir {tanggalSaja(p.dob)}.</p>}
       </Dialog>
+      <ReasonDialog open={!!rejecting} onOpenChange={(o) => !o && setRejecting(null)} title={`Tolak ${rejecting?.toLowerCase()}?`} desc="Orang tua menerima alasannya lewat WhatsApp dan bisa mengunggah ulang." label="Alasan penolakan" confirm="Tolak dokumen" onSubmit={(r) => { if (rejecting) reviewDocument(p.id, rejecting, actor, r); toast("Dokumen ditolak, orang tua diberi tahu", { tone: "info" }); }} />
       {dialog === "edit" && <EditPlayerDialog player={p} onClose={() => setDialog(null)} />}
       {dialog === "message" && <MessageDialog players={[p]} onClose={() => setDialog(null)} />}
     </>

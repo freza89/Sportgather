@@ -1,10 +1,11 @@
 import type { BadgeTone } from "@/components/ui/display";
-import type { Approval, Invoice, Payout, Player, Rsvp, Session } from "@/store/types";
+import type { Approval, Invoice, Player, Rsvp, Session } from "@/store/types";
 import { selisihHari } from "./format";
 
 export type BadgeDef = [BadgeTone, string];
 
 export function invoiceBadge(i: Invoice, today: string): BadgeDef {
+  if (i.status !== "paid" && i.proof) return ["info", "Bukti perlu dicek"];
   if (i.status === "overdue") return ["danger", `Terlambat ${selisihHari(i.due, today)} hr`];
   if (i.status === "pending") return ["warning", "Menunggu"];
   if (i.note?.startsWith("Beasiswa")) return ["brand", "Lunas · beasiswa"];
@@ -13,15 +14,10 @@ export function invoiceBadge(i: Invoice, today: string): BadgeDef {
 }
 export const DOC_BADGE: Record<Player["documents"], BadgeDef> = {
   complete: ["success", "Lengkap"],
+  missing_docs: ["warning", "Akta & KK belum"],
+  missing_family_card: ["warning", "KK belum"],
   missing_birth_cert: ["warning", "Akta belum"],
   missing_photo: ["warning", "Foto belum"],
-};
-export const PAYOUT_BADGE: Record<Payout["status"], BadgeDef> = {
-  scheduled: ["green", "Terjadwal"],
-  processing: ["info", "Diproses"],
-  paid: ["success", "Tersalurkan"],
-  held: ["warning", "Ditahan"],
-  failed: ["danger", "Gagal"],
 };
 export const APPROVAL_KIND: Record<Approval["type"], string> = { bank_change: "Rekening", play_down: "KU", scholarship: "Iuran", data_deletion: "Privasi" };
 export const RSVP_BADGE: Record<Rsvp["status"], BadgeDef> = {

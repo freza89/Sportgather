@@ -1,5 +1,6 @@
 import { kuLabel } from "@/lib/ku";
 import { inisial, rupiah, samarkanWa, sapaan, tambahHari, tanggal } from "@/lib/format";
+import { documentsAfter } from "@/lib/docs";
 import { useDemo } from "../index";
 import type { Player, Registration, Team } from "../types";
 import { buildView } from "../view";
@@ -75,7 +76,7 @@ export function approveRegistration(id: string, teamId: string | null) {
     guardianName: r.guardian,
     phone: r.phone,
     guardianId: r.guardianId,
-    documents: bad("Akta") ? "missing_birth_cert" : bad("Pas") ? "missing_photo" : "complete",
+    documents: bad("Akta") && bad("Kartu") ? "missing_docs" : bad("Akta") ? "missing_birth_cert" : bad("Kartu") ? "missing_family_card" : bad("Pas") ? "missing_photo" : "complete",
   });
   const fee = v.pkg("fee_reg_once");
   const due = tambahHari(v.today, 7);
@@ -195,7 +196,7 @@ export function messageParents(playerIds: string[], text: string) {
 
 export function importPlayers(rows: { name: string; dob: string }[], invite: boolean) {
   const created = rows.map((r) =>
-    addPlayer({ ...r, sex: "M", school: "Belum diisi", medical: null, teamId: null, guardianName: `Orang tua ${r.name.split(" ")[0]}`, phone: "0812-0000-0000", documents: "missing_birth_cert" }),
+    addPlayer({ ...r, sex: "M", school: "Belum diisi", medical: null, teamId: null, guardianName: `Orang tua ${r.name.split(" ")[0]}`, phone: "0812-0000-0000", documents: "missing_docs" }),
   );
   if (invite) {
     const v = view();
@@ -226,6 +227,55 @@ export function applyPromotion(moves: { playerId: string; teamId: string | null 
 
 export const updateConsent = (change: { photoConsent?: boolean; waOptIn?: boolean }) =>
   useDemo.setState((s) => ({ guardians: s.guardians.map((g) => (g.id === s.demoUsers.parent.guardianId ? { ...g, ...change } : g)) }));
+
+export const updateParent = (change: { name: string; photo?: string; email?: string; address?: string }) =>
+  useDemo.setState((s) => ({
+    guardians: s.guardians.map((g) => (g.id === s.demoUsers.parent.guardianId ? { ...g, ...change } : g)),
+    demoUsers: { ...s.demoUsers, parent: { ...s.demoUsers.parent, name: change.name } },
+  }));
+
+/** Nama, tanggal lahir, dan tim tetap dikelola admin karena menentukan KU. */
+export function updateChild(player: Player, change: Pick<Player, "photo" | "school" | "medical">) {
+  updatePlayer(player.id, change);
+  const v = view();
+  v.addAudit({ actor: v.demoUsers.parent.name, action: "Ubah profil anak", target: player.name });
+  if (change.medical === player.medical) return;
+  const text = `Riwayat medis ${player.name} diubah: ${change.medical ?? "tidak ada"}`;
+  v.notify("admin", text, `/admin/pemain/${player.id}`);
+  if (v.coachTeams.some((t) => t.id === player.teamId)) v.notify("coach", text, "/pelatih/tim");
+}
+
+const setUpload = (p: Player, doc: string, entry?: NonNullable<Player["docUploads"]>[string]) => {
+  const rest = Object.fromEntries(Object.entries(p.docUploads ?? {}).filter(([d]) => d !== doc));
+  return { docUploads: entry ? { ...rest, [doc]: entry } : rest };
+};
+
+export function uploadDocument(playerId: string, doc: string, file: string) {
+  const v = view();
+  const p = v.player(playerId);
+  if (!p) return;
+  updatePlayer(p.id, setUpload(p, doc, { file, at: v.today, status: "review" }));
+  v.addAudit({ actor: v.demoUsers.parent.name, action: "Unggah dokumen", target: `${doc} · ${p.name}` });
+  v.notify("admin", `${doc} ${p.name} perlu diperiksa`, `/admin/pemain/${p.id}`);
+}
+
+/** Tanpa `reason`: diverifikasi. Dengan `reason`: ditolak dan orang tua diminta mengunggah ulang. */
+export function reviewDocument(playerId: string, doc: string, actor: string, reason?: string) {
+  const v = view();
+  const p = v.player(playerId);
+  const sent = p?.docUploads?.[doc];
+  if (!p || !sent) return;
+  updatePlayer(p.id, reason ? setUpload(p, doc, { ...sent, status: "rejected", reason }) : { ...setUpload(p, doc), documents: documentsAfter(p, doc) });
+  v.addAudit({ actor, action: reason ? "Tolak dokumen" : "Verifikasi dokumen", target: `${doc} · ${p.name}` });
+  if (v.kids.some((k) => k.id === p.id)) v.notify("parent", `${doc} ${p.name} ${reason ? "ditolak, mohon unggah ulang" : "sudah diverifikasi"}`, `/ortu/anak/detail/?id=${p.id}&tab=dokumen`);
+  const g = v.guardian(p);
+  if (g && reason) v.pushWa({ to: g.phone, toName: g.name, kind: "info", text: `Halo ${sapaan(g.name)}, ${doc.toLowerCase()} ${p.name} belum bisa kami terima. Alasan: ${reason}\n\nMohon unggah ulang di menu Anak → Dokumen.` });
+}
+
+export function messageAdmin(text: string) {
+  const v = view();
+  v.notify("admin", `Pesan dari ${v.demoUsers.parent.name}: ${text}`, "/admin/pemain");
+}
 
 export function requestDataExport() {
   const v = view();

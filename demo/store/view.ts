@@ -7,7 +7,7 @@ import type { Invoice, Player, SeedData, Session } from "./types";
 function emptied(s: DemoState): DemoState {
   const none: Partial<SeedData> = {
     teams: [], players: [], registrations: [], competitions: [], sessions: [], rsvp: [], feePackages: [],
-    invoices: [], paymentHistory: [], payouts: [], transactions: [], openingBalance: { ...s.openingBalance, amount: 0 }, approvals: [], assessments: [], announcements: [],
+    invoices: [], paymentHistory: [], transactions: [], openingBalance: { ...s.openingBalance, amount: 0 }, approvals: [], assessments: [], announcements: [],
   };
   return {
     ...s,
@@ -53,7 +53,8 @@ function derive(s: DemoState) {
     kids: active.filter((p) => p.guardianIds.includes(s.demoUsers.parent.guardianId)),
     coachTeams: s.teams.filter((t) => t.coachId === s.demoUsers.coach),
     pendingApprovals: s.approvals.filter((a) => a.status === "pending"),
-    waitingPayout: s.payouts.find((p) => p.status === "scheduled" || p.status === "held"),
+    /** Bukti transfer yang belum dicek admin. */
+    proofs: s.invoices.filter((i) => i.status !== "paid" && i.proof),
   };
 }
 

@@ -1,7 +1,7 @@
-import { APP_NAME, MIDTRANS_FEE_RATE, PLATFORM_FEE, WITHDRAW_FEE } from "@/lib/constants";
-import { bulanPendek, rupiah, samarkanRekening, sapaan, tambahHari, tanggal } from "@/lib/format";
+import { APP_NAME } from "@/lib/constants";
+import { bulanPendek, rupiah, sapaan, tanggal } from "@/lib/format";
 import { useDemo } from "../index";
-import type { FeePackage, Invoice, Payout, Transaction } from "../types";
+import type { FeePackage, Invoice, Transaction } from "../types";
 import { buildView } from "../view";
 
 const view = () => buildView(useDemo.getState());
@@ -31,35 +31,41 @@ function settle(invoiceId: string, method: string, paidAt: string) {
   return { inv, player, receiptId: id };
 }
 
-/** Pembayaran online: tagihan lunas, kuitansi terbit, dan penyaluran terjadwal bertambah. */
-export function payInvoice(invoiceId: string, method: string) {
-  const done = settle(invoiceId, method, useDemo.getState()._meta.today);
-  if (!done) return undefined;
-  const { inv, player, receiptId } = done;
-  const target = view().waitingPayout;
-  if (target) {
-    useDemo.setState((s) => ({
-      payouts: s.payouts.map((p) => {
-        if (p.id !== target.id) return p;
-        const next = {
-          ...p,
-          tx: p.tx + 1,
-          gross: p.gross + inv.amount,
-          midtransFee: p.midtransFee + Math.round(inv.amount * MIDTRANS_FEE_RATE),
-          platformFee: p.platformFee + PLATFORM_FEE,
-        };
-        return { ...next, net: next.gross - next.midtransFee - next.platformFee };
-      }),
-      payoutTx: [{ payoutId: target.id, playerId: inv.playerId, method, gross: inv.amount }, ...s.payoutTx],
-    }));
-  }
-  const s = useDemo.getState();
-  s.notify("admin", `${player?.name} membayar ${invoiceLabel(inv)} ${rupiah(inv.amount)} lewat ${method}`, "/admin/iuran");
-  s.notify("owner", `Dana menunggu bertambah ${rupiah(inv.amount)} dari ${player?.name}`, "/owner/penyaluran/?tab=penyaluran");
-  return receiptId;
+const patch = (invoiceId: string, change: Partial<Invoice>) =>
+  useDemo.setState((s) => ({ invoices: s.invoices.map((i) => (i.id === invoiceId ? { ...i, ...change } : i)) }));
+
+/** Orang tua sudah transfer ke rekening klub. Tagihan baru lunas setelah admin mengecek. */
+export function submitProof(invoiceId: string, sender: string, file: string) {
+  const v = view();
+  const inv = v.invoices.find((i) => i.id === invoiceId);
+  if (!inv || inv.status === "paid") return;
+  patch(invoiceId, { proof: { at: v.today, sender, file }, proofRejected: undefined });
+  v.notify("admin", `${v.player(inv.playerId)?.name} mengirim bukti transfer ${invoiceLabel(inv)} ${rupiah(inv.amount)}`, "/admin/iuran/?status=proof");
 }
 
-/** Tunai tidak masuk penyaluran. */
+export function confirmTransfer(invoiceId: string) {
+  const inv = useDemo.getState().invoices.find((i) => i.id === invoiceId);
+  const done = inv?.proof && settle(invoiceId, "Transfer bank", inv.proof.at);
+  if (!done) return;
+  const v = view();
+  const text = `${invoiceLabel(done.inv)} ${done.player?.name} ${rupiah(done.inv.amount)}`;
+  v.addAudit({ actor: "Dewi Lestari", action: "Konfirmasi transfer", target: text });
+  v.notify("owner", `Uang masuk: ${text}`, "/owner/penyaluran");
+  if (v.kids.some((k) => k.id === done.inv.playerId)) v.notify("parent", `Pembayaran diterima: ${text}`, `/ortu/kuitansi/${done.receiptId}`);
+}
+
+export function rejectProof(invoiceId: string, reason: string) {
+  const v = view();
+  const inv = v.invoices.find((i) => i.id === invoiceId);
+  if (!inv?.proof) return;
+  patch(invoiceId, { proof: undefined, proofRejected: reason });
+  const player = v.player(inv.playerId);
+  const g = player && v.guardian(player);
+  v.addAudit({ actor: "Dewi Lestari", action: "Tolak bukti transfer", target: `${player?.name} · ${reason}` });
+  if (g) v.pushWa({ to: g.phone, toName: g.name, kind: "info", text: `Halo ${sapaan(g.name)}, bukti transfer ${invoiceLabel(inv)} ${player.name} belum bisa kami terima: ${reason}. Kirim ulang di app.sportgather.example/bayar/${inv.id}` });
+  if (v.kids.some((k) => k.id === inv.playerId)) v.notify("parent", `Bukti transfer ${player?.name} ditolak: ${reason}`, `/ortu/bayar/${inv.id}`);
+}
+
 export function recordCash(invoiceId: string, paidAt: string, receivedBy: string) {
   const done = settle(invoiceId, "Tunai", paidAt);
   if (done) useDemo.getState().addAudit({ actor: receivedBy, action: "Catat bayar tunai", target: `${done.player?.name} · ${rupiah(done.inv.amount)}` });
@@ -68,7 +74,7 @@ export function recordCash(invoiceId: string, paidAt: string, receivedBy: string
 /** Mengembalikan jumlah pengingat terkirim. Yang sudah diingatkan hari ini dilewati. */
 export function sendReminder(invoiceIds: string[]) {
   const v = view();
-  const due = v.invoices.filter((i) => invoiceIds.includes(i.id) && i.status !== "paid" && i.remindedAt !== v.today);
+  const due = v.invoices.filter((i) => invoiceIds.includes(i.id) && i.status !== "paid" && !i.proof && i.remindedAt !== v.today);
   for (const inv of due) {
     const p = v.player(inv.playerId);
     const g = p && v.guardian(p);
@@ -80,6 +86,7 @@ export function sendReminder(invoiceIds: string[]) {
       text: `Halo ${sapaan(g.name)}, ${invoiceLabel(inv)} ${p.name} sebesar ${rupiah(inv.amount)} ${inv.status === "overdue" ? "sudah lewat" : "akan"} jatuh tempo ${tanggal(inv.due)}. Bayar lewat ${APP_NAME}: app.sportgather.example/bayar/${inv.id}`,
     });
   }
+  for (const i of due) if (v.kids.some((k) => k.id === i.playerId)) v.notify("parent", `Pengingat: ${invoiceLabel(i)} ${v.player(i.playerId)?.name} ${rupiah(i.amount)} belum dibayar`, `/ortu/bayar/${i.id}`);
   const ids = new Set(due.map((i) => i.id));
   useDemo.setState((s) => ({ invoices: s.invoices.map((i) => (ids.has(i.id) ? { ...i, remindedAt: v.today } : i)) }));
   return due.length;
@@ -128,28 +135,4 @@ export function setOpeningBalance(amount: number) {
   const s = useDemo.getState();
   useDemo.setState({ openingBalance: { ...s.openingBalance, amount } });
   s.addAudit({ actor: "Rizky Ramadhan", action: "Ubah saldo awal", target: rupiah(amount) });
-}
-
-/** Menandai dana terjadwal sudah masuk rekening dan membuka jadwal baru untuk pembayaran berikutnya. */
-function settlePayout(change: Partial<Payout>, nextDate: (scheduled: string) => string) {
-  const v = view();
-  const p = v.waitingPayout;
-  if (!p || p.status !== "scheduled" || !p.tx) return;
-  const paid: Payout = { ...p, ...change, status: "paid" };
-  const next: Payout = { id: crypto.randomUUID(), date: nextDate(p.date), tx: 0, gross: 0, midtransFee: 0, platformFee: 0, net: 0, status: "scheduled", scheme: "split" };
-  useDemo.setState({ payouts: [next, ...v.payouts.map((x) => (x.id === p.id ? paid : x))] });
-  v.notify("owner", `Dana ${rupiah(paid.net)} masuk ke ${v.club.bankAccount.bank} ${samarkanRekening(v.club.bankAccount.last4)}`, "/owner/penyaluran");
-  return paid;
-}
-
-/** Meniru hari penyaluran otomatis. */
-export const releasePayout = () => settlePayout({}, (d) => tambahHari(d, 7));
-
-/** Owner mencairkan sebelum jadwal lewat Iris. Jadwal otomatis minggu ini tetap berlaku untuk pembayaran baru. */
-export function withdrawNow() {
-  const v = view();
-  const net = v.waitingPayout?.net ?? 0;
-  if (v.club.bankAccount.status !== "verified" || net <= WITHDRAW_FEE) return;
-  const paid = settlePayout({ date: v.today, scheme: "iris", withdrawFee: WITHDRAW_FEE, net: net - WITHDRAW_FEE }, (d) => d);
-  if (paid) v.addAudit({ actor: "Rizky Ramadhan", action: "Cairkan dana sebelum jadwal", target: `${rupiah(paid.net)} · ${v.club.bankAccount.bank} ${samarkanRekening(v.club.bankAccount.last4)}` });
 }
