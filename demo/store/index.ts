@@ -115,7 +115,7 @@ export const useDemo = create<DemoState>()(
     }),
     {
       name: STORAGE_KEY,
-      version: 2,
+      version: 4,
       storage: createJSONStorage(() => localStorage),
       skipHydration: true, // dimuat oleh StoreHydrator setelah mount agar HTML statis cocok
       migrate: () => initialData() as DemoState, // bentuk data berubah: mulai dari seed

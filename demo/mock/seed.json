@@ -7530,6 +7530,687 @@
    "scheme": "split"
   }
  ],
+ "transactions": [
+  {
+   "id": "tr001",
+   "date": "2027-05-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Andi, honor April",
+   "amount": 5200000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr002",
+   "date": "2027-05-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Bima, honor April",
+   "amount": 4600000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr003",
+   "date": "2027-05-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Sari, honor April",
+   "amount": 3200000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr004",
+   "date": "2027-05-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Rudi, honor April",
+   "amount": 4800000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr005",
+   "date": "2027-05-01",
+   "type": "out",
+   "category": "Sewa lapangan",
+   "desc": "GOR Pajajaran, Mei",
+   "amount": 6800000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr006",
+   "date": "2027-05-01",
+   "type": "out",
+   "category": "Sewa lapangan",
+   "desc": "Lapangan Saparua, Mei",
+   "amount": 2400000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr007",
+   "date": "2027-05-01",
+   "type": "out",
+   "category": "Langganan aplikasi",
+   "desc": "SportGather paket Pro",
+   "amount": 699000,
+   "method": "VA BCA"
+  },
+  {
+   "id": "tr008",
+   "date": "2027-05-03",
+   "type": "out",
+   "category": "Operasional",
+   "desc": "Internet, air minum, dan kebersihan",
+   "amount": 950000,
+   "method": "Tunai"
+  },
+  {
+   "id": "tr009",
+   "date": "2027-05-10",
+   "type": "in",
+   "category": "Iuran",
+   "desc": "Iuran Mei, 112 pembayaran",
+   "amount": 40150000,
+   "method": "Online & tunai"
+  },
+  {
+   "id": "tr010",
+   "date": "2027-05-10",
+   "type": "out",
+   "category": "Biaya transaksi",
+   "desc": "Midtrans & fee platform, 112 transaksi",
+   "amount": 681500,
+   "method": "Dipotong otomatis"
+  },
+  {
+   "id": "tr011",
+   "date": "2027-05-20",
+   "type": "out",
+   "category": "Perlengkapan",
+   "desc": "20 bola basket ukuran 6 dan 7",
+   "amount": 5400000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr012",
+   "date": "2027-05-22",
+   "type": "in",
+   "category": "Pendaftaran",
+   "desc": "3 pemain baru",
+   "amount": 2250000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr013",
+   "date": "2027-06-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Andi, honor Mei",
+   "amount": 5200000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr014",
+   "date": "2027-06-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Bima, honor Mei",
+   "amount": 4600000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr015",
+   "date": "2027-06-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Sari, honor Mei",
+   "amount": 3200000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr016",
+   "date": "2027-06-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Rudi, honor Mei",
+   "amount": 4800000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr017",
+   "date": "2027-06-01",
+   "type": "out",
+   "category": "Sewa lapangan",
+   "desc": "GOR Pajajaran, Juni",
+   "amount": 6800000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr018",
+   "date": "2027-06-01",
+   "type": "out",
+   "category": "Sewa lapangan",
+   "desc": "Lapangan Saparua, Juni",
+   "amount": 2400000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr019",
+   "date": "2027-06-01",
+   "type": "out",
+   "category": "Langganan aplikasi",
+   "desc": "SportGather paket Pro",
+   "amount": 699000,
+   "method": "VA BCA"
+  },
+  {
+   "id": "tr020",
+   "date": "2027-06-03",
+   "type": "out",
+   "category": "Operasional",
+   "desc": "Internet, air minum, dan kebersihan",
+   "amount": 950000,
+   "method": "Tunai"
+  },
+  {
+   "id": "tr021",
+   "date": "2027-06-10",
+   "type": "in",
+   "category": "Iuran",
+   "desc": "Iuran Juni, 115 pembayaran",
+   "amount": 41200000,
+   "method": "Online & tunai"
+  },
+  {
+   "id": "tr022",
+   "date": "2027-06-10",
+   "type": "out",
+   "category": "Biaya transaksi",
+   "desc": "Midtrans & fee platform, 115 transaksi",
+   "amount": 699500,
+   "method": "Dipotong otomatis"
+  },
+  {
+   "id": "tr023",
+   "date": "2027-06-05",
+   "type": "out",
+   "category": "Kompetisi",
+   "desc": "Pendaftaran Liga Pelajar, 5 tim",
+   "amount": 6500000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr024",
+   "date": "2027-06-12",
+   "type": "out",
+   "category": "Kompetisi",
+   "desc": "Transportasi & konsumsi Liga Pelajar",
+   "amount": 4300000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr025",
+   "date": "2027-06-02",
+   "type": "in",
+   "category": "Sponsor",
+   "desc": "Sponsor jersey Liga Pelajar",
+   "amount": 7500000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr026",
+   "date": "2027-07-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Andi, honor Juni",
+   "amount": 5200000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr027",
+   "date": "2027-07-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Bima, honor Juni",
+   "amount": 4600000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr028",
+   "date": "2027-07-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Sari, honor Juni",
+   "amount": 3200000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr029",
+   "date": "2027-07-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Rudi, honor Juni",
+   "amount": 4800000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr030",
+   "date": "2027-07-01",
+   "type": "out",
+   "category": "Sewa lapangan",
+   "desc": "GOR Pajajaran, Juli",
+   "amount": 6800000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr031",
+   "date": "2027-07-01",
+   "type": "out",
+   "category": "Sewa lapangan",
+   "desc": "Lapangan Saparua, Juli",
+   "amount": 2400000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr032",
+   "date": "2027-07-01",
+   "type": "out",
+   "category": "Langganan aplikasi",
+   "desc": "SportGather paket Pro",
+   "amount": 699000,
+   "method": "VA BCA"
+  },
+  {
+   "id": "tr033",
+   "date": "2027-07-03",
+   "type": "out",
+   "category": "Operasional",
+   "desc": "Internet, air minum, dan kebersihan",
+   "amount": 950000,
+   "method": "Tunai"
+  },
+  {
+   "id": "tr034",
+   "date": "2027-07-10",
+   "type": "in",
+   "category": "Iuran",
+   "desc": "Iuran Juli, 118 pembayaran",
+   "amount": 42350000,
+   "method": "Online & tunai"
+  },
+  {
+   "id": "tr035",
+   "date": "2027-07-10",
+   "type": "out",
+   "category": "Biaya transaksi",
+   "desc": "Midtrans & fee platform, 118 transaksi",
+   "amount": 718500,
+   "method": "Dipotong otomatis"
+  },
+  {
+   "id": "tr036",
+   "date": "2027-07-08",
+   "type": "in",
+   "category": "Pendaftaran",
+   "desc": "5 pemain baru",
+   "amount": 3750000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr037",
+   "date": "2027-07-15",
+   "type": "out",
+   "category": "Perlengkapan",
+   "desc": "Rompi latihan & cone",
+   "amount": 1850000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr038",
+   "date": "2027-08-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Andi, honor Juli",
+   "amount": 5200000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr039",
+   "date": "2027-08-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Bima, honor Juli",
+   "amount": 4600000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr040",
+   "date": "2027-08-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Sari, honor Juli",
+   "amount": 3200000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr041",
+   "date": "2027-08-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Rudi, honor Juli",
+   "amount": 4800000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr042",
+   "date": "2027-08-01",
+   "type": "out",
+   "category": "Sewa lapangan",
+   "desc": "GOR Pajajaran, Agustus",
+   "amount": 6800000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr043",
+   "date": "2027-08-01",
+   "type": "out",
+   "category": "Sewa lapangan",
+   "desc": "Lapangan Saparua, Agustus",
+   "amount": 2400000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr044",
+   "date": "2027-08-01",
+   "type": "out",
+   "category": "Langganan aplikasi",
+   "desc": "SportGather paket Pro",
+   "amount": 699000,
+   "method": "VA BCA"
+  },
+  {
+   "id": "tr045",
+   "date": "2027-08-03",
+   "type": "out",
+   "category": "Operasional",
+   "desc": "Internet, air minum, dan kebersihan",
+   "amount": 950000,
+   "method": "Tunai"
+  },
+  {
+   "id": "tr046",
+   "date": "2027-08-10",
+   "type": "in",
+   "category": "Iuran",
+   "desc": "Iuran Agustus, 121 pembayaran",
+   "amount": 43300000,
+   "method": "Online & tunai"
+  },
+  {
+   "id": "tr047",
+   "date": "2027-08-10",
+   "type": "out",
+   "category": "Biaya transaksi",
+   "desc": "Midtrans & fee platform, 121 transaksi",
+   "amount": 735500,
+   "method": "Dipotong otomatis"
+  },
+  {
+   "id": "tr048",
+   "date": "2027-08-01",
+   "type": "out",
+   "category": "Kompetisi",
+   "desc": "Pendaftaran Piala Walikota, 4 tim",
+   "amount": 4800000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr049",
+   "date": "2027-08-14",
+   "type": "in",
+   "category": "Jersey & merchandise",
+   "desc": "Penjualan 24 jersey",
+   "amount": 3600000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr050",
+   "date": "2027-08-18",
+   "type": "out",
+   "category": "Perlengkapan",
+   "desc": "Cetak 30 jersey",
+   "amount": 3300000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr051",
+   "date": "2027-09-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Andi, honor Agustus",
+   "amount": 5200000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr052",
+   "date": "2027-09-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Bima, honor Agustus",
+   "amount": 4600000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr053",
+   "date": "2027-09-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Sari, honor Agustus",
+   "amount": 3200000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr054",
+   "date": "2027-09-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Rudi, honor Agustus",
+   "amount": 4800000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr055",
+   "date": "2027-09-01",
+   "type": "out",
+   "category": "Sewa lapangan",
+   "desc": "GOR Pajajaran, September",
+   "amount": 6800000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr056",
+   "date": "2027-09-01",
+   "type": "out",
+   "category": "Sewa lapangan",
+   "desc": "Lapangan Saparua, September",
+   "amount": 2400000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr057",
+   "date": "2027-09-01",
+   "type": "out",
+   "category": "Langganan aplikasi",
+   "desc": "SportGather paket Pro",
+   "amount": 699000,
+   "method": "VA BCA"
+  },
+  {
+   "id": "tr058",
+   "date": "2027-09-03",
+   "type": "out",
+   "category": "Operasional",
+   "desc": "Internet, air minum, dan kebersihan",
+   "amount": 950000,
+   "method": "Tunai"
+  },
+  {
+   "id": "tr059",
+   "date": "2027-09-10",
+   "type": "in",
+   "category": "Iuran",
+   "desc": "Iuran September, 124 pembayaran",
+   "amount": 44150000,
+   "method": "Online & tunai"
+  },
+  {
+   "id": "tr060",
+   "date": "2027-09-10",
+   "type": "out",
+   "category": "Biaya transaksi",
+   "desc": "Midtrans & fee platform, 124 transaksi",
+   "amount": 751500,
+   "method": "Dipotong otomatis"
+  },
+  {
+   "id": "tr061",
+   "date": "2027-09-10",
+   "type": "in",
+   "category": "Pendaftaran",
+   "desc": "2 pemain baru",
+   "amount": 1500000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr062",
+   "date": "2027-09-16",
+   "type": "out",
+   "category": "Perlengkapan",
+   "desc": "Papan taktik & peluit",
+   "amount": 780000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr063",
+   "date": "2027-09-24",
+   "type": "out",
+   "category": "Operasional",
+   "desc": "Servis pompa & kotak P3K",
+   "amount": 650000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr064",
+   "date": "2027-10-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Andi, honor September",
+   "amount": 5200000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr065",
+   "date": "2027-10-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Bima, honor September",
+   "amount": 4600000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr066",
+   "date": "2027-10-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Sari, honor September",
+   "amount": 3200000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr067",
+   "date": "2027-10-01",
+   "type": "out",
+   "category": "Honor pelatih",
+   "desc": "Coach Rudi, honor September",
+   "amount": 4800000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr068",
+   "date": "2027-10-01",
+   "type": "out",
+   "category": "Sewa lapangan",
+   "desc": "GOR Pajajaran, Oktober",
+   "amount": 6800000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr069",
+   "date": "2027-10-01",
+   "type": "out",
+   "category": "Sewa lapangan",
+   "desc": "Lapangan Saparua, Oktober",
+   "amount": 2400000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr070",
+   "date": "2027-10-01",
+   "type": "out",
+   "category": "Langganan aplikasi",
+   "desc": "SportGather paket Pro",
+   "amount": 699000,
+   "method": "VA BCA"
+  },
+  {
+   "id": "tr071",
+   "date": "2027-10-03",
+   "type": "out",
+   "category": "Operasional",
+   "desc": "Internet, air minum, dan kebersihan",
+   "amount": 950000,
+   "method": "Tunai"
+  },
+  {
+   "id": "tr072",
+   "date": "2027-10-02",
+   "type": "in",
+   "category": "Sponsor",
+   "desc": "Sponsor lokal bulan Oktober",
+   "amount": 2500000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr073",
+   "date": "2027-10-03",
+   "type": "out",
+   "category": "Perlengkapan",
+   "desc": "6 bola ukuran 5 untuk KU8",
+   "amount": 1350000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr074",
+   "date": "2027-10-04",
+   "type": "in",
+   "category": "Jersey & merchandise",
+   "desc": "Penjualan 6 jersey",
+   "amount": 900000,
+   "method": "Transfer bank"
+  },
+  {
+   "id": "tr075",
+   "date": "2027-10-05",
+   "type": "out",
+   "category": "Kompetisi",
+   "desc": "Konsumsi uji tanding vs Sky Academy",
+   "amount": 850000,
+   "method": "Transfer bank"
+  }
+ ],
+ "openingBalance": {
+  "date": "2027-05-01",
+  "amount": 12500000
+ },
  "approvals": [
   {
    "id": "ap1",

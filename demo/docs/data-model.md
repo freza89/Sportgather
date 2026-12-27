@@ -20,6 +20,8 @@ Semua nama dan angka fiktif.
 | `invoices[]` | 142 tagihan Okt 2027: `status` paid / pending / overdue, `method`, `note` (diskon/beasiswa) |
 | `paymentHistory[]` | riwayat bayar keluarga Bu Rina |
 | `payouts[]` | 5 penyaluran: `gross`, `midtransFee`, `platformFee`, `net`, `status` scheduled/paid, `scheme` split/iris |
+| `transactions[]` | buku kas Mei–Okt 2027 (contoh): `type` in/out, `category`, `desc`, `amount`, `method`. Iuran Oktober tidak ada di sini karena dihitung dari `invoices` |
+| `openingBalance` | saldo awal buku kas (contoh) |
 | `approvals[]` | 3 permintaan: bank_change, play_down, scholarship |
 | `skillAspects[]`, `assessments[]` | aspek & penilaian Ahmad (Jul–Sep 2027, shared) |
 | `announcements[]` | riwayat pengumuman |

@@ -175,6 +175,18 @@ export interface Payout {
   status: "scheduled" | "processing" | "paid" | "held" | "failed";
   scheme: "split" | "iris";
   heldReason?: string;
+  /** Diisi bila dicairkan owner sebelum jadwal; sudah dipotong dari `net`. */
+  withdrawFee?: number;
+}
+/** Baris buku kas yang dicatat manual. Iuran bulan berjalan dan biayanya dihitung dari tagihan (lib/finance.ts). */
+export interface Transaction {
+  id: string;
+  date: string;
+  type: "in" | "out";
+  category: string;
+  desc: string;
+  amount: number;
+  method: string;
 }
 export interface Approval {
   id: string;
@@ -250,6 +262,9 @@ export interface SeedData {
   invoices: Invoice[];
   paymentHistory: Payment[];
   payouts: Payout[];
+  transactions: Transaction[];
+  /** Uang klub sebelum catatan pertama di buku kas. */
+  openingBalance: { date: string; amount: number };
   approvals: Approval[];
   importPreview: ImportPreview;
   skillAspects: string[];

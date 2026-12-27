@@ -38,6 +38,8 @@ export function freshSeed(): SeedData {
     invoices: seed.invoices,
     paymentHistory: seed.paymentHistory,
     payouts: seed.payouts,
+    transactions: seed.transactions,
+    openingBalance: seed.openingBalance,
     approvals: seed.approvals,
     importPreview: seed.importPreview,
     skillAspects: seed.skillAspects,

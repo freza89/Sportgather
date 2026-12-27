@@ -337,6 +337,38 @@ announcements = [
     {"id": "an3", "title": "Foto kegiatan festival", "teamIds": None, "body": "Foto Festival Mini Basket sudah tersedia di galeri klub. Terima kasih sudah hadir.", "audience": "Semua", "date": "2027-09-25", "read": 120, "total": 142, "by": "Admin"},
 ]
 
+# Buku kas: pengeluaran, pemasukan di luar iuran, dan ringkasan iuran bulan lalu.
+# Iuran bulan berjalan tidak ditulis di sini karena dihitung dari invoices. Tanpa random agar data lain tidak bergeser.
+transactions = []
+def trx(date, kind, category, desc, amount, method="Transfer bank"):
+    transactions.append({"id": f"tr{len(transactions) + 1:03d}", "date": date, "type": kind, "category": category, "desc": desc, "amount": amount, "method": method})
+
+NAMA_BULAN = {4: "April", 5: "Mei", 6: "Juni", 7: "Juli", 8: "Agustus", 9: "September", 10: "Oktober"}
+HONOR = [("Coach Andi", 5200000), ("Coach Bima", 4600000), ("Coach Sari", 3200000), ("Coach Rudi", 4800000)]
+IURAN = {5: (112, 40150000), 6: (115, 41200000), 7: (118, 42350000), 8: (121, 43300000), 9: (124, 44150000)}
+LAIN = {
+    5: [("20", "out", "Perlengkapan", "20 bola basket ukuran 6 dan 7", 5400000), ("22", "in", "Pendaftaran", "3 pemain baru", 2250000)],
+    6: [("05", "out", "Kompetisi", "Pendaftaran Liga Pelajar, 5 tim", 6500000), ("12", "out", "Kompetisi", "Transportasi & konsumsi Liga Pelajar", 4300000), ("02", "in", "Sponsor", "Sponsor jersey Liga Pelajar", 7500000)],
+    7: [("08", "in", "Pendaftaran", "5 pemain baru", 3750000), ("15", "out", "Perlengkapan", "Rompi latihan & cone", 1850000)],
+    8: [("01", "out", "Kompetisi", "Pendaftaran Piala Walikota, 4 tim", 4800000), ("14", "in", "Jersey & merchandise", "Penjualan 24 jersey", 3600000), ("18", "out", "Perlengkapan", "Cetak 30 jersey", 3300000)],
+    9: [("10", "in", "Pendaftaran", "2 pemain baru", 1500000), ("16", "out", "Perlengkapan", "Papan taktik & peluit", 780000), ("24", "out", "Operasional", "Servis pompa & kotak P3K", 650000)],
+    10: [("02", "in", "Sponsor", "Sponsor lokal bulan Oktober", 2500000), ("03", "out", "Perlengkapan", "6 bola ukuran 5 untuk KU8", 1350000), ("04", "in", "Jersey & merchandise", "Penjualan 6 jersey", 900000), ("05", "out", "Kompetisi", "Konsumsi uji tanding vs Sky Academy", 850000)],
+}
+for m in range(5, 11):
+    ym = f"2027-{m:02d}"
+    for coach, amount in HONOR:
+        trx(f"{ym}-01", "out", "Honor pelatih", f"{coach}, honor {NAMA_BULAN[m - 1]}", amount)
+    trx(f"{ym}-01", "out", "Sewa lapangan", f"GOR Pajajaran, {NAMA_BULAN[m]}", 6800000)
+    trx(f"{ym}-01", "out", "Sewa lapangan", f"Lapangan Saparua, {NAMA_BULAN[m]}", 2400000)
+    trx(f"{ym}-01", "out", "Langganan aplikasi", "SportGather paket Pro", 699000, "VA BCA")
+    trx(f"{ym}-03", "out", "Operasional", "Internet, air minum, dan kebersihan", 950000, "Tunai")
+    if m in IURAN:
+        n, amount = IURAN[m]
+        trx(f"{ym}-10", "in", "Iuran", f"Iuran {NAMA_BULAN[m]}, {n} pembayaran", amount, "Online & tunai")
+        trx(f"{ym}-10", "out", "Biaya transaksi", f"Midtrans & fee platform, {n} transaksi", round(amount * 0.01) + n * 2500, "Dipotong otomatis")
+    for day, kind, category, desc, amount in LAIN[m]:
+        trx(f"{ym}-{day}", kind, category, desc, amount)
+
 import_preview = {
     "file": "data_pemain_BBA_2027.xlsx", "rows": 148, "columnsMatched": 9,
     "ready": 139, "fix": 6, "duplicate": 3,
@@ -354,7 +386,7 @@ seed = {
     "club": club, "staff": staff, "teams": teams, "players": players, "guardians": guardians,
     "registrations": registrations, "competitions": competitions, "sessions": sessions, "rsvp": rsvp,
     "feePackages": fee_packages, "discounts": discounts, "invoices": invoices, "paymentHistory": history,
-    "payouts": payouts, "approvals": approvals, "skillAspects": skill_aspects, "assessments": assessments,
+    "payouts": payouts, "transactions": transactions, "openingBalance": {"date": "2027-05-01", "amount": 12500000}, "approvals": approvals, "skillAspects": skill_aspects, "assessments": assessments,
     "announcements": announcements, "importPreview": import_preview,
     "demoUsers": {
         "owner": "u_owner", "admin": "u_admin", "coach": "u_andi",

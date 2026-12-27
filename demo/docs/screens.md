@@ -44,8 +44,12 @@ Konvensi: ⟶ = navigasi, ⚡ = mengubah store, 💬 = menambah pesan ke Kotak W
 - *Aturan UX*: urutan "perlu tindakan" = persetujuan → penyaluran → terlambat → kuota; klik batang KU ⟶ daftar pemain terfilter.
 - *State*: kosong (klub baru → checklist setup 4 langkah menggantikan grafik), memuat (skeleton per kartu), gagal per kartu ("Muat ulang").
 
-### OW-05 · Penyaluran dana
-**Route** `/owner/penyaluran` · node `6:286`
+### OW-05 · Keuangan
+**Route** `/owner/penyaluran` · node `6:286` (Figma baru mencakup tab Penyaluran)
+- *Tab Ringkasan* (tambahan, belum ada di Figma): saldo klub (saldo awal + masuk - keluar; dipisah "di rekening & kas" dan "menunggu cair"; saldo awal bisa diatur), uang masuk, uang keluar, selisih; grafik 6 bulan (klik bulan ⟶ rincian); rincian per kategori (klik ⟶ transaksi terfilter); 5 transaksi terbaru.
+- *Tab Transaksi* (tambahan): buku kas per bulan, filter masuk/keluar & kategori, unduh, catat/ubah/hapus (Urungkan 5 detik). Iuran dan biaya transaksi dihitung otomatis dari tagihan, tidak bisa diubah.
+- *Kategori dan angka pengeluaran* **[BELUM FINAL]**: daftar kategori di `lib/finance.ts`.
+- **Tab Penyaluran:** otomatis lewat Midtrans; owner boleh mencairkan sebelum jadwal lewat "Cairkan sekarang" (tinjau → OTP → masuk rekening via Iris); biaya per pencairan **[BELUM FINAL]** di `lib/constants.ts`. Nonaktif bila tidak ada dana, dana ditahan, atau rekening belum terverifikasi. Tombol "Simulasikan tanggal cair" hanya untuk demo.
 - *Isi*: header + "Unduh laporan". 3 kartu: hero navy "Menunggu penyaluran Rp6.241.500 · Cair Jumat, 8 Okt 2027 · 18 transaksi" (badge Terjadwal); "Skema penyaluran: Midtrans Transaction Split (Utama), cadangan Iris"; "Rekening tujuan BCA •••• 4821". Tabel riwayat (Tanggal cair, Transaksi, Bruto, Biaya Midtrans, Fee platform, Diterima klub, Status, Bukti ↓). Catatan kecil "Angka biaya contoh".
 - *Interaksi demo*: klik baris → drawer rincian transaksi (pemain, metode, bruto, potongan, bersih). Pembayaran orang tua di demo ⚡ menambah transaksi & nominal ke penyaluran terjadwal. Bila ada approval rekening pending yang disetujui → status penyaluran "Ditahan" + banner.
 - *Aturan UX*: status Terjadwal/Diproses/Tersalurkan/Ditahan/Gagal; Ditahan selalu dengan alasan; tunai tidak masuk penyaluran; label skema per baris (Split/Iris).

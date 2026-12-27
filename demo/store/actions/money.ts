@@ -1,7 +1,7 @@
-import { APP_NAME, MIDTRANS_FEE_RATE, PLATFORM_FEE } from "@/lib/constants";
-import { bulanPendek, rupiah, sapaan, tanggal } from "@/lib/format";
+import { APP_NAME, MIDTRANS_FEE_RATE, PLATFORM_FEE, WITHDRAW_FEE } from "@/lib/constants";
+import { bulanPendek, rupiah, samarkanRekening, sapaan, tambahHari, tanggal } from "@/lib/format";
 import { useDemo } from "../index";
-import type { FeePackage, Invoice } from "../types";
+import type { FeePackage, Invoice, Payout, Transaction } from "../types";
 import { buildView } from "../view";
 
 const view = () => buildView(useDemo.getState());
@@ -55,7 +55,7 @@ export function payInvoice(invoiceId: string, method: string) {
   }
   const s = useDemo.getState();
   s.notify("admin", `${player?.name} membayar ${invoiceLabel(inv)} ${rupiah(inv.amount)} lewat ${method}`, "/admin/iuran");
-  s.notify("owner", `Dana menunggu bertambah ${rupiah(inv.amount)} dari ${player?.name}`, "/owner/penyaluran");
+  s.notify("owner", `Dana menunggu bertambah ${rupiah(inv.amount)} dari ${player?.name}`, "/owner/penyaluran/?tab=penyaluran");
   return receiptId;
 }
 
@@ -109,3 +109,47 @@ export const removePackage = (id: string) => useDemo.setState((s) => ({ feePacka
 
 export const toggleDiscount = (id: string) =>
   useDemo.setState((s) => ({ discounts: s.discounts.map((d) => (d.id === id ? { ...d, active: !d.active } : d)) }));
+
+/** Tambah atau ubah catatan kas. */
+export function saveTransaction(t: Omit<Transaction, "id"> & { id?: string }) {
+  const s = useDemo.getState();
+  const row: Transaction = { ...t, id: t.id ?? crypto.randomUUID() };
+  useDemo.setState({ transactions: t.id ? s.transactions.map((x) => (x.id === t.id ? row : x)) : [row, ...s.transactions] });
+  s.addAudit({ actor: "Rizky Ramadhan", action: `${t.id ? "Ubah" : "Catat"} ${t.type === "in" ? "pemasukan" : "pengeluaran"}`, target: `${t.desc} · ${rupiah(t.amount)}` });
+}
+export function removeTransaction(t: Transaction) {
+  const s = useDemo.getState();
+  useDemo.setState({ transactions: s.transactions.filter((x) => x.id !== t.id) });
+  s.addAudit({ actor: "Rizky Ramadhan", action: "Hapus catatan kas", target: `${t.desc} · ${rupiah(t.amount)}` });
+}
+export const restoreTransaction = (t: Transaction) => useDemo.setState((s) => ({ transactions: [t, ...s.transactions] }));
+
+export function setOpeningBalance(amount: number) {
+  const s = useDemo.getState();
+  useDemo.setState({ openingBalance: { ...s.openingBalance, amount } });
+  s.addAudit({ actor: "Rizky Ramadhan", action: "Ubah saldo awal", target: rupiah(amount) });
+}
+
+/** Menandai dana terjadwal sudah masuk rekening dan membuka jadwal baru untuk pembayaran berikutnya. */
+function settlePayout(change: Partial<Payout>, nextDate: (scheduled: string) => string) {
+  const v = view();
+  const p = v.waitingPayout;
+  if (!p || p.status !== "scheduled" || !p.tx) return;
+  const paid: Payout = { ...p, ...change, status: "paid" };
+  const next: Payout = { id: crypto.randomUUID(), date: nextDate(p.date), tx: 0, gross: 0, midtransFee: 0, platformFee: 0, net: 0, status: "scheduled", scheme: "split" };
+  useDemo.setState({ payouts: [next, ...v.payouts.map((x) => (x.id === p.id ? paid : x))] });
+  v.notify("owner", `Dana ${rupiah(paid.net)} masuk ke ${v.club.bankAccount.bank} ${samarkanRekening(v.club.bankAccount.last4)}`, "/owner/penyaluran");
+  return paid;
+}
+
+/** Meniru hari penyaluran otomatis. */
+export const releasePayout = () => settlePayout({}, (d) => tambahHari(d, 7));
+
+/** Owner mencairkan sebelum jadwal lewat Iris. Jadwal otomatis minggu ini tetap berlaku untuk pembayaran baru. */
+export function withdrawNow() {
+  const v = view();
+  const net = v.waitingPayout?.net ?? 0;
+  if (v.club.bankAccount.status !== "verified" || net <= WITHDRAW_FEE) return;
+  const paid = settlePayout({ date: v.today, scheme: "iris", withdrawFee: WITHDRAW_FEE, net: net - WITHDRAW_FEE }, (d) => d);
+  if (paid) v.addAudit({ actor: "Rizky Ramadhan", action: "Cairkan dana sebelum jadwal", target: `${rupiah(paid.net)} · ${v.club.bankAccount.bank} ${samarkanRekening(v.club.bankAccount.last4)}` });
+}

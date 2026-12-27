@@ -25,9 +25,9 @@ function attention(v: View, overdue: { count: number; amount: number }) {
     items.push({ icon: CheckSquare, title: `${pend.length} permintaan persetujuan`, sub: kinds[0].toUpperCase() + kinds.slice(1), cta: "Tinjau", tone: "warning", href: "/owner/persetujuan" });
   }
   const pay = v.waitingPayout;
-  if (pay) {
+  if (pay && (pay.tx > 0 || pay.status === "held")) {
     const held = pay.status === "held";
-    items.push({ icon: ArrowLeftRight, title: `Keuangan ${rupiahRingkas(pay.net)}`, sub: held ? `Ditahan: ${pay.heldReason}` : `Cair ${tanggalPendek(pay.date)} ke ${v.club.bankAccount.bank} ${samarkanRekening(v.club.bankAccount.last4)}`, cta: held ? "Ditahan" : "Detail", tone: held ? "warning" : "success", href: "/owner/penyaluran" });
+    items.push({ icon: ArrowLeftRight, title: `${held ? "Dana tertahan" : "Dana cair"} ${rupiahRingkas(pay.net)}`, sub: held ? `Ditahan: ${pay.heldReason}` : `Cair ${tanggalPendek(pay.date)} ke ${v.club.bankAccount.bank} ${samarkanRekening(v.club.bankAccount.last4)}`, cta: held ? "Ditahan" : "Detail", tone: held ? "warning" : "success", href: "/owner/penyaluran/?tab=penyaluran" });
   }
   if (overdue.count) items.push({ icon: Wallet, title: `${overdue.count} tagihan terlambat`, sub: "Pengingat H+7 terkirim otomatis", cta: "Lihat", tone: "danger", href: "/admin/iuran?status=overdue" });
   if (v.active.length >= v.club.plan.maxAthletes * 0.9) items.push({ icon: CreditCard, title: `Pemakaian ${v.active.length} / ${v.club.plan.maxAthletes} pemain`, sub: `Paket ${v.club.plan.name} hampir penuh`, cta: "Upgrade", tone: "info", href: "/owner/langganan" });

@@ -7,7 +7,7 @@ import type { Invoice, Player, SeedData, Session } from "./types";
 function emptied(s: DemoState): DemoState {
   const none: Partial<SeedData> = {
     teams: [], players: [], registrations: [], competitions: [], sessions: [], rsvp: [], feePackages: [],
-    invoices: [], paymentHistory: [], payouts: [], approvals: [], assessments: [], announcements: [],
+    invoices: [], paymentHistory: [], payouts: [], transactions: [], openingBalance: { ...s.openingBalance, amount: 0 }, approvals: [], assessments: [], announcements: [],
   };
   return {
     ...s,
