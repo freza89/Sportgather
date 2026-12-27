@@ -1,21 +1,25 @@
 "use client";
-import { ArrowDownLeft, ArrowUpRight, ChevronLeft, ChevronRight, Receipt } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, Download, Receipt } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
 import { BalanceCard } from "@/components/features/balance-card";
+import { Breakdown } from "@/components/features/breakdown";
 import { CashflowChart } from "@/components/features/cashflow-chart";
+import { FinanceReportDialog } from "@/components/features/finance-report-dialog";
+import { MonthSwitcher } from "@/components/features/month-switcher";
+import { ProofView } from "@/components/features/proof-view";
 import { TransactionDialog } from "@/components/features/transaction-dialog";
 import { PageHeader } from "@/components/shell/desktop-shell";
-import { Button, IconButton } from "@/components/ui/button";
-import { Badge, Card, EmptyState, StatCard } from "@/components/ui/display";
+import { Button } from "@/components/ui/button";
+import { Badge, Card, EmptyState, Note, StatCard } from "@/components/ui/display";
 import { MoreMenu } from "@/components/ui/extra";
 import { Select } from "@/components/ui/form";
 import { Chip, Tabs } from "@/components/ui/nav";
 import { Table } from "@/components/ui/table";
 import { cn } from "@/lib/cn";
 import { downloadCsv } from "@/lib/csv";
-import { byCategory, lastMonths, ledger, sumOf, type LedgerRow } from "@/lib/finance";
-import { bulanPendek, periode, persen, rupiah, rupiahRingkas, tanggalSaja } from "@/lib/format";
+import { lacksProof, lastMonths, ledger, monthFlow, sumOf, type LedgerRow } from "@/lib/finance";
+import { bulanPendek, periode, rupiah, rupiahRingkas, tanggalSaja } from "@/lib/format";
 import { useServerAction } from "@/lib/use-server-action";
 import { removeTransaction, restoreTransaction } from "@/store/actions/money";
 import { toast } from "@/store/toast";
@@ -30,38 +34,19 @@ function Amount({ r }: { r: LedgerRow }) {
   return <span className={cn("t-medium whitespace-nowrap", r.type === "in" && "text-success")}>{r.type === "in" ? "+" : "-"}{rupiah(r.amount)}</span>;
 }
 
-function Breakdown({ title, type, rows, onPick }: { title: string; type: "in" | "out"; rows: LedgerRow[]; onPick: (category: string) => void }) {
-  const items = byCategory(rows, type);
-  const total = sumOf(rows, type);
-  return (
-    <Card className="flex flex-col gap-3">
-      <div className="flex items-baseline justify-between"><h2 className="t-h3">{title}</h2><span className="t-medium">{rupiah(total)}</span></div>
-      {!items.length && <p className="t-small py-4 text-ink-2">Belum ada catatan di bulan ini.</p>}
-      <ul className="flex flex-col gap-1">
-        {items.map((c) => (
-          <li key={c.name}>
-            <button type="button" onClick={() => onPick(c.name)} aria-label={`${c.name} ${rupiah(c.amount)}. Lihat transaksi`} className="-mx-2 flex w-[calc(100%+16px)] flex-col gap-1.5 rounded-control p-2 text-left hover:bg-canvas">
-              <span className="flex w-full justify-between gap-3"><span className="t-small">{c.name}</span><span className="t-small text-ink-2">{rupiah(c.amount)} · {persen(c.amount / total)}</span></span>
-              <span className="h-2 w-full overflow-hidden rounded-full bg-line"><span className={cn("block h-full rounded-full", type === "in" ? "bg-brand" : "bg-navy-700")} style={{ width: `${(c.amount / items[0].amount) * 100}%` }} /></span>
-            </button>
-          </li>
-        ))}
-      </ul>
-    </Card>
-  );
-}
-
-function KeuanganPage({ initial }: { initial: Tab }) {
+function KeuanganPage({ initial, from }: { initial: Tab; from: { month: string | null; kind: string | null; category: string | null } }) {
   const v = useView();
   const [tab, setTab] = useState<Tab>(initial);
-  const [month, setMonth] = useState(v.period);
-  const [kind, setKind] = useState<Kind>("all");
-  const [category, setCategory] = useState("");
+  const [month, setMonth] = useState(from.month && lastMonths(v.period).includes(from.month) ? from.month : v.period);
+  const [kind, setKind] = useState<Kind>(from.kind === "in" || from.kind === "out" ? from.kind : "all");
+  const [category, setCategory] = useState(from.category ?? "");
   const [form, setForm] = useState<{ type: "in" | "out"; row?: LedgerRow } | null>(null);
+  const [report, setReport] = useState(false);
+  const [proof, setProof] = useState<LedgerRow | null>(null);
   const { run } = useServerAction();
   const all = useMemo(() => ledger(v), [v]);
   const months = lastMonths(v.period);
-  const flows = months.map((period) => { const r = all.filter((x) => x.date.startsWith(period)); return { period, in: sumOf(r, "in"), out: sumOf(r, "out") }; });
+  const flows = months.map((m) => monthFlow(all, m));
   const rows = all.filter((r) => r.date.startsWith(month));
   const at = months.indexOf(month);
   const now = flows[at];
@@ -73,21 +58,18 @@ function KeuanganPage({ initial }: { initial: Tab }) {
   const versus = (k: "in" | "out") => (before ? `${bulanPendek(before.period)}: ${rupiahRingkas(before[k])}` : undefined);
   const remove = (r: LedgerRow) => run(() => { removeTransaction(r); toast("Catatan dihapus", { tone: "info", action: { label: "Urungkan", onClick: () => restoreTransaction(r) } }); });
   const download = () => {
-    downloadCsv(`keuangan-${month}.csv`, ["Tanggal", "Keterangan", "Kategori", "Metode", "Masuk", "Keluar"], listed.map((r) => [tanggalSaja(r.date), r.desc, r.category, r.method, r.type === "in" ? r.amount : "", r.type === "out" ? r.amount : ""]));
+    downloadCsv(`keuangan-${month}.csv`, ["Tanggal", "Keterangan", "Kategori", "Metode", "Masuk", "Keluar", "Bukti"], listed.map((r) => [tanggalSaja(r.date), r.desc, r.category, r.method, r.type === "in" ? r.amount : "", r.type === "out" ? r.amount : "", r.proof ?? (r.auto ? "Tagihan pemain" : "Belum ada")]));
     toast(`${listed.length} transaksi diunduh`);
   };
+  const noProof = rows.filter(lacksProof).length;
   const first = <><Button variant="secondary" onClick={() => setForm({ type: "in" })}>Catat pemasukan</Button><Button onClick={() => setForm({ type: "out" })}>Catat pengeluaran</Button></>;
 
   return (
     <>
-      <PageHeader title="Keuangan" sub="Uang masuk, uang keluar, dan saldo klub">{first}</PageHeader>
+      <PageHeader title="Keuangan" sub="Uang masuk, uang keluar, dan saldo klub">{all.length > 0 && <Button variant="secondary" onClick={() => setReport(true)}><Download size={18} strokeWidth={1.75} aria-hidden /> Unduh laporan</Button>}{first}</PageHeader>
       <div className="relative">
         <Tabs label="Keuangan" tabs={TABS} value={tab} onChange={setTab} />
-        <div className="absolute top-0 right-0 flex items-center gap-1">
-          <IconButton label="Bulan sebelumnya" className="hover:bg-line disabled:opacity-40" disabled={at <= 0} onClick={() => { setMonth(months[at - 1]); setCategory(""); }}><ChevronLeft size={18} strokeWidth={1.75} aria-hidden /></IconButton>
-          <p className="t-h3 min-w-36 text-center" aria-live="polite">{periode(month)}</p>
-          <IconButton label="Bulan berikutnya" className="hover:bg-line disabled:opacity-40" disabled={at >= months.length - 1} onClick={() => { setMonth(months[at + 1]); setCategory(""); }}><ChevronRight size={18} strokeWidth={1.75} aria-hidden /></IconButton>
-        </div>
+        <div className="absolute top-0 right-0"><MonthSwitcher months={months} value={month} onChange={(m) => { setMonth(m); setCategory(""); }} /></div>
       </div>
 
       {all.length === 0 && <Card><EmptyState icon={Receipt} title="Belum ada uang masuk atau keluar" desc="Iuran yang lunas masuk otomatis. Pengeluaran seperti sewa lapangan dan honor pelatih bisa Anda catat sendiri.">{first}</EmptyState></Card>}
@@ -129,11 +111,13 @@ function KeuanganPage({ initial }: { initial: Tab }) {
               <Button variant="secondary" disabled={!listed.length} onClick={download}>Unduh Excel</Button>
             </div>
           </div>
+          {noProof > 0 && <Note tone="warning">{noProof} catatan di {periode(month)} belum ada bukti. Klik Lengkapi untuk mengunggahnya.</Note>}
           <Table caption={`Transaksi ${periode(month)}`} rows={listed} rowKey={(r) => r.id} empty={<EmptyState icon={Receipt} title="Tidak ada transaksi yang cocok" />} columns={[
             { key: "d", header: "Tanggal", width: 130, cell: (r) => tanggalSaja(r.date) },
-            { key: "k", header: "Keterangan", cell: (r) => <span className="t-medium">{r.desc}</span> },
+            { key: "k", header: "Keterangan", cell: (r) => <span><span className="t-medium block">{r.desc}</span>{r.by && r.by !== v.demoUsers.owner && <span className="t-caption text-ink-2">Dicatat {v.staffer(r.by)?.name}</span>}</span> },
             { key: "c", header: "Kategori", cell: (r) => <Badge>{r.category}</Badge> },
             { key: "m", header: "Metode", cell: (r) => r.method },
+            { key: "b", header: "Bukti", cell: (r) => r.auto ? <span className="t-caption text-ink-2">Di tagihan</span> : r.proof ? <Button variant="ghost" aria-label={`Lihat bukti ${r.desc}`} onClick={() => setProof(r)}>Lihat</Button> : <Button variant="secondary" aria-label={`Lengkapi bukti ${r.desc}`} onClick={() => setForm({ type: r.type, row: r })}>Lengkapi</Button> },
             { key: "i", header: "Masuk", align: "right", cell: (r) => (r.type === "in" ? <Amount r={r} /> : "") },
             { key: "o", header: "Keluar", align: "right", cell: (r) => (r.type === "out" ? <Amount r={r} /> : "") },
             { key: "a", header: <span className="sr-only">Aksi</span>, width: 88, cell: (r) => r.auto ? <span className="t-caption text-ink-2">Otomatis</span> : <MoreMenu label={`Aksi untuk ${r.desc}`} items={[{ label: "Ubah", onSelect: () => setForm({ type: r.type, row: r }) }, { label: "Hapus", danger: true, onSelect: () => void remove(r) }]} /> },
@@ -141,15 +125,18 @@ function KeuanganPage({ initial }: { initial: Tab }) {
           <div className="flex justify-end gap-8 pr-4"><p className="t-small text-ink-2">Total masuk <span className="t-medium text-success">{rupiah(sumOf(listed, "in"))}</span></p><p className="t-small text-ink-2">Total keluar <span className="t-medium text-ink">{rupiah(sumOf(listed, "out"))}</span></p></div>
         </>
       )}
+      {report && <FinanceReportDialog v={v} rows={all} months={months} month={month} onClose={() => setReport(false)} />}
+      <ProofView row={proof} onClose={() => setProof(null)} />
       {form && <TransactionDialog type={form.type} row={form.row} today={v.today} since={v.openingBalance.date} onClose={(d) => { setForm(null); if (d && months.includes(d.slice(0, 7))) setMonth(d.slice(0, 7)); }} />}
     </>
   );
 }
 
 function WithTab() {
-  const tab = useSearchParams().get("tab");
+  const q = useSearchParams();
+  const tab = q.get("tab");
   const initial = TABS.find((t) => t.value === tab)?.value ?? "ringkasan";
-  return <KeuanganPage key={initial} initial={initial} />;
+  return <KeuanganPage key={q.toString()} initial={initial} from={{ month: q.get("bulan"), kind: q.get("jenis"), category: q.get("kategori") }} />;
 }
 
 export default function Page() {

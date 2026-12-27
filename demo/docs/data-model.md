@@ -7,8 +7,8 @@ Semua nama dan angka fiktif.
 | Key | Isi |
 |---|---|
 | `_meta` | `today` (2027-10-05), `acuanUtama` (2027-06-14), `kuRule` (`MAX_N`) |
-| `club` | profil klub, paket langganan, rekening (`number` contoh, tampil utuh hanya untuk orang tua), lokasi, musim |
-| `staff[]` | owner, admin, 4 pelatih (`role`: owner/admin/coach, `status`: active/invited) |
+| `club` | profil klub (nama, kota, tahun berdiri; opsional: `logo`, `about`, `address`, `phone`, `email`, `instagram`, `website`, `hours`), paket langganan, rekening (`number` contoh, tampil utuh hanya untuk orang tua), lokasi, musim |
+| `staff[]` | owner, admin, 4 pelatih (`role`: owner/admin/coach, `status`: active/invited), `profile` opsional (tanggal lahir, alamat, email, kontak darurat; pelatih: keahlian & lisensi) |
 | `teams[]` | 7 tim: `ku`, `level`, `coachId`, `quota`, `fee` (id paket), `slots`, `locationId` |
 | `players[]` | 143 (142 aktif + 1 nonaktif): `dob`, `ageAtAcuan`, `ku`, `kuIfUnderN`, `teamId`, `playStatus` (ok / play_up_from_KUx / play_down), `documents` (complete / missing_docs = akta & KK / missing_birth_cert / missing_family_card / missing_photo), `docUploads` (kiriman orang tua per jenis: `file`, `at`, `status` review / rejected, `reason`; dihapus setelah diverifikasi), `medical`, `attendance30d`, `guardianIds` |
 | `guardians[]` | orang tua: `phone`, `email`/`address`/`photo` opsional (`photo` juga di `players[]`), `waOptIn`, `photoConsent`. `g001` = Bu Rina (2 anak) |
@@ -19,10 +19,13 @@ Semua nama dan angka fiktif.
 | `feePackages[]`, `discounts[]` | paket iuran & diskon |
 | `invoices[]` | 142 tagihan Okt 2027: `status` paid / pending / overdue, `method` (Transfer bank / Tunai), `note` (diskon/beasiswa), `proof` (`at`, `sender`, `file`: bukti transfer yang dikirim orang tua; 2 contoh menunggu dicek), `proofRejected` (alasan penolakan) |
 | `paymentHistory[]` | riwayat bayar keluarga Bu Rina |
-| `transactions[]` | buku kas Mei–Okt 2027 (contoh): `type` in/out, `category`, `desc`, `amount`, `method`. Iuran Oktober tidak ada di sini karena dihitung dari `invoices` |
+| `club.locations[].facilities[]` | lapangan (`court`) & pendukung (`support`), `status` ready/repair, `note`, `since`. `courts` selalu = jumlah fasilitas `court` |
+| `inventory[]` | barang klub: `good` (baik, termasuk dipinjam), `damaged`, `min` (batas menipis), `loans[]` (peminjam staf). Tersedia = `good` − dipinjam |
+| `transactions[]` | buku kas Mei–Okt 2027 (contoh): `type` in/out, `category`, `desc`, `amount`, `method`, `proof` (nama file nota/bukti, wajib saat mencatat), `by` (pencatat; kosong = owner). Iuran Oktober tidak ada di sini karena dihitung dari `invoices` |
 | `openingBalance` | saldo awal buku kas (contoh) |
 | `approvals[]` | 3 permintaan: bank_change, play_down, scholarship |
-| `skillAspects[]`, `assessments[]` | aspek & penilaian Ahmad (Jul–Sep 2027, shared) |
+| `skillAspects[]`, `assessments[]` | aspek & rapor bulanan Ahmad (Jul–Sep 2027, shared) |
+| `sessionScores[]` | nilai per pemain per sesi latihan (Sep 2027, dua tim Coach Andi); rapor September Ahmad dihitung dari sini |
 | `announcements[]` | riwayat pengumuman |
 | `importPreview` | hasil tinjauan impor Excel (AD-01) |
 | `demoUsers` | id pengguna untuk tiap peran |
@@ -32,9 +35,9 @@ Semua nama dan angka fiktif.
 - `activeChildId` (orang tua)
 - `attendance[]`: `{ sessionId, playerId, status: H|I|S|A, syncedAt|null }`
 - `waInbox[]`: `{ id, to, toName, text, at, kind: otp|invite|reminder|announcement|receipt|info }`
-- `offlineMode: boolean`, `emptyStateDemo: boolean`, `pendingSync[]`
+- `offlineMode: boolean`, `emptyStateDemo: boolean`, `pendingSync[]`, `pendingScores[]`
 - `auditLog[]`: `{ at, actor, action, target }` (akses dokumen, ekspor, keputusan persetujuan)
-- `actions`: `rsvp()`, `saveAttendance()`, `submitProof(id, sender, file)`, `confirmTransfer(id)`, `rejectProof(id, reason)`, `recordCash()`, `sendReminder()`, `approve(id)`, `reject(id, reason)`, `inviteStaff()`, `createSession()`, `markHoliday()`, `sendAnnouncement()`, `saveAssessment()`, `setKuRule(rule)`, `approveRegistration()`, `resetDemo()`
+- `actions`: `rsvp()`, `saveAttendance()`, `submitProof(id, sender, file)`, `confirmTransfer(id)`, `rejectProof(id, reason)`, `recordCash()`, `sendReminder()`, `approve(id)`, `reject(id, reason)`, `inviteStaff()`, `createSession()`, `markHoliday()`, `sendAnnouncement()`, `saveSessionScores()`, `shareReports()`, `setKuRule(rule)`, `approveRegistration()`, `resetDemo()`
 
 ## Aturan turunan
 **KU (kelompok umur)** — dihitung dari tanggal lahir dan tanggal acuan kompetisi utama:

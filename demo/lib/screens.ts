@@ -19,6 +19,7 @@ export const SCREENS: Record<Role, ScreenInfo[]> = {
     { code: "OW-07", title: "Langganan", route: "/owner/langganan", milestone: "M3" },
   ],
   admin: [
+    { code: "AD-00", title: "Dashboard admin", route: "/admin", milestone: "M3" },
     { code: "AD-01", title: "Impor data pemain", route: "/admin/pemain/impor", milestone: "M3" },
     { code: "AD-02", title: "Musim & kompetisi", route: "/admin/musim", milestone: "M2" },
     { code: "AD-03", title: "Pemain", route: "/admin/pemain", milestone: "M2" },
@@ -32,13 +33,17 @@ export const SCREENS: Record<Role, ScreenInfo[]> = {
     { code: "AD-11", title: "Iuran & tagihan", route: "/admin/iuran", milestone: "M2" },
     { code: "AD-12", title: "Pengumuman", route: "/admin/pengumuman", milestone: "M3" },
     { code: "AD-13", title: "Laporan", route: "/admin/laporan", milestone: "M3" },
+    { code: "AD-14", title: "Kas klub", route: "/admin/kas", milestone: "M3" },
+    { code: "AD-15", title: "Fasilitas & inventaris", route: "/admin/fasilitas", milestone: "M3" },
   ],
   coach: [
     { code: "PL-01", title: "Beranda pelatih", route: "/pelatih", milestone: "M2" },
     { code: "PL-02", title: "Absensi", route: "/pelatih/absensi/s2", milestone: "M2" },
     { code: "PL-03", title: "Tim saya", route: "/pelatih/tim", milestone: "M3" },
-    { code: "PL-04", title: "Penilaian skill", route: "/pelatih/penilaian/p001", milestone: "M3" },
+    { code: "PL-04", title: "Penilaian", route: "/pelatih/penilaian", milestone: "M3" },
     { code: "PL-05", title: "Info ke orang tua", route: "/pelatih/pesan", milestone: "M3" },
+    { code: "PL-06", title: "Jadwal pelatih", route: "/pelatih/jadwal", milestone: "M3" },
+    { code: "PL-07", title: "Profil pelatih", route: "/pelatih/profil", milestone: "M3" },
   ],
   parent: [
     { code: "OT-01", title: "Daftarkan anak", route: "/ortu/daftar", milestone: "M3" },

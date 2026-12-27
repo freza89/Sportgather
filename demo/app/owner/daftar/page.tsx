@@ -6,11 +6,13 @@ import { useState } from "react";
 import { OtpDialog, sendOtp } from "@/components/demo/otp-dialog";
 import { BankFields, bankErrors, type BankForm } from "@/components/features/bank-fields";
 import { LocationDialog, type NewLocation } from "@/components/features/location-dialog";
+import { PhotoPicker } from "@/components/features/photo-picker";
 import { Button, IconButton } from "@/components/ui/button";
 import { Card, Logo, Note, Skeleton } from "@/components/ui/display";
-import { Dropzone, IconBox, Stepper } from "@/components/ui/extra";
+import { IconBox, Stepper } from "@/components/ui/extra";
 import { Input, Select } from "@/components/ui/form";
 import { useServerAction } from "@/lib/use-server-action";
+import { inisial } from "@/lib/format";
 import { formatWa, wajib, waError } from "@/lib/validasi";
 import { useDemo, useHydrated } from "@/store";
 import { registerClub } from "@/store/actions/club";
@@ -33,7 +35,6 @@ function Form() {
   const d = saved ?? INITIAL;
   const set = (change: Partial<Draft>) => useDemo.getState().setDraft(KEY, { ...d, ...change });
   const [blurred, setBlurred] = useState<string[]>([]);
-  const [logoError, setLogoError] = useState<string>();
   const [adding, setAdding] = useState(false);
   const [otp, setOtp] = useState(false);
   const [skip, setSkip] = useState(false);
@@ -51,12 +52,6 @@ function Form() {
       setOtp(true);
     });
   };
-  const logo = (f: File) => {
-    const bad = !/\.(png|jpe?g)$/i.test(f.name) ? "Gunakan file PNG atau JPG" : f.size > 2 * 1024 * 1024 ? "Ukuran file melebihi 2 MB" : undefined;
-    setLogoError(bad);
-    if (!bad) set({ logo: f.name });
-  };
-
   return (
     <Card className="flex w-full max-w-[560px] flex-col gap-5 p-6 md:p-10">
       <Stepper steps={["Profil klub", "Lokasi latihan", "Rekening"]} current={d.step} />
@@ -69,7 +64,7 @@ function Form() {
           <Select label="Olahraga" value={d.sport} onChange={(e) => set({ sport: e.target.value })}><option>Basket</option></Select>
           <Input label="Kota" value={d.city} error={show("city")} onBlur={blur("city")} onChange={(e) => set({ city: e.target.value })} />
           <Input label="Nomor WhatsApp owner" inputMode="tel" value={d.phone} error={show("phone")} onBlur={() => { blur("phone")(); set({ phone: formatWa(d.phone) }); }} onChange={(e) => set({ phone: e.target.value })} />
-          <Dropzone title="Unggah logo klub" hint="PNG/JPG, maks. 2 MB" accept=".png,.jpg,.jpeg" fileName={d.logo} onFile={logo} error={logoError} />
+          <PhotoPicker logo initials={inisial(d.name)} value={d.logo} onChange={(logo) => set({ logo })} />
           <Button block loading={loading} disabled={Object.values(err).some(Boolean)} onClick={() => next(1)}>Lanjut ke lokasi latihan</Button>
           <p className="t-small text-center text-ink-2">Sudah punya akun? <Link href="/owner" className="t-medium inline-flex min-h-6 items-center text-brand-dark hover:underline">Masuk</Link></p>
         </>
@@ -102,7 +97,7 @@ function Form() {
       )}
       {adding && <LocationDialog onClose={() => setAdding(false)} onSave={(l) => set({ locations: [...d.locations, l] })} />}
       <OtpDialog open={otp} onOpenChange={setOtp} phone={d.phone} purpose="mendaftarkan klub" onVerified={() => {
-        registerClub({ name: d.name.trim(), city: d.city.trim(), locations: d.locations, bank: skip ? null : d.bank });
+        registerClub({ name: d.name.trim(), city: d.city.trim(), logo: d.logo, locations: d.locations, bank: skip ? null : d.bank });
         useDemo.getState().setDraft(KEY, undefined);
         useDemo.getState().setRole("owner");
         toast("Klub berhasil didaftarkan");

@@ -46,11 +46,13 @@ export function freshSeed(): SeedData {
     invoices: seed.invoices,
     paymentHistory: seed.paymentHistory,
     transactions: seed.transactions,
+    inventory: seed.inventory,
     openingBalance: seed.openingBalance,
     approvals: seed.approvals,
     importPreview: seed.importPreview,
     skillAspects: seed.skillAspects,
     assessments: seed.assessments,
+    sessionScores: seed.sessionScores,
     announcements: seed.announcements,
     demoUsers: seed.demoUsers,
   };

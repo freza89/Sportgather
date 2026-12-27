@@ -1,18 +1,15 @@
 "use client";
-import { Calendar, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
+import { Calendar, MapPin } from "lucide-react";
 import { useState } from "react";
 import { RsvpButtons } from "@/components/features/rsvp-buttons";
+import { WeekStrip } from "@/components/features/week-strip";
 import { MobilePage } from "@/components/shell/mobile-shell";
-import { Button, IconButton } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Badge, Card, EmptyState } from "@/components/ui/display";
 import { Chip } from "@/components/ui/nav";
 import { RSVP_BADGE, type BadgeDef } from "@/lib/badges";
-import { cn } from "@/lib/cn";
-import { hariTanggal, mingguDari, namaDepan, rentang, tambahHari, tanggalPendek } from "@/lib/format";
+import { mingguDari, namaDepan, tambahHari, tanggalPendek } from "@/lib/format";
 import { byTime, sessionTitle, useView } from "@/store/view";
-
-/** Batas melihat jadwal ke depan. */
-const MAX_WEEKS = 8;
 
 export default function JadwalOrtu() {
   const v = useView();
@@ -29,24 +26,7 @@ export default function JadwalOrtu() {
   return (
     <MobilePage title="Jadwal" sub={child ? `${namaDepan(child.name)} · ${team?.name ?? "Belum ada tim"}` : undefined}>
       {v.kids.length > 1 && <div className="flex shrink-0 gap-2">{v.kids.map((k) => <Chip key={k.id} active={k.id === child.id} onClick={() => v.setActiveChild(k.id)}>{namaDepan(k.name)}</Chip>)}</div>}
-      <div className="flex shrink-0 items-center justify-between">
-        <IconButton label="Minggu sebelumnya" className="hover:bg-line disabled:opacity-40" disabled={offset === 0} onClick={() => move(-1)}><ChevronLeft size={18} strokeWidth={1.75} aria-hidden /></IconButton>
-        <p className="t-h3" aria-live="polite">{rentang(week[0], week[6])}</p>
-        <IconButton label="Minggu berikutnya" className="hover:bg-line disabled:opacity-40" disabled={offset >= MAX_WEEKS} onClick={() => move(1)}><ChevronRight size={18} strokeWidth={1.75} aria-hidden /></IconButton>
-      </div>
-      <div className="grid shrink-0 grid-cols-7 gap-1.5" role="group" aria-label="Pilih hari">
-        {week.map((d) => {
-          const { hari, tgl } = hariTanggal(d);
-          const on = day === d;
-          const busy = mine.some((x) => x.date === d && x.type !== "holiday" && x.status !== "cancelled");
-          return (
-            <button key={d} type="button" aria-pressed={on} aria-label={`${tanggalPendek(d)}${busy ? ", ada kegiatan" : ""}`} onClick={() => setDay(on ? null : d)} className={cn("flex h-[70px] flex-col items-center justify-center gap-0.5 rounded-control border", on ? "border-brand bg-brand text-ink-inv" : d === v.today ? "border-brand bg-surface" : "border-line bg-surface")}>
-              <span className={cn("t-caption", !on && "text-ink-2")}>{hari}</span><span className="t-h3">{tgl}</span>
-              <span className={cn("size-[5px] rounded-full", busy ? (on ? "bg-surface" : "bg-brand") : "bg-line")} />
-            </button>
-          );
-        })}
-      </div>
+      <WeekStrip today={v.today} week={week} offset={offset} onMove={move} day={day} onDay={setDay} busy={(d) => mine.some((x) => x.date === d && x.type !== "holiday" && x.status !== "cancelled")} />
       {shown.length === 0 && <Card><EmptyState icon={Calendar} title={day ? "Tidak ada kegiatan di hari ini" : "Belum ada jadwal di minggu ini"} desc={day ? undefined : team ? `Jadwal rutin ${team.name}: ${team.slots.join(" & ")}. Tanggal pastinya muncul setelah admin membuatnya.` : "Jadwal muncul setelah admin membuatnya."}>{day && <Button variant="secondary" onClick={() => setDay(null)}>Lihat semua jadwal</Button>}</EmptyState></Card>}
       {child && shown.map((x) => {
         const status = v.rsvp.find((r) => r.sessionId === x.id && r.playerId === child.id)?.status ?? "pending";

@@ -11,6 +11,13 @@
   "sport": "Basket",
   "city": "Bandung",
   "founded": 2019,
+  "about": "Akademi basket untuk usia 7–16 tahun, dari mini basket sampai tim kompetisi.",
+  "address": "GOR Pajajaran, Jl. Pajajaran, Bandung",
+  "phone": "0812-0000-2000",
+  "email": "halo@example.com",
+  "instagram": "@belajarbasket.contoh",
+  "website": "belajarbasket.example",
+  "hours": "Sen–Sab, 09.00–20.00",
   "plan": {
    "name": "Pro",
    "price": 699000,
@@ -30,13 +37,55 @@
     "id": "loc_paj",
     "name": "GOR Pajajaran",
     "address": "Jl. Pajajaran, Bandung",
-    "courts": 2
+    "courts": 2,
+    "facilities": [
+     {
+      "id": "f1",
+      "name": "Lapangan 1",
+      "kind": "court",
+      "status": "ready"
+     },
+     {
+      "id": "f2",
+      "name": "Lapangan 2",
+      "kind": "court",
+      "status": "repair",
+      "note": "Jaring ring sobek",
+      "since": "2027-10-03"
+     },
+     {
+      "id": "f3",
+      "name": "Ruang ganti",
+      "kind": "support",
+      "status": "ready"
+     },
+     {
+      "id": "f4",
+      "name": "Gudang alat",
+      "kind": "support",
+      "status": "ready"
+     }
+    ]
    },
    {
     "id": "loc_sap",
     "name": "Lapangan Saparua",
     "address": "Jl. Banda, Bandung",
-    "courts": 1
+    "courts": 1,
+    "facilities": [
+     {
+      "id": "f5",
+      "name": "Lapangan 1",
+      "kind": "court",
+      "status": "ready"
+     },
+     {
+      "id": "f6",
+      "name": "Papan skor",
+      "kind": "support",
+      "status": "ready"
+     }
+    ]
    }
   ],
   "season": {
@@ -54,7 +103,15 @@
    "initials": "RR",
    "role": "owner",
    "phone": "0812-3456-7890",
-   "status": "active"
+   "status": "active",
+   "profile": {
+    "dob": "1984-05-12",
+    "address": "Jl. Dago, Bandung",
+    "email": "rizky@example.com",
+    "joinedAt": "2019-01-10",
+    "emergencyName": "Maya Ramadhan",
+    "emergencyPhone": "0812-0000-1001"
+   }
   },
   {
    "id": "u_admin",
@@ -62,7 +119,15 @@
    "initials": "DL",
    "role": "admin",
    "phone": "0813-1111-2222",
-   "status": "active"
+   "status": "active",
+   "profile": {
+    "dob": "1992-08-23",
+    "address": "Jl. Buah Batu, Bandung",
+    "email": "dewi@example.com",
+    "joinedAt": "2021-03-01",
+    "emergencyName": "Agus Lestari",
+    "emergencyPhone": "0812-0000-1002"
+   }
   },
   {
    "id": "u_andi",
@@ -70,7 +135,19 @@
    "initials": "CA",
    "role": "coach",
    "phone": "0857-3333-4444",
-   "status": "active"
+   "status": "active",
+   "profile": {
+    "dob": "1988-11-03",
+    "address": "Jl. Cihampelas, Bandung",
+    "email": "andi@example.com",
+    "joinedAt": "2020-02-15",
+    "emergencyName": "Rina Andi",
+    "emergencyPhone": "0812-0000-1003",
+    "specialty": "Teknik dasar & fast break",
+    "license": "Lisensi B (contoh)",
+    "licenseUntil": "2028-12-31",
+    "licenseFile": "lisensi-coach-andi.pdf"
+   }
   },
   {
    "id": "u_bima",
@@ -78,7 +155,19 @@
    "initials": "CB",
    "role": "coach",
    "phone": "0812-5555-6666",
-   "status": "active"
+   "status": "active",
+   "profile": {
+    "dob": "1990-02-17",
+    "address": "Jl. Setiabudi, Bandung",
+    "email": "bima@example.com",
+    "joinedAt": "2021-07-01",
+    "emergencyName": "Tari Bima",
+    "emergencyPhone": "0812-0000-1004",
+    "specialty": "Fisik & defense",
+    "license": "Lisensi C (contoh)",
+    "licenseUntil": "2027-11-15",
+    "licenseFile": "lisensi-coach-bima.pdf"
+   }
   },
   {
    "id": "u_sari",
@@ -86,7 +175,19 @@
    "initials": "CS",
    "role": "coach",
    "phone": "0813-7777-8888",
-   "status": "active"
+   "status": "active",
+   "profile": {
+    "dob": "1995-06-30",
+    "address": "Jl. Antapani, Bandung",
+    "email": "sari@example.com",
+    "joinedAt": "2023-01-09",
+    "emergencyName": "Budi Sari",
+    "emergencyPhone": "0812-0000-1005",
+    "specialty": "Mini basket usia dini",
+    "license": "Lisensi C (contoh)",
+    "licenseUntil": "2029-03-31",
+    "licenseFile": "lisensi-coach-sari.pdf"
+   }
   },
   {
    "id": "u_rudi",
@@ -7492,7 +7593,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Andi, honor April",
    "amount": 5200000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr001.pdf"
   },
   {
    "id": "tr002",
@@ -7501,7 +7603,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Bima, honor April",
    "amount": 4600000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr002.pdf"
   },
   {
    "id": "tr003",
@@ -7510,7 +7613,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Sari, honor April",
    "amount": 3200000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr003.pdf"
   },
   {
    "id": "tr004",
@@ -7519,7 +7623,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Rudi, honor April",
    "amount": 4800000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr004.pdf"
   },
   {
    "id": "tr005",
@@ -7528,7 +7633,8 @@
    "category": "Sewa lapangan",
    "desc": "GOR Pajajaran, Mei",
    "amount": 6800000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr005.pdf"
   },
   {
    "id": "tr006",
@@ -7537,7 +7643,8 @@
    "category": "Sewa lapangan",
    "desc": "Lapangan Saparua, Mei",
    "amount": 2400000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr006.pdf"
   },
   {
    "id": "tr007",
@@ -7546,7 +7653,8 @@
    "category": "Langganan aplikasi",
    "desc": "SportGather paket Pro",
    "amount": 699000,
-   "method": "VA BCA"
+   "method": "VA BCA",
+   "proof": "nota-tr007.pdf"
   },
   {
    "id": "tr008",
@@ -7555,7 +7663,9 @@
    "category": "Operasional",
    "desc": "Internet, air minum, dan kebersihan",
    "amount": 950000,
-   "method": "Tunai"
+   "method": "Tunai",
+   "proof": "nota-tr008.pdf",
+   "by": "u_admin"
   },
   {
    "id": "tr009",
@@ -7564,7 +7674,8 @@
    "category": "Iuran",
    "desc": "Iuran Mei, 112 pembayaran",
    "amount": 40150000,
-   "method": "Transfer & tunai"
+   "method": "Transfer & tunai",
+   "proof": "rekap-iuran-tr009.pdf"
   },
   {
    "id": "tr010",
@@ -7573,7 +7684,9 @@
    "category": "Perlengkapan",
    "desc": "20 bola basket ukuran 6 dan 7",
    "amount": 5400000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr010.pdf",
+   "by": "u_admin"
   },
   {
    "id": "tr011",
@@ -7582,7 +7695,8 @@
    "category": "Pendaftaran",
    "desc": "3 pemain baru",
    "amount": 2250000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "bukti-terima-tr011.pdf"
   },
   {
    "id": "tr012",
@@ -7591,7 +7705,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Andi, honor Mei",
    "amount": 5200000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr012.pdf"
   },
   {
    "id": "tr013",
@@ -7600,7 +7715,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Bima, honor Mei",
    "amount": 4600000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr013.pdf"
   },
   {
    "id": "tr014",
@@ -7609,7 +7725,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Sari, honor Mei",
    "amount": 3200000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr014.pdf"
   },
   {
    "id": "tr015",
@@ -7618,7 +7735,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Rudi, honor Mei",
    "amount": 4800000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr015.pdf"
   },
   {
    "id": "tr016",
@@ -7627,7 +7745,8 @@
    "category": "Sewa lapangan",
    "desc": "GOR Pajajaran, Juni",
    "amount": 6800000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr016.pdf"
   },
   {
    "id": "tr017",
@@ -7636,7 +7755,8 @@
    "category": "Sewa lapangan",
    "desc": "Lapangan Saparua, Juni",
    "amount": 2400000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr017.pdf"
   },
   {
    "id": "tr018",
@@ -7645,7 +7765,8 @@
    "category": "Langganan aplikasi",
    "desc": "SportGather paket Pro",
    "amount": 699000,
-   "method": "VA BCA"
+   "method": "VA BCA",
+   "proof": "nota-tr018.pdf"
   },
   {
    "id": "tr019",
@@ -7654,7 +7775,9 @@
    "category": "Operasional",
    "desc": "Internet, air minum, dan kebersihan",
    "amount": 950000,
-   "method": "Tunai"
+   "method": "Tunai",
+   "proof": "nota-tr019.pdf",
+   "by": "u_admin"
   },
   {
    "id": "tr020",
@@ -7663,7 +7786,8 @@
    "category": "Iuran",
    "desc": "Iuran Juni, 115 pembayaran",
    "amount": 41200000,
-   "method": "Transfer & tunai"
+   "method": "Transfer & tunai",
+   "proof": "rekap-iuran-tr020.pdf"
   },
   {
    "id": "tr021",
@@ -7672,7 +7796,9 @@
    "category": "Kompetisi",
    "desc": "Pendaftaran Liga Pelajar, 5 tim",
    "amount": 6500000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr021.pdf",
+   "by": "u_admin"
   },
   {
    "id": "tr022",
@@ -7681,7 +7807,9 @@
    "category": "Kompetisi",
    "desc": "Transportasi & konsumsi Liga Pelajar",
    "amount": 4300000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr022.pdf",
+   "by": "u_admin"
   },
   {
    "id": "tr023",
@@ -7690,7 +7818,8 @@
    "category": "Sponsor",
    "desc": "Sponsor jersey Liga Pelajar",
    "amount": 7500000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "bukti-terima-tr023.pdf"
   },
   {
    "id": "tr024",
@@ -7699,7 +7828,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Andi, honor Juni",
    "amount": 5200000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr024.pdf"
   },
   {
    "id": "tr025",
@@ -7708,7 +7838,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Bima, honor Juni",
    "amount": 4600000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr025.pdf"
   },
   {
    "id": "tr026",
@@ -7717,7 +7848,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Sari, honor Juni",
    "amount": 3200000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr026.pdf"
   },
   {
    "id": "tr027",
@@ -7726,7 +7858,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Rudi, honor Juni",
    "amount": 4800000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr027.pdf"
   },
   {
    "id": "tr028",
@@ -7735,7 +7868,8 @@
    "category": "Sewa lapangan",
    "desc": "GOR Pajajaran, Juli",
    "amount": 6800000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr028.pdf"
   },
   {
    "id": "tr029",
@@ -7744,7 +7878,8 @@
    "category": "Sewa lapangan",
    "desc": "Lapangan Saparua, Juli",
    "amount": 2400000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr029.pdf"
   },
   {
    "id": "tr030",
@@ -7753,7 +7888,8 @@
    "category": "Langganan aplikasi",
    "desc": "SportGather paket Pro",
    "amount": 699000,
-   "method": "VA BCA"
+   "method": "VA BCA",
+   "proof": "nota-tr030.pdf"
   },
   {
    "id": "tr031",
@@ -7762,7 +7898,9 @@
    "category": "Operasional",
    "desc": "Internet, air minum, dan kebersihan",
    "amount": 950000,
-   "method": "Tunai"
+   "method": "Tunai",
+   "proof": "nota-tr031.pdf",
+   "by": "u_admin"
   },
   {
    "id": "tr032",
@@ -7771,7 +7909,8 @@
    "category": "Iuran",
    "desc": "Iuran Juli, 118 pembayaran",
    "amount": 42350000,
-   "method": "Transfer & tunai"
+   "method": "Transfer & tunai",
+   "proof": "rekap-iuran-tr032.pdf"
   },
   {
    "id": "tr033",
@@ -7780,7 +7919,8 @@
    "category": "Pendaftaran",
    "desc": "5 pemain baru",
    "amount": 3750000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "bukti-terima-tr033.pdf"
   },
   {
    "id": "tr034",
@@ -7789,7 +7929,9 @@
    "category": "Perlengkapan",
    "desc": "Rompi latihan & cone",
    "amount": 1850000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr034.pdf",
+   "by": "u_admin"
   },
   {
    "id": "tr035",
@@ -7798,7 +7940,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Andi, honor Juli",
    "amount": 5200000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr035.pdf"
   },
   {
    "id": "tr036",
@@ -7807,7 +7950,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Bima, honor Juli",
    "amount": 4600000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr036.pdf"
   },
   {
    "id": "tr037",
@@ -7816,7 +7960,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Sari, honor Juli",
    "amount": 3200000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr037.pdf"
   },
   {
    "id": "tr038",
@@ -7825,7 +7970,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Rudi, honor Juli",
    "amount": 4800000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr038.pdf"
   },
   {
    "id": "tr039",
@@ -7834,7 +7980,8 @@
    "category": "Sewa lapangan",
    "desc": "GOR Pajajaran, Agustus",
    "amount": 6800000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr039.pdf"
   },
   {
    "id": "tr040",
@@ -7843,7 +7990,8 @@
    "category": "Sewa lapangan",
    "desc": "Lapangan Saparua, Agustus",
    "amount": 2400000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr040.pdf"
   },
   {
    "id": "tr041",
@@ -7852,7 +8000,8 @@
    "category": "Langganan aplikasi",
    "desc": "SportGather paket Pro",
    "amount": 699000,
-   "method": "VA BCA"
+   "method": "VA BCA",
+   "proof": "nota-tr041.pdf"
   },
   {
    "id": "tr042",
@@ -7861,7 +8010,9 @@
    "category": "Operasional",
    "desc": "Internet, air minum, dan kebersihan",
    "amount": 950000,
-   "method": "Tunai"
+   "method": "Tunai",
+   "proof": "nota-tr042.pdf",
+   "by": "u_admin"
   },
   {
    "id": "tr043",
@@ -7870,7 +8021,8 @@
    "category": "Iuran",
    "desc": "Iuran Agustus, 121 pembayaran",
    "amount": 43300000,
-   "method": "Transfer & tunai"
+   "method": "Transfer & tunai",
+   "proof": "rekap-iuran-tr043.pdf"
   },
   {
    "id": "tr044",
@@ -7879,7 +8031,9 @@
    "category": "Kompetisi",
    "desc": "Pendaftaran Piala Walikota, 4 tim",
    "amount": 4800000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr044.pdf",
+   "by": "u_admin"
   },
   {
    "id": "tr045",
@@ -7888,7 +8042,8 @@
    "category": "Jersey & merchandise",
    "desc": "Penjualan 24 jersey",
    "amount": 3600000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "bukti-terima-tr045.pdf"
   },
   {
    "id": "tr046",
@@ -7897,7 +8052,9 @@
    "category": "Perlengkapan",
    "desc": "Cetak 30 jersey",
    "amount": 3300000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr046.pdf",
+   "by": "u_admin"
   },
   {
    "id": "tr047",
@@ -7906,7 +8063,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Andi, honor Agustus",
    "amount": 5200000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr047.pdf"
   },
   {
    "id": "tr048",
@@ -7915,7 +8073,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Bima, honor Agustus",
    "amount": 4600000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr048.pdf"
   },
   {
    "id": "tr049",
@@ -7924,7 +8083,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Sari, honor Agustus",
    "amount": 3200000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr049.pdf"
   },
   {
    "id": "tr050",
@@ -7933,7 +8093,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Rudi, honor Agustus",
    "amount": 4800000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr050.pdf"
   },
   {
    "id": "tr051",
@@ -7942,7 +8103,8 @@
    "category": "Sewa lapangan",
    "desc": "GOR Pajajaran, September",
    "amount": 6800000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr051.pdf"
   },
   {
    "id": "tr052",
@@ -7951,7 +8113,8 @@
    "category": "Sewa lapangan",
    "desc": "Lapangan Saparua, September",
    "amount": 2400000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr052.pdf"
   },
   {
    "id": "tr053",
@@ -7960,7 +8123,8 @@
    "category": "Langganan aplikasi",
    "desc": "SportGather paket Pro",
    "amount": 699000,
-   "method": "VA BCA"
+   "method": "VA BCA",
+   "proof": "nota-tr053.pdf"
   },
   {
    "id": "tr054",
@@ -7969,7 +8133,9 @@
    "category": "Operasional",
    "desc": "Internet, air minum, dan kebersihan",
    "amount": 950000,
-   "method": "Tunai"
+   "method": "Tunai",
+   "proof": "nota-tr054.pdf",
+   "by": "u_admin"
   },
   {
    "id": "tr055",
@@ -7978,7 +8144,8 @@
    "category": "Iuran",
    "desc": "Iuran September, 124 pembayaran",
    "amount": 44150000,
-   "method": "Transfer & tunai"
+   "method": "Transfer & tunai",
+   "proof": "rekap-iuran-tr055.pdf"
   },
   {
    "id": "tr056",
@@ -7987,7 +8154,8 @@
    "category": "Pendaftaran",
    "desc": "2 pemain baru",
    "amount": 1500000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "bukti-terima-tr056.pdf"
   },
   {
    "id": "tr057",
@@ -7996,7 +8164,9 @@
    "category": "Perlengkapan",
    "desc": "Papan taktik & peluit",
    "amount": 780000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr057.pdf",
+   "by": "u_admin"
   },
   {
    "id": "tr058",
@@ -8005,7 +8175,9 @@
    "category": "Operasional",
    "desc": "Servis pompa & kotak P3K",
    "amount": 650000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr058.pdf",
+   "by": "u_admin"
   },
   {
    "id": "tr059",
@@ -8014,7 +8186,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Andi, honor September",
    "amount": 5200000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr059.pdf"
   },
   {
    "id": "tr060",
@@ -8023,7 +8196,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Bima, honor September",
    "amount": 4600000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr060.pdf"
   },
   {
    "id": "tr061",
@@ -8032,7 +8206,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Sari, honor September",
    "amount": 3200000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr061.pdf"
   },
   {
    "id": "tr062",
@@ -8041,7 +8216,8 @@
    "category": "Honor pelatih",
    "desc": "Coach Rudi, honor September",
    "amount": 4800000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr062.pdf"
   },
   {
    "id": "tr063",
@@ -8050,7 +8226,8 @@
    "category": "Sewa lapangan",
    "desc": "GOR Pajajaran, Oktober",
    "amount": 6800000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr063.pdf"
   },
   {
    "id": "tr064",
@@ -8059,7 +8236,8 @@
    "category": "Sewa lapangan",
    "desc": "Lapangan Saparua, Oktober",
    "amount": 2400000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr064.pdf"
   },
   {
    "id": "tr065",
@@ -8068,7 +8246,8 @@
    "category": "Langganan aplikasi",
    "desc": "SportGather paket Pro",
    "amount": 699000,
-   "method": "VA BCA"
+   "method": "VA BCA",
+   "proof": "nota-tr065.pdf"
   },
   {
    "id": "tr066",
@@ -8077,7 +8256,9 @@
    "category": "Operasional",
    "desc": "Internet, air minum, dan kebersihan",
    "amount": 950000,
-   "method": "Tunai"
+   "method": "Tunai",
+   "proof": "nota-tr066.pdf",
+   "by": "u_admin"
   },
   {
    "id": "tr067",
@@ -8086,7 +8267,8 @@
    "category": "Sponsor",
    "desc": "Sponsor lokal bulan Oktober",
    "amount": 2500000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "bukti-terima-tr067.pdf"
   },
   {
    "id": "tr068",
@@ -8095,7 +8277,9 @@
    "category": "Perlengkapan",
    "desc": "6 bola ukuran 5 untuk KU8",
    "amount": 1350000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "nota-tr068.pdf",
+   "by": "u_admin"
   },
   {
    "id": "tr069",
@@ -8104,7 +8288,8 @@
    "category": "Jersey & merchandise",
    "desc": "Penjualan 6 jersey",
    "amount": 900000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "proof": "bukti-terima-tr069.pdf"
   },
   {
    "id": "tr070",
@@ -8113,7 +8298,101 @@
    "category": "Kompetisi",
    "desc": "Konsumsi uji tanding vs Sky Academy",
    "amount": 850000,
-   "method": "Transfer bank"
+   "method": "Transfer bank",
+   "by": "u_admin"
+  }
+ ],
+ "inventory": [
+  {
+   "id": "inv_i1",
+   "name": "Bola basket ukuran 7",
+   "category": "Bola",
+   "locationId": "loc_paj",
+   "good": 24,
+   "damaged": 3,
+   "min": 20,
+   "loans": [
+    {
+     "id": "ln10",
+     "staffId": "u_andi",
+     "qty": 8,
+     "date": "2027-10-05"
+    }
+   ]
+  },
+  {
+   "id": "inv_i2",
+   "name": "Bola basket ukuran 5",
+   "category": "Bola",
+   "locationId": "loc_paj",
+   "good": 14,
+   "damaged": 1,
+   "min": 16,
+   "loans": [
+    {
+     "id": "ln20",
+     "staffId": "u_sari",
+     "qty": 6,
+     "date": "2027-10-04"
+    }
+   ]
+  },
+  {
+   "id": "inv_i3",
+   "name": "Rompi latihan",
+   "category": "Jersey & rompi",
+   "locationId": "loc_paj",
+   "good": 40,
+   "damaged": 0,
+   "min": 30,
+   "loans": []
+  },
+  {
+   "id": "inv_i4",
+   "name": "Cone latihan",
+   "category": "Alat latihan",
+   "locationId": "loc_sap",
+   "good": 36,
+   "damaged": 4,
+   "min": 30,
+   "loans": [
+    {
+     "id": "ln40",
+     "staffId": "u_bima",
+     "qty": 12,
+     "date": "2027-10-02"
+    }
+   ]
+  },
+  {
+   "id": "inv_i5",
+   "name": "Tangga kelincahan",
+   "category": "Alat latihan",
+   "locationId": "loc_sap",
+   "good": 4,
+   "damaged": 0,
+   "min": 3,
+   "loans": []
+  },
+  {
+   "id": "inv_i6",
+   "name": "Kotak P3K",
+   "category": "Kesehatan",
+   "locationId": "loc_paj",
+   "good": 1,
+   "damaged": 0,
+   "min": 2,
+   "loans": []
+  },
+  {
+   "id": "inv_i7",
+   "name": "Papan taktik",
+   "category": "Perlengkapan tanding",
+   "locationId": "loc_paj",
+   "good": 5,
+   "damaged": 0,
+   "min": 4,
+   "loans": []
   }
  ],
  "openingBalance": {
@@ -8182,12 +8461,12 @@
    "coachId": "u_andi",
    "shared": true,
    "scores": {
-    "Dribbling": 4,
-    "Shooting": 4,
-    "Passing": 3,
-    "Defense": 4,
-    "Rebound": 3,
-    "Sikap & disiplin": 5
+    "Dribbling": 3.9,
+    "Shooting": 3.9,
+    "Passing": 3.0,
+    "Defense": 3.9,
+    "Rebound": 3.4,
+    "Sikap & disiplin": 4.8
    },
    "prev": {
     "Dribbling": 4,
@@ -8197,7 +8476,8 @@
     "Rebound": 3,
     "Sikap & disiplin": 5
    },
-   "note": "Keputusan saat fast break makin baik. Fokus berikutnya: tangan kiri saat layup."
+   "note": "Keputusan saat fast break makin baik. Fokus berikutnya: tangan kiri saat layup.",
+   "sessions": 8
   },
   {
    "playerId": "p001",
@@ -8244,6 +8524,3969 @@
     "Sikap & disiplin": 4
    },
    "note": "Semangat dan disiplin sangat baik. Perlu lebih berani berebut rebound."
+  }
+ ],
+ "sessionScores": [
+  {
+   "sessionId": "h-t_ku12e-2027-09-02",
+   "teamId": "t_ku12e",
+   "date": "2027-09-02",
+   "playerId": "p001",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 5
+   },
+   "note": "Layup kanan sudah rapi, tangan kiri masih ragu."
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-07",
+   "teamId": "t_ku12e",
+   "date": "2027-09-07",
+   "playerId": "p001",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-14",
+   "teamId": "t_ku12e",
+   "date": "2027-09-14",
+   "playerId": "p001",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-16",
+   "teamId": "t_ku12e",
+   "date": "2027-09-16",
+   "playerId": "p001",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-21",
+   "teamId": "t_ku12e",
+   "date": "2027-09-21",
+   "playerId": "p001",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 5,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-23",
+   "teamId": "t_ku12e",
+   "date": "2027-09-23",
+   "playerId": "p001",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 2,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-28",
+   "teamId": "t_ku12e",
+   "date": "2027-09-28",
+   "playerId": "p001",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 5,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-30",
+   "teamId": "t_ku12e",
+   "date": "2027-09-30",
+   "playerId": "p001",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-02",
+   "teamId": "t_ku12e",
+   "date": "2027-09-02",
+   "playerId": "p002",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 1,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-07",
+   "teamId": "t_ku12e",
+   "date": "2027-09-07",
+   "playerId": "p002",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 2,
+    "Passing": 3,
+    "Defense": 5,
+    "Rebound": 4,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-09",
+   "teamId": "t_ku12e",
+   "date": "2027-09-09",
+   "playerId": "p002",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-16",
+   "teamId": "t_ku12e",
+   "date": "2027-09-16",
+   "playerId": "p002",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 2,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-21",
+   "teamId": "t_ku12e",
+   "date": "2027-09-21",
+   "playerId": "p002",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 1,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-28",
+   "teamId": "t_ku12e",
+   "date": "2027-09-28",
+   "playerId": "p002",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 2,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-30",
+   "teamId": "t_ku12e",
+   "date": "2027-09-30",
+   "playerId": "p002",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 1,
+    "Passing": 2,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-02",
+   "teamId": "t_ku12e",
+   "date": "2027-09-02",
+   "playerId": "p003",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 5,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-07",
+   "teamId": "t_ku12e",
+   "date": "2027-09-07",
+   "playerId": "p003",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 5,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-09",
+   "teamId": "t_ku12e",
+   "date": "2027-09-09",
+   "playerId": "p003",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-14",
+   "teamId": "t_ku12e",
+   "date": "2027-09-14",
+   "playerId": "p003",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 5,
+    "Passing": 4,
+    "Defense": 5,
+    "Rebound": 4,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-21",
+   "teamId": "t_ku12e",
+   "date": "2027-09-21",
+   "playerId": "p003",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-23",
+   "teamId": "t_ku12e",
+   "date": "2027-09-23",
+   "playerId": "p003",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 5,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-30",
+   "teamId": "t_ku12e",
+   "date": "2027-09-30",
+   "playerId": "p003",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 5,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-02",
+   "teamId": "t_ku12e",
+   "date": "2027-09-02",
+   "playerId": "p004",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 2,
+    "Rebound": 2,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-07",
+   "teamId": "t_ku12e",
+   "date": "2027-09-07",
+   "playerId": "p004",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 2,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-09",
+   "teamId": "t_ku12e",
+   "date": "2027-09-09",
+   "playerId": "p004",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-14",
+   "teamId": "t_ku12e",
+   "date": "2027-09-14",
+   "playerId": "p004",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 3,
+    "Passing": 5,
+    "Defense": 2,
+    "Rebound": 2,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-16",
+   "teamId": "t_ku12e",
+   "date": "2027-09-16",
+   "playerId": "p004",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 2,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 2,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-21",
+   "teamId": "t_ku12e",
+   "date": "2027-09-21",
+   "playerId": "p004",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 4,
+    "Passing": 5,
+    "Defense": 4,
+    "Rebound": 2,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-23",
+   "teamId": "t_ku12e",
+   "date": "2027-09-23",
+   "playerId": "p004",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 5,
+    "Defense": 4,
+    "Rebound": 1,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-28",
+   "teamId": "t_ku12e",
+   "date": "2027-09-28",
+   "playerId": "p004",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 2,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-30",
+   "teamId": "t_ku12e",
+   "date": "2027-09-30",
+   "playerId": "p004",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 2,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-02",
+   "teamId": "t_ku12e",
+   "date": "2027-09-02",
+   "playerId": "p005",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 2,
+    "Passing": 2,
+    "Defense": 2,
+    "Rebound": 4,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-07",
+   "teamId": "t_ku12e",
+   "date": "2027-09-07",
+   "playerId": "p005",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 3,
+    "Defense": 2,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-09",
+   "teamId": "t_ku12e",
+   "date": "2027-09-09",
+   "playerId": "p005",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 2,
+    "Passing": 3,
+    "Defense": 2,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-14",
+   "teamId": "t_ku12e",
+   "date": "2027-09-14",
+   "playerId": "p005",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 2,
+    "Rebound": 5,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-16",
+   "teamId": "t_ku12e",
+   "date": "2027-09-16",
+   "playerId": "p005",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 2,
+    "Rebound": 5,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-21",
+   "teamId": "t_ku12e",
+   "date": "2027-09-21",
+   "playerId": "p005",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 2,
+    "Passing": 3,
+    "Defense": 2,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-28",
+   "teamId": "t_ku12e",
+   "date": "2027-09-28",
+   "playerId": "p005",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 2,
+    "Rebound": 4,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-30",
+   "teamId": "t_ku12e",
+   "date": "2027-09-30",
+   "playerId": "p005",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 2,
+    "Passing": 4,
+    "Defense": 2,
+    "Rebound": 4,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-02",
+   "teamId": "t_ku12e",
+   "date": "2027-09-02",
+   "playerId": "p042",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 5,
+    "Rebound": 2,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-07",
+   "teamId": "t_ku12e",
+   "date": "2027-09-07",
+   "playerId": "p042",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-09",
+   "teamId": "t_ku12e",
+   "date": "2027-09-09",
+   "playerId": "p042",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-14",
+   "teamId": "t_ku12e",
+   "date": "2027-09-14",
+   "playerId": "p042",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-16",
+   "teamId": "t_ku12e",
+   "date": "2027-09-16",
+   "playerId": "p042",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-21",
+   "teamId": "t_ku12e",
+   "date": "2027-09-21",
+   "playerId": "p042",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-23",
+   "teamId": "t_ku12e",
+   "date": "2027-09-23",
+   "playerId": "p042",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 5,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-30",
+   "teamId": "t_ku12e",
+   "date": "2027-09-30",
+   "playerId": "p042",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 5,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-02",
+   "teamId": "t_ku12e",
+   "date": "2027-09-02",
+   "playerId": "p043",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-07",
+   "teamId": "t_ku12e",
+   "date": "2027-09-07",
+   "playerId": "p043",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-09",
+   "teamId": "t_ku12e",
+   "date": "2027-09-09",
+   "playerId": "p043",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-14",
+   "teamId": "t_ku12e",
+   "date": "2027-09-14",
+   "playerId": "p043",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-16",
+   "teamId": "t_ku12e",
+   "date": "2027-09-16",
+   "playerId": "p043",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-21",
+   "teamId": "t_ku12e",
+   "date": "2027-09-21",
+   "playerId": "p043",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 5,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-23",
+   "teamId": "t_ku12e",
+   "date": "2027-09-23",
+   "playerId": "p043",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-28",
+   "teamId": "t_ku12e",
+   "date": "2027-09-28",
+   "playerId": "p043",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-02",
+   "teamId": "t_ku12e",
+   "date": "2027-09-02",
+   "playerId": "p044",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 5,
+    "Defense": 4,
+    "Rebound": 2,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-07",
+   "teamId": "t_ku12e",
+   "date": "2027-09-07",
+   "playerId": "p044",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-09",
+   "teamId": "t_ku12e",
+   "date": "2027-09-09",
+   "playerId": "p044",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 2,
+    "Passing": 3,
+    "Defense": 5,
+    "Rebound": 2,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-14",
+   "teamId": "t_ku12e",
+   "date": "2027-09-14",
+   "playerId": "p044",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 5,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-16",
+   "teamId": "t_ku12e",
+   "date": "2027-09-16",
+   "playerId": "p044",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-21",
+   "teamId": "t_ku12e",
+   "date": "2027-09-21",
+   "playerId": "p044",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 5,
+    "Rebound": 4,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-23",
+   "teamId": "t_ku12e",
+   "date": "2027-09-23",
+   "playerId": "p044",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 2,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-28",
+   "teamId": "t_ku12e",
+   "date": "2027-09-28",
+   "playerId": "p044",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-30",
+   "teamId": "t_ku12e",
+   "date": "2027-09-30",
+   "playerId": "p044",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-02",
+   "teamId": "t_ku12e",
+   "date": "2027-09-02",
+   "playerId": "p045",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 2,
+    "Passing": 2,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-07",
+   "teamId": "t_ku12e",
+   "date": "2027-09-07",
+   "playerId": "p045",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 1,
+    "Passing": 2,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-14",
+   "teamId": "t_ku12e",
+   "date": "2027-09-14",
+   "playerId": "p045",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 2,
+    "Passing": 1,
+    "Defense": 5,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-16",
+   "teamId": "t_ku12e",
+   "date": "2027-09-16",
+   "playerId": "p045",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 1,
+    "Passing": 2,
+    "Defense": 5,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-21",
+   "teamId": "t_ku12e",
+   "date": "2027-09-21",
+   "playerId": "p045",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 2,
+    "Passing": 1,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-23",
+   "teamId": "t_ku12e",
+   "date": "2027-09-23",
+   "playerId": "p045",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 2,
+    "Passing": 2,
+    "Defense": 5,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-28",
+   "teamId": "t_ku12e",
+   "date": "2027-09-28",
+   "playerId": "p045",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 2,
+    "Defense": 4,
+    "Rebound": 2,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-30",
+   "teamId": "t_ku12e",
+   "date": "2027-09-30",
+   "playerId": "p045",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 1,
+    "Passing": 2,
+    "Defense": 4,
+    "Rebound": 2,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-02",
+   "teamId": "t_ku12e",
+   "date": "2027-09-02",
+   "playerId": "p046",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 5,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-07",
+   "teamId": "t_ku12e",
+   "date": "2027-09-07",
+   "playerId": "p046",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-09",
+   "teamId": "t_ku12e",
+   "date": "2027-09-09",
+   "playerId": "p046",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 3,
+    "Defense": 2,
+    "Rebound": 4,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-16",
+   "teamId": "t_ku12e",
+   "date": "2027-09-16",
+   "playerId": "p046",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 2,
+    "Rebound": 3,
+    "Sikap & disiplin": 1
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-21",
+   "teamId": "t_ku12e",
+   "date": "2027-09-21",
+   "playerId": "p046",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-23",
+   "teamId": "t_ku12e",
+   "date": "2027-09-23",
+   "playerId": "p046",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 2,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-28",
+   "teamId": "t_ku12e",
+   "date": "2027-09-28",
+   "playerId": "p046",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 2,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 1
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-30",
+   "teamId": "t_ku12e",
+   "date": "2027-09-30",
+   "playerId": "p046",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 2,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-02",
+   "teamId": "t_ku12e",
+   "date": "2027-09-02",
+   "playerId": "p047",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 2,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-07",
+   "teamId": "t_ku12e",
+   "date": "2027-09-07",
+   "playerId": "p047",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 5,
+    "Defense": 4,
+    "Rebound": 2,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-09",
+   "teamId": "t_ku12e",
+   "date": "2027-09-09",
+   "playerId": "p047",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 5,
+    "Passing": 5,
+    "Defense": 4,
+    "Rebound": 1,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-14",
+   "teamId": "t_ku12e",
+   "date": "2027-09-14",
+   "playerId": "p047",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 5,
+    "Rebound": 2,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-21",
+   "teamId": "t_ku12e",
+   "date": "2027-09-21",
+   "playerId": "p047",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 5,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 2,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-23",
+   "teamId": "t_ku12e",
+   "date": "2027-09-23",
+   "playerId": "p047",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 2,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-30",
+   "teamId": "t_ku12e",
+   "date": "2027-09-30",
+   "playerId": "p047",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 2,
+    "Sikap & disiplin": 1
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-02",
+   "teamId": "t_ku12e",
+   "date": "2027-09-02",
+   "playerId": "p048",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 1,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-07",
+   "teamId": "t_ku12e",
+   "date": "2027-09-07",
+   "playerId": "p048",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-09",
+   "teamId": "t_ku12e",
+   "date": "2027-09-09",
+   "playerId": "p048",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 5,
+    "Rebound": 2,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-14",
+   "teamId": "t_ku12e",
+   "date": "2027-09-14",
+   "playerId": "p048",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 2,
+    "Defense": 4,
+    "Rebound": 2,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-16",
+   "teamId": "t_ku12e",
+   "date": "2027-09-16",
+   "playerId": "p048",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 2,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-23",
+   "teamId": "t_ku12e",
+   "date": "2027-09-23",
+   "playerId": "p048",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 2,
+    "Passing": 3,
+    "Defense": 5,
+    "Rebound": 2,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-28",
+   "teamId": "t_ku12e",
+   "date": "2027-09-28",
+   "playerId": "p048",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 2,
+    "Defense": 4,
+    "Rebound": 2,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-30",
+   "teamId": "t_ku12e",
+   "date": "2027-09-30",
+   "playerId": "p048",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 2,
+    "Passing": 2,
+    "Defense": 5,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-02",
+   "teamId": "t_ku12e",
+   "date": "2027-09-02",
+   "playerId": "p049",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 2,
+    "Rebound": 4,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-07",
+   "teamId": "t_ku12e",
+   "date": "2027-09-07",
+   "playerId": "p049",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-09",
+   "teamId": "t_ku12e",
+   "date": "2027-09-09",
+   "playerId": "p049",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 1
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-14",
+   "teamId": "t_ku12e",
+   "date": "2027-09-14",
+   "playerId": "p049",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-16",
+   "teamId": "t_ku12e",
+   "date": "2027-09-16",
+   "playerId": "p049",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 2,
+    "Rebound": 4,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-21",
+   "teamId": "t_ku12e",
+   "date": "2027-09-21",
+   "playerId": "p049",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-28",
+   "teamId": "t_ku12e",
+   "date": "2027-09-28",
+   "playerId": "p049",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 2,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-30",
+   "teamId": "t_ku12e",
+   "date": "2027-09-30",
+   "playerId": "p049",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 5,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-02",
+   "teamId": "t_ku12e",
+   "date": "2027-09-02",
+   "playerId": "p050",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-09",
+   "teamId": "t_ku12e",
+   "date": "2027-09-09",
+   "playerId": "p050",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-14",
+   "teamId": "t_ku12e",
+   "date": "2027-09-14",
+   "playerId": "p050",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-16",
+   "teamId": "t_ku12e",
+   "date": "2027-09-16",
+   "playerId": "p050",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 5,
+    "Defense": 4,
+    "Rebound": 5,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-21",
+   "teamId": "t_ku12e",
+   "date": "2027-09-21",
+   "playerId": "p050",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 2,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-28",
+   "teamId": "t_ku12e",
+   "date": "2027-09-28",
+   "playerId": "p050",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 5,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-30",
+   "teamId": "t_ku12e",
+   "date": "2027-09-30",
+   "playerId": "p050",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-02",
+   "teamId": "t_ku12e",
+   "date": "2027-09-02",
+   "playerId": "p051",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 3,
+    "Passing": 2,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-07",
+   "teamId": "t_ku12e",
+   "date": "2027-09-07",
+   "playerId": "p051",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 1,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-09",
+   "teamId": "t_ku12e",
+   "date": "2027-09-09",
+   "playerId": "p051",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 1,
+    "Shooting": 2,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-14",
+   "teamId": "t_ku12e",
+   "date": "2027-09-14",
+   "playerId": "p051",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 4,
+    "Passing": 3,
+    "Defense": 5,
+    "Rebound": 3,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-16",
+   "teamId": "t_ku12e",
+   "date": "2027-09-16",
+   "playerId": "p051",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 1,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-21",
+   "teamId": "t_ku12e",
+   "date": "2027-09-21",
+   "playerId": "p051",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 2,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-23",
+   "teamId": "t_ku12e",
+   "date": "2027-09-23",
+   "playerId": "p051",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 1,
+    "Shooting": 2,
+    "Passing": 3,
+    "Defense": 5,
+    "Rebound": 2,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12e-2027-09-30",
+   "teamId": "t_ku12e",
+   "date": "2027-09-30",
+   "playerId": "p051",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 4,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-04",
+   "teamId": "t_ku12d",
+   "date": "2027-09-04",
+   "playerId": "p052",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 2,
+    "Passing": 3,
+    "Defense": 5,
+    "Rebound": 2,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-07",
+   "teamId": "t_ku12d",
+   "date": "2027-09-07",
+   "playerId": "p052",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 2,
+    "Defense": 4,
+    "Rebound": 2,
+    "Sikap & disiplin": 1
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-11",
+   "teamId": "t_ku12d",
+   "date": "2027-09-11",
+   "playerId": "p052",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-14",
+   "teamId": "t_ku12d",
+   "date": "2027-09-14",
+   "playerId": "p052",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-18",
+   "teamId": "t_ku12d",
+   "date": "2027-09-18",
+   "playerId": "p052",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-21",
+   "teamId": "t_ku12d",
+   "date": "2027-09-21",
+   "playerId": "p052",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 5,
+    "Rebound": 2,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-25",
+   "teamId": "t_ku12d",
+   "date": "2027-09-25",
+   "playerId": "p052",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 2,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-28",
+   "teamId": "t_ku12d",
+   "date": "2027-09-28",
+   "playerId": "p052",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 2,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-04",
+   "teamId": "t_ku12d",
+   "date": "2027-09-04",
+   "playerId": "p053",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 2,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-11",
+   "teamId": "t_ku12d",
+   "date": "2027-09-11",
+   "playerId": "p053",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 3,
+    "Defense": 2,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-14",
+   "teamId": "t_ku12d",
+   "date": "2027-09-14",
+   "playerId": "p053",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 5,
+    "Passing": 4,
+    "Defense": 2,
+    "Rebound": 2,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-18",
+   "teamId": "t_ku12d",
+   "date": "2027-09-18",
+   "playerId": "p053",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 2,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-21",
+   "teamId": "t_ku12d",
+   "date": "2027-09-21",
+   "playerId": "p053",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-25",
+   "teamId": "t_ku12d",
+   "date": "2027-09-25",
+   "playerId": "p053",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 5,
+    "Passing": 3,
+    "Defense": 2,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-28",
+   "teamId": "t_ku12d",
+   "date": "2027-09-28",
+   "playerId": "p053",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 5,
+    "Passing": 3,
+    "Defense": 2,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-04",
+   "teamId": "t_ku12d",
+   "date": "2027-09-04",
+   "playerId": "p054",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 2,
+    "Defense": 2,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-07",
+   "teamId": "t_ku12d",
+   "date": "2027-09-07",
+   "playerId": "p054",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 3,
+    "Passing": 2,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-14",
+   "teamId": "t_ku12d",
+   "date": "2027-09-14",
+   "playerId": "p054",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 2,
+    "Passing": 1,
+    "Defense": 2,
+    "Rebound": 2,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-18",
+   "teamId": "t_ku12d",
+   "date": "2027-09-18",
+   "playerId": "p054",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 2,
+    "Rebound": 4,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-21",
+   "teamId": "t_ku12d",
+   "date": "2027-09-21",
+   "playerId": "p054",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 2,
+    "Defense": 2,
+    "Rebound": 3,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-25",
+   "teamId": "t_ku12d",
+   "date": "2027-09-25",
+   "playerId": "p054",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 2,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-28",
+   "teamId": "t_ku12d",
+   "date": "2027-09-28",
+   "playerId": "p054",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 2,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-04",
+   "teamId": "t_ku12d",
+   "date": "2027-09-04",
+   "playerId": "p055",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 5,
+    "Rebound": 2,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-07",
+   "teamId": "t_ku12d",
+   "date": "2027-09-07",
+   "playerId": "p055",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 5,
+    "Defense": 4,
+    "Rebound": 2,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-11",
+   "teamId": "t_ku12d",
+   "date": "2027-09-11",
+   "playerId": "p055",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-18",
+   "teamId": "t_ku12d",
+   "date": "2027-09-18",
+   "playerId": "p055",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 5,
+    "Rebound": 2,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-21",
+   "teamId": "t_ku12d",
+   "date": "2027-09-21",
+   "playerId": "p055",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-25",
+   "teamId": "t_ku12d",
+   "date": "2027-09-25",
+   "playerId": "p055",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 2,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-28",
+   "teamId": "t_ku12d",
+   "date": "2027-09-28",
+   "playerId": "p055",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 5,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-04",
+   "teamId": "t_ku12d",
+   "date": "2027-09-04",
+   "playerId": "p056",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-07",
+   "teamId": "t_ku12d",
+   "date": "2027-09-07",
+   "playerId": "p056",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 2,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-11",
+   "teamId": "t_ku12d",
+   "date": "2027-09-11",
+   "playerId": "p056",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-14",
+   "teamId": "t_ku12d",
+   "date": "2027-09-14",
+   "playerId": "p056",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-21",
+   "teamId": "t_ku12d",
+   "date": "2027-09-21",
+   "playerId": "p056",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 2,
+    "Passing": 5,
+    "Defense": 3,
+    "Rebound": 5,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-25",
+   "teamId": "t_ku12d",
+   "date": "2027-09-25",
+   "playerId": "p056",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-28",
+   "teamId": "t_ku12d",
+   "date": "2027-09-28",
+   "playerId": "p056",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-04",
+   "teamId": "t_ku12d",
+   "date": "2027-09-04",
+   "playerId": "p057",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-07",
+   "teamId": "t_ku12d",
+   "date": "2027-09-07",
+   "playerId": "p057",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 2,
+    "Passing": 4,
+    "Defense": 2,
+    "Rebound": 2,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-11",
+   "teamId": "t_ku12d",
+   "date": "2027-09-11",
+   "playerId": "p057",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 2,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-14",
+   "teamId": "t_ku12d",
+   "date": "2027-09-14",
+   "playerId": "p057",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 2,
+    "Rebound": 2,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-18",
+   "teamId": "t_ku12d",
+   "date": "2027-09-18",
+   "playerId": "p057",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 2,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-21",
+   "teamId": "t_ku12d",
+   "date": "2027-09-21",
+   "playerId": "p057",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 5,
+    "Defense": 2,
+    "Rebound": 2,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-25",
+   "teamId": "t_ku12d",
+   "date": "2027-09-25",
+   "playerId": "p057",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-28",
+   "teamId": "t_ku12d",
+   "date": "2027-09-28",
+   "playerId": "p057",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 2,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-04",
+   "teamId": "t_ku12d",
+   "date": "2027-09-04",
+   "playerId": "p058",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 5,
+    "Passing": 4,
+    "Defense": 5,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-07",
+   "teamId": "t_ku12d",
+   "date": "2027-09-07",
+   "playerId": "p058",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-11",
+   "teamId": "t_ku12d",
+   "date": "2027-09-11",
+   "playerId": "p058",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 5,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 2,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-14",
+   "teamId": "t_ku12d",
+   "date": "2027-09-14",
+   "playerId": "p058",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 5,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-18",
+   "teamId": "t_ku12d",
+   "date": "2027-09-18",
+   "playerId": "p058",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-21",
+   "teamId": "t_ku12d",
+   "date": "2027-09-21",
+   "playerId": "p058",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-28",
+   "teamId": "t_ku12d",
+   "date": "2027-09-28",
+   "playerId": "p058",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 2,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-04",
+   "teamId": "t_ku12d",
+   "date": "2027-09-04",
+   "playerId": "p059",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 2,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-07",
+   "teamId": "t_ku12d",
+   "date": "2027-09-07",
+   "playerId": "p059",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 1,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-11",
+   "teamId": "t_ku12d",
+   "date": "2027-09-11",
+   "playerId": "p059",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 5,
+    "Defense": 3,
+    "Rebound": 1,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-14",
+   "teamId": "t_ku12d",
+   "date": "2027-09-14",
+   "playerId": "p059",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 2,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 1,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-18",
+   "teamId": "t_ku12d",
+   "date": "2027-09-18",
+   "playerId": "p059",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 2,
+    "Rebound": 2,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-21",
+   "teamId": "t_ku12d",
+   "date": "2027-09-21",
+   "playerId": "p059",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 5,
+    "Defense": 2,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-25",
+   "teamId": "t_ku12d",
+   "date": "2027-09-25",
+   "playerId": "p059",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 5,
+    "Defense": 2,
+    "Rebound": 2,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-28",
+   "teamId": "t_ku12d",
+   "date": "2027-09-28",
+   "playerId": "p059",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 2,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-04",
+   "teamId": "t_ku12d",
+   "date": "2027-09-04",
+   "playerId": "p060",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 5,
+    "Passing": 4,
+    "Defense": 5,
+    "Rebound": 3,
+    "Sikap & disiplin": 1
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-07",
+   "teamId": "t_ku12d",
+   "date": "2027-09-07",
+   "playerId": "p060",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 5,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-11",
+   "teamId": "t_ku12d",
+   "date": "2027-09-11",
+   "playerId": "p060",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 5,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-14",
+   "teamId": "t_ku12d",
+   "date": "2027-09-14",
+   "playerId": "p060",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 5,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-18",
+   "teamId": "t_ku12d",
+   "date": "2027-09-18",
+   "playerId": "p060",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 5,
+    "Rebound": 5,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-21",
+   "teamId": "t_ku12d",
+   "date": "2027-09-21",
+   "playerId": "p060",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 5,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 1
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-25",
+   "teamId": "t_ku12d",
+   "date": "2027-09-25",
+   "playerId": "p060",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 5,
+    "Rebound": 4,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-28",
+   "teamId": "t_ku12d",
+   "date": "2027-09-28",
+   "playerId": "p060",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 4,
+    "Passing": 5,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-04",
+   "teamId": "t_ku12d",
+   "date": "2027-09-04",
+   "playerId": "p061",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-07",
+   "teamId": "t_ku12d",
+   "date": "2027-09-07",
+   "playerId": "p061",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 5,
+    "Defense": 2,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-11",
+   "teamId": "t_ku12d",
+   "date": "2027-09-11",
+   "playerId": "p061",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-14",
+   "teamId": "t_ku12d",
+   "date": "2027-09-14",
+   "playerId": "p061",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 5,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-18",
+   "teamId": "t_ku12d",
+   "date": "2027-09-18",
+   "playerId": "p061",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-21",
+   "teamId": "t_ku12d",
+   "date": "2027-09-21",
+   "playerId": "p061",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 2,
+    "Passing": 3,
+    "Defense": 2,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-25",
+   "teamId": "t_ku12d",
+   "date": "2027-09-25",
+   "playerId": "p061",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-28",
+   "teamId": "t_ku12d",
+   "date": "2027-09-28",
+   "playerId": "p061",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 2,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-04",
+   "teamId": "t_ku12d",
+   "date": "2027-09-04",
+   "playerId": "p062",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 2,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-11",
+   "teamId": "t_ku12d",
+   "date": "2027-09-11",
+   "playerId": "p062",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 2,
+    "Passing": 3,
+    "Defense": 2,
+    "Rebound": 3,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-14",
+   "teamId": "t_ku12d",
+   "date": "2027-09-14",
+   "playerId": "p062",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 1,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-18",
+   "teamId": "t_ku12d",
+   "date": "2027-09-18",
+   "playerId": "p062",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 2,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-21",
+   "teamId": "t_ku12d",
+   "date": "2027-09-21",
+   "playerId": "p062",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 1,
+    "Passing": 4,
+    "Defense": 2,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-25",
+   "teamId": "t_ku12d",
+   "date": "2027-09-25",
+   "playerId": "p062",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 2,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-28",
+   "teamId": "t_ku12d",
+   "date": "2027-09-28",
+   "playerId": "p062",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 2,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 2,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-04",
+   "teamId": "t_ku12d",
+   "date": "2027-09-04",
+   "playerId": "p063",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-07",
+   "teamId": "t_ku12d",
+   "date": "2027-09-07",
+   "playerId": "p063",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 2,
+    "Passing": 4,
+    "Defense": 2,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-14",
+   "teamId": "t_ku12d",
+   "date": "2027-09-14",
+   "playerId": "p063",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-18",
+   "teamId": "t_ku12d",
+   "date": "2027-09-18",
+   "playerId": "p063",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-21",
+   "teamId": "t_ku12d",
+   "date": "2027-09-21",
+   "playerId": "p063",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 2,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-25",
+   "teamId": "t_ku12d",
+   "date": "2027-09-25",
+   "playerId": "p063",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 2,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-28",
+   "teamId": "t_ku12d",
+   "date": "2027-09-28",
+   "playerId": "p063",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-04",
+   "teamId": "t_ku12d",
+   "date": "2027-09-04",
+   "playerId": "p064",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 1,
+    "Shooting": 3,
+    "Passing": 2,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-07",
+   "teamId": "t_ku12d",
+   "date": "2027-09-07",
+   "playerId": "p064",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 3,
+    "Passing": 2,
+    "Defense": 2,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-11",
+   "teamId": "t_ku12d",
+   "date": "2027-09-11",
+   "playerId": "p064",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 2,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-18",
+   "teamId": "t_ku12d",
+   "date": "2027-09-18",
+   "playerId": "p064",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 1,
+    "Shooting": 3,
+    "Passing": 2,
+    "Defense": 2,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-21",
+   "teamId": "t_ku12d",
+   "date": "2027-09-21",
+   "playerId": "p064",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 4,
+    "Passing": 2,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-25",
+   "teamId": "t_ku12d",
+   "date": "2027-09-25",
+   "playerId": "p064",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 4,
+    "Passing": 1,
+    "Defense": 3,
+    "Rebound": 2,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-28",
+   "teamId": "t_ku12d",
+   "date": "2027-09-28",
+   "playerId": "p064",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 1,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-04",
+   "teamId": "t_ku12d",
+   "date": "2027-09-04",
+   "playerId": "p065",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 2,
+    "Rebound": 1,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-07",
+   "teamId": "t_ku12d",
+   "date": "2027-09-07",
+   "playerId": "p065",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 3,
+    "Passing": 2,
+    "Defense": 2,
+    "Rebound": 1,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-11",
+   "teamId": "t_ku12d",
+   "date": "2027-09-11",
+   "playerId": "p065",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 2,
+    "Passing": 2,
+    "Defense": 2,
+    "Rebound": 2,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-14",
+   "teamId": "t_ku12d",
+   "date": "2027-09-14",
+   "playerId": "p065",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 1,
+    "Shooting": 3,
+    "Passing": 2,
+    "Defense": 2,
+    "Rebound": 2,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-21",
+   "teamId": "t_ku12d",
+   "date": "2027-09-21",
+   "playerId": "p065",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 2,
+    "Defense": 3,
+    "Rebound": 2,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-25",
+   "teamId": "t_ku12d",
+   "date": "2027-09-25",
+   "playerId": "p065",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 2,
+    "Passing": 2,
+    "Defense": 2,
+    "Rebound": 2,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-28",
+   "teamId": "t_ku12d",
+   "date": "2027-09-28",
+   "playerId": "p065",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 1,
+    "Shooting": 4,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 1,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-04",
+   "teamId": "t_ku12d",
+   "date": "2027-09-04",
+   "playerId": "p066",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 1,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-07",
+   "teamId": "t_ku12d",
+   "date": "2027-09-07",
+   "playerId": "p066",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 2,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-11",
+   "teamId": "t_ku12d",
+   "date": "2027-09-11",
+   "playerId": "p066",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 2,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-14",
+   "teamId": "t_ku12d",
+   "date": "2027-09-14",
+   "playerId": "p066",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 1,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-18",
+   "teamId": "t_ku12d",
+   "date": "2027-09-18",
+   "playerId": "p066",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 3,
+    "Passing": 2,
+    "Defense": 4,
+    "Rebound": 2,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-21",
+   "teamId": "t_ku12d",
+   "date": "2027-09-21",
+   "playerId": "p066",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-25",
+   "teamId": "t_ku12d",
+   "date": "2027-09-25",
+   "playerId": "p066",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-28",
+   "teamId": "t_ku12d",
+   "date": "2027-09-28",
+   "playerId": "p066",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 4,
+    "Passing": 2,
+    "Defense": 5,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-04",
+   "teamId": "t_ku12d",
+   "date": "2027-09-04",
+   "playerId": "p067",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 3,
+    "Passing": 2,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-11",
+   "teamId": "t_ku12d",
+   "date": "2027-09-11",
+   "playerId": "p067",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 1,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-14",
+   "teamId": "t_ku12d",
+   "date": "2027-09-14",
+   "playerId": "p067",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 2,
+    "Defense": 4,
+    "Rebound": 2,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-18",
+   "teamId": "t_ku12d",
+   "date": "2027-09-18",
+   "playerId": "p067",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 3,
+    "Passing": 1,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-21",
+   "teamId": "t_ku12d",
+   "date": "2027-09-21",
+   "playerId": "p067",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 2,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-28",
+   "teamId": "t_ku12d",
+   "date": "2027-09-28",
+   "playerId": "p067",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 2,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-04",
+   "teamId": "t_ku12d",
+   "date": "2027-09-04",
+   "playerId": "p068",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 2,
+    "Rebound": 5,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-07",
+   "teamId": "t_ku12d",
+   "date": "2027-09-07",
+   "playerId": "p068",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 2,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-14",
+   "teamId": "t_ku12d",
+   "date": "2027-09-14",
+   "playerId": "p068",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 2,
+    "Rebound": 4,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-18",
+   "teamId": "t_ku12d",
+   "date": "2027-09-18",
+   "playerId": "p068",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-21",
+   "teamId": "t_ku12d",
+   "date": "2027-09-21",
+   "playerId": "p068",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 2,
+    "Passing": 2,
+    "Defense": 2,
+    "Rebound": 4,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-25",
+   "teamId": "t_ku12d",
+   "date": "2027-09-25",
+   "playerId": "p068",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-04",
+   "teamId": "t_ku12d",
+   "date": "2027-09-04",
+   "playerId": "p069",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 1,
+    "Passing": 3,
+    "Defense": 5,
+    "Rebound": 3,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-07",
+   "teamId": "t_ku12d",
+   "date": "2027-09-07",
+   "playerId": "p069",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 2,
+    "Passing": 5,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-11",
+   "teamId": "t_ku12d",
+   "date": "2027-09-11",
+   "playerId": "p069",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 1,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-14",
+   "teamId": "t_ku12d",
+   "date": "2027-09-14",
+   "playerId": "p069",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 5,
+    "Rebound": 3,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-18",
+   "teamId": "t_ku12d",
+   "date": "2027-09-18",
+   "playerId": "p069",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-21",
+   "teamId": "t_ku12d",
+   "date": "2027-09-21",
+   "playerId": "p069",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 2,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 2,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-25",
+   "teamId": "t_ku12d",
+   "date": "2027-09-25",
+   "playerId": "p069",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 4,
+    "Rebound": 3,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-28",
+   "teamId": "t_ku12d",
+   "date": "2027-09-28",
+   "playerId": "p069",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 1,
+    "Passing": 4,
+    "Defense": 5,
+    "Rebound": 3,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-04",
+   "teamId": "t_ku12d",
+   "date": "2027-09-04",
+   "playerId": "p070",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-07",
+   "teamId": "t_ku12d",
+   "date": "2027-09-07",
+   "playerId": "p070",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 3,
+    "Shooting": 4,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 5,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-11",
+   "teamId": "t_ku12d",
+   "date": "2027-09-11",
+   "playerId": "p070",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-18",
+   "teamId": "t_ku12d",
+   "date": "2027-09-18",
+   "playerId": "p070",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-21",
+   "teamId": "t_ku12d",
+   "date": "2027-09-21",
+   "playerId": "p070",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 4,
+    "Shooting": 3,
+    "Passing": 4,
+    "Defense": 2,
+    "Rebound": 3,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-25",
+   "teamId": "t_ku12d",
+   "date": "2027-09-25",
+   "playerId": "p070",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 5
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-28",
+   "teamId": "t_ku12d",
+   "date": "2027-09-28",
+   "playerId": "p070",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 5,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 4
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-04",
+   "teamId": "t_ku12d",
+   "date": "2027-09-04",
+   "playerId": "p071",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 5,
+    "Passing": 2,
+    "Defense": 2,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-07",
+   "teamId": "t_ku12d",
+   "date": "2027-09-07",
+   "playerId": "p071",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 4,
+    "Passing": 4,
+    "Defense": 2,
+    "Rebound": 5,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-11",
+   "teamId": "t_ku12d",
+   "date": "2027-09-11",
+   "playerId": "p071",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 1,
+    "Shooting": 4,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 3,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-14",
+   "teamId": "t_ku12d",
+   "date": "2027-09-14",
+   "playerId": "p071",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 4,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 4,
+    "Sikap & disiplin": 2
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-18",
+   "teamId": "t_ku12d",
+   "date": "2027-09-18",
+   "playerId": "p071",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 4,
+    "Passing": 2,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-21",
+   "teamId": "t_ku12d",
+   "date": "2027-09-21",
+   "playerId": "p071",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 4,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-25",
+   "teamId": "t_ku12d",
+   "date": "2027-09-25",
+   "playerId": "p071",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 3,
+    "Passing": 3,
+    "Defense": 4,
+    "Rebound": 5,
+    "Sikap & disiplin": 3
+   }
+  },
+  {
+   "sessionId": "h-t_ku12d-2027-09-28",
+   "teamId": "t_ku12d",
+   "date": "2027-09-28",
+   "playerId": "p071",
+   "coachId": "u_andi",
+   "scores": {
+    "Dribbling": 2,
+    "Shooting": 4,
+    "Passing": 3,
+    "Defense": 3,
+    "Rebound": 5,
+    "Sikap & disiplin": 4
+   }
   }
  ],
  "announcements": [

@@ -1,6 +1,8 @@
 "use client";
 import { CircleHelp, Download, LogOut, Users, X } from "lucide-react";
 import { useState } from "react";
+import { ClubLogo } from "@/components/features/club-logo";
+import { ClubAbout } from "@/components/features/club-profile";
 import { HelpSheet, ParentDataSheet } from "@/components/features/parent-sheets";
 import { MobilePage } from "@/components/shell/mobile-shell";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -16,7 +18,7 @@ import { useView } from "@/store/view";
 
 export default function ProfilPage() {
   const v = useView();
-  const [panel, setPanel] = useState<"data" | "help" | null>(null);
+  const [panel, setPanel] = useState<"data" | "help" | "club" | null>(null);
   const g = v.guardians.find((x) => x.id === v.demoUsers.parent.guardianId);
   const [open, setOpen] = useState(false);
   const [kid, setKid] = useState("");
@@ -41,9 +43,11 @@ export default function ProfilPage() {
         <RowCard onClick={() => { setKid(v.kids.find((k) => !waiting.has(k.id))?.id ?? ""); setOpen(true); }} lead={<IconBox icon={X} tone="danger" />} title="Minta hapus data" sub="Diproses klub maks. 14 hari sesuai UU PDP" />
       </>}
       <h2 className="t-caption-bold text-ink-2">Lainnya</h2>
+      <RowCard onClick={() => setPanel("club")} lead={<ClubLogo club={v.club} size={36} />} title="Tentang klub" sub="Alamat, kontak, dan jam layanan" />
       <RowCard onClick={() => setPanel("help")} lead={<IconBox icon={CircleHelp} />} title="Bantuan" sub="Pertanyaan umum & pesan ke admin" />
       <RowCard href="/ortu/masuk" lead={<IconBox icon={LogOut} tone="plain" />} title="Keluar" />
       {panel === "data" && g && <ParentDataSheet guardian={g} onClose={() => setPanel(null)} />}
+      <Sheet open={panel === "club"} onOpenChange={(o) => !o && setPanel(null)} title="Tentang klub"><ClubAbout club={v.club} /></Sheet>
       {panel === "help" && <HelpSheet onClose={() => setPanel(null)} />}
       <Sheet open={open} onOpenChange={setOpen} title="Minta hapus data" desc="Permintaan ditinjau owner klub.">
         <div className="flex flex-col gap-4">

@@ -16,13 +16,14 @@ export function Logo({ variant = "light" }: { variant?: "light" | "dark" }) {
   );
 }
 
-export function Avatar({ initials, photo, size = 32 }: { initials: string; photo?: string; size?: number }) {
+export function Avatar({ initials, photo, square, size = 32 }: { initials: string; photo?: string; square?: boolean; size?: number }) {
   return (
     <span
       aria-hidden
       style={{ width: size, height: size, backgroundImage: photo && `url(${photo})` }}
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-full bg-brand-tint bg-cover bg-center text-brand-dark",
+        "inline-flex shrink-0 items-center justify-center bg-brand-tint bg-cover bg-center text-brand-dark",
+        square ? "rounded-icon" : "rounded-full",
         size >= 56 ? "t-h2" : "t-caption-bold",
       )}
     >
@@ -104,9 +105,9 @@ export function ProgressBar({ value, max, label, tone }: { value: number; max: n
 
 export function ScoreDots({ score, max = 5 }: { score: number; max?: number }) {
   return (
-    <span role="img" aria-label={`Skor ${score} dari ${max}`} className="inline-flex gap-1">
+    <span role="img" aria-label={`Skor ${score.toLocaleString("id-ID")} dari ${max}`} className="inline-flex gap-1">
       {Array.from({ length: max }, (_, i) => (
-        <span key={i} className={cn("size-2 rounded-full", i < score ? "bg-brand" : "bg-line")} />
+        <span key={i} className={cn("size-2 rounded-full", i < Math.round(score) ? "bg-brand" : "bg-line")} />
       ))}
     </span>
   );

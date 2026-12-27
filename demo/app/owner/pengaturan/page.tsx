@@ -1,20 +1,21 @@
 "use client";
 import { Building2, Landmark, MapPin, ShieldCheck } from "lucide-react";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 import { OtpDialog, sendOtp } from "@/components/demo/otp-dialog";
 import { BankFields, bankErrors, type BankForm } from "@/components/features/bank-fields";
+import { clubChange, clubErrors, clubForm, ClubProfileForm, ClubProfileView } from "@/components/features/club-profile";
 import { LocationDialog } from "@/components/features/location-dialog";
 import { PageHeader } from "@/components/shell/desktop-shell";
 import { Button } from "@/components/ui/button";
-import { Avatar, Badge, Card, EmptyState, Note } from "@/components/ui/display";
+import { Badge, Card, EmptyState, Note } from "@/components/ui/display";
 import { IconBox, MoreMenu } from "@/components/ui/extra";
 import { Input } from "@/components/ui/form";
 import { Tabs } from "@/components/ui/nav";
 import { Dialog } from "@/components/ui/overlay";
-import { inisial, samarkanRekening } from "@/lib/format";
+import { samarkanRekening } from "@/lib/format";
 import { LeaveGuard } from "@/components/features/leave-guard";
 import { useServerAction } from "@/lib/use-server-action";
-import { wajib } from "@/lib/validasi";
 import { addLocation, removeLocation, requestBankChange, toggleLocation, updateClub } from "@/store/actions/club";
 import { toast } from "@/store/toast";
 import { useView, type View } from "@/store/view";
@@ -67,33 +68,30 @@ function BankDialog({ v, onClose }: { v: View; onClose: () => void }) {
   );
 }
 
-export default function PengaturanPage() {
+type Tab = "profil" | "rekening" | "lokasi";
+
+function PengaturanPage({ initial }: { initial: Tab }) {
   const v = useView();
   const { club } = v;
-  const [tab, setTab] = useState<"profil" | "rekening" | "lokasi">("rekening");
-  const [f, setF] = useState({ name: club.name, city: club.city, founded: String(club.founded) });
+  const [tab, setTab] = useState<Tab>(initial);
+  const [f, setF] = useState(() => clubForm(club));
+  const [edit, setEdit] = useState(false);
   const [bank, setBank] = useState(false);
   const { loading, run } = useServerAction();
-  const dirty = f.name !== club.name || f.city !== club.city || f.founded !== String(club.founded);
-  const err = { name: wajib(f.name, "Nama klub"), city: wajib(f.city, "Kota"), founded: /^(19|20)\d{2}$/.test(f.founded) && Number(f.founded) <= Number(v.today.slice(0, 4)) ? undefined : "Isi tahun yang benar" };
+  const dirty = edit && JSON.stringify(f) !== JSON.stringify(clubForm(club));
+  const err = clubErrors(f, v.today);
   const acc = club.bankAccount;
   const changing = v.pendingApprovals.some((a) => a.type === "bank_change");
 
   return (
     <>
       <PageHeader title="Pengaturan klub" sub="Profil, rekening penerimaan, dan lokasi latihan">
-        <Button loading={loading} disabled={!dirty || Object.values(err).some(Boolean)} onClick={() => run(() => { updateClub({ name: f.name.trim(), city: f.city.trim(), founded: Number(f.founded) }); setF({ ...f, name: f.name.trim(), city: f.city.trim() }); toast("Perubahan disimpan"); })}>Simpan perubahan</Button>
+        {tab === "profil" && (edit
+          ? <><Button variant="secondary" disabled={loading} onClick={() => { setF(clubForm(club)); setEdit(false); }}>Batal</Button><Button loading={loading} disabled={!dirty || Object.values(err).some(Boolean)} onClick={() => run(() => { const change = clubChange(f); updateClub(change); setF(clubForm({ ...club, ...change })); setEdit(false); toast("Profil klub disimpan"); })}>Simpan perubahan</Button></>
+          : <Button onClick={() => { setF(clubForm(club)); setEdit(true); }}>Edit profil</Button>)}
       </PageHeader>
       <Tabs label="Pengaturan klub" value={tab} onChange={setTab} tabs={[{ value: "profil", label: "Profil klub" }, { value: "rekening", label: "Rekening penerimaan" }, { value: "lokasi", label: "Lokasi latihan" }]} />
-      {tab === "profil" && (
-        <Card className="flex max-w-[552px] flex-col gap-4">
-          <h2 className="t-h3">Profil klub</h2>
-          <Input label="Nama klub / akademi" value={f.name} error={err.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
-          <Input label="Olahraga" value={club.sport} disabled />
-          <Input label="Kota" value={f.city} error={err.city} onChange={(e) => setF({ ...f, city: e.target.value })} />
-          <Input label="Tahun berdiri" inputMode="numeric" value={f.founded} error={err.founded} onChange={(e) => setF({ ...f, founded: e.target.value })} />
-        </Card>
-      )}
+      {tab === "profil" && (edit ? <ClubProfileForm club={club} f={f} setF={setF} err={err} /> : <ClubProfileView club={club} />)}
       {tab === "lokasi" && <div className="max-w-[720px]"><LocationsCard v={v} /></div>}
       {tab === "rekening" && (
         <div className="grid grid-cols-2 items-start gap-6">
@@ -115,17 +113,21 @@ export default function PengaturanPage() {
               </>
             )}
           </Card>
-          <div className="flex flex-col gap-5">
-            <LocationsCard v={v} />
-            <Card className="flex flex-col gap-4">
-              <h2 className="t-h3">Profil klub</h2>
-              <div className="flex items-center gap-3.5"><Avatar initials={inisial(club.name)} size={56} /><span className="min-w-0 flex-1"><span className="t-h3 block">{club.name}</span><span className="t-caption text-ink-2">{club.sport} · {club.city} · berdiri {club.founded}</span></span><Button variant="secondary" onClick={() => setTab("profil")}>Edit profil</Button></div>
-            </Card>
-          </div>
+          <LocationsCard v={v} />
         </div>
       )}
       {bank && <BankDialog v={v} onClose={() => setBank(false)} />}
       <LeaveGuard dirty={dirty} />
     </>
   );
+}
+
+function WithTab() {
+  const tab = useSearchParams().get("tab");
+  const initial: Tab = tab === "rekening" || tab === "lokasi" ? tab : "profil";
+  return <PengaturanPage key={initial} initial={initial} />;
+}
+
+export default function Page() {
+  return <Suspense><WithTab /></Suspense>;
 }

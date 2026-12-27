@@ -24,16 +24,20 @@ export function DemoPanel({ open, onOpenChange }: { open: boolean; onOpenChange:
 
   const changeOffline = async (on: boolean) => {
     s.setOfflineMode(on);
-    if (on || !useDemo.getState().pendingSync.length) return;
+    const { pendingSync, pendingScores } = useDemo.getState();
+    if (on || pendingSync.length + pendingScores.length === 0) return;
     await serverDelay();
-    const n = syncPending();
-    if (n) toast("Absensi terkirim");
+    if (syncPending()) toast("Absensi terkirim");
+    if (pendingScores.length) {
+      useDemo.setState({ pendingScores: [] });
+      toast("Penilaian terkirim");
+    }
   };
 
   return (
     <Dialog fullWindow open={open} onOpenChange={onOpenChange} title="Panel demo" desc="Pengaturan khusus presentasi, tidak ada di produk asli.">
       <div className="flex flex-col gap-4">
-        <Toggle label="Mode offline" desc="Absensi pelatih masuk antrean sampai sinyal kembali." checked={s.offlineMode} onChange={changeOffline} />
+        <Toggle label="Mode offline" desc="Absensi dan penilaian pelatih masuk antrean sampai sinyal kembali." checked={s.offlineMode} onChange={changeOffline} />
         <Toggle label="Tampilkan state kosong" desc="Tampilan klub baru di hari pertama. Data tidak terhapus." checked={s.emptyStateDemo} onChange={s.setEmptyStateDemo} />
         <Toggle label="Mulai dari login" desc="Orang tua masuk lewat layar OTP dulu." checked={s.startFromLogin} onChange={s.setStartFromLogin} />
         <Toggle label="Simulasikan gagal memuat" desc="Halaman menampilkan pesan gagal dan tombol Muat ulang." checked={s.failDemo} onChange={s.setFailDemo} />

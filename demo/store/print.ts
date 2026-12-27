@@ -4,6 +4,8 @@ import type { Cell } from "@/lib/csv";
 export interface PrintSheet {
   title: string;
   sub: string;
+  /** Ringkasan di atas tabel. */
+  summary?: [string, string][];
   headers: string[];
   rows: Cell[][];
 }

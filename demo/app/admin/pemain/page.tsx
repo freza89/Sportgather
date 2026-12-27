@@ -24,8 +24,9 @@ type SortKey = "name" | "age" | "team";
 function PemainPage() {
   const v = useView();
   const router = useRouter();
-  const [ku, setKu] = useState<string | null>(useSearchParams().get("ku"));
-  const [incomplete, setIncomplete] = useState(false);
+  const params = useSearchParams();
+  const [ku, setKu] = useState<string | null>(params.get("ku"));
+  const [incomplete, setIncomplete] = useState(params.has("dokumen"));
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 } | null>(null);
   const [page, setPage] = useState(0);

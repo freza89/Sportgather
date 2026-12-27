@@ -12,7 +12,7 @@ import { downloadCsv, type Cell } from "@/lib/csv";
 import { ledger } from "@/lib/finance";
 import { periode, persen, rentang, tanggalSaja, usia } from "@/lib/format";
 import { ageAt, kuLabel } from "@/lib/ku";
-import { averageScore } from "@/lib/rapor";
+import { averageScore, nilai } from "@/lib/rapor";
 import { useServerAction } from "@/lib/use-server-action";
 import { invoiceLabel } from "@/store/actions/money";
 import { printSheet } from "@/store/print";
@@ -28,7 +28,7 @@ const REPORTS: Report[] = [
   { id: "kehadiran", title: "Rekap kehadiran", desc: "Per pemain dan tim, 30 hari terakhir", icon: ClipboardCheck, build: (v, ps) => [["Nama", "Tim", "Kehadiran 30 hari"], ps.filter((p) => p.teamId).map((p) => [p.name, v.team(p.teamId)?.name, p.attendance30d === null ? "Belum ada" : persen(p.attendance30d)])] },
   { id: "iuran", title: "Rekap iuran", desc: "Tagihan, terbayar, terlambat, tunai vs transfer", icon: Wallet, build: (v, ps, f) => { const ids = new Set(ps.map((p) => p.id)); return [["Nama", "Tagihan", "Nominal", "Jatuh tempo", "Status", "Metode"], v.invoices.filter((i) => ids.has(i.playerId) && i.due >= f.from && i.due <= f.to).map((i) => [v.player(i.playerId)?.name, invoiceLabel(i), i.amount, tanggalSaja(i.due), invoiceBadge(i, v.today)[1], i.method ?? ""])]; } },
   { id: "buku-kas", title: "Buku kas", desc: "Uang masuk dan keluar klub", icon: ArrowLeftRight, owner: true, build: (v, _, f) => [["Tanggal", "Keterangan", "Kategori", "Metode", "Masuk", "Keluar"], ledger(v).filter((r) => r.date >= f.from && r.date <= f.to).map((r) => [tanggalSaja(r.date), r.desc, r.category, r.method, r.type === "in" ? r.amount : "", r.type === "out" ? r.amount : ""])] },
-  { id: "rapor", title: "Rapor perkembangan", desc: "Penilaian skill per pemain, semua periode", icon: Star, build: (v, ps) => { const ids = new Set(ps.map((p) => p.id)); return [["Nama", "Periode", ...v.skillAspects, "Rata-rata"], v.assessments.filter((a) => ids.has(a.playerId)).map((a) => [v.player(a.playerId)?.name, periode(a.period), ...v.skillAspects.map((s) => a.scores[s] ?? ""), averageScore(a)])]; } },
+  { id: "rapor", title: "Rapor perkembangan", desc: "Rekap bulanan penilaian skill per pemain", icon: Star, build: (v, ps) => { const ids = new Set(ps.map((p) => p.id)); return [["Nama", "Periode", ...v.skillAspects, "Rata-rata"], v.assessments.filter((a) => ids.has(a.playerId)).map((a) => [v.player(a.playerId)?.name, periode(a.period), ...v.skillAspects.map((s) => a.scores[s] === undefined ? "" : nilai(a.scores[s])), averageScore(a)])]; } },
   { id: "audit-log", title: "Audit log", desc: "Akses dokumen & perubahan sensitif", icon: FileText, owner: true, build: (v) => [["Waktu", "Pelaku", "Aksi", "Objek"], v.auditLog.map((a) => [a.at.replace("T", " "), a.actor, a.action, a.target])] },
 ];
 

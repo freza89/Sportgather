@@ -13,8 +13,37 @@ export interface Location {
   id: string;
   name: string;
   address: string;
+  /** Selalu sama dengan jumlah fasilitas berjenis court. */
   courts: number;
+  facilities: Facility[];
   inactive?: boolean;
+}
+export interface Facility {
+  id: string;
+  name: string;
+  kind: "court" | "support";
+  status: "ready" | "repair";
+  note?: string;
+  since?: string;
+}
+export interface Loan {
+  id: string;
+  staffId: string;
+  qty: number;
+  date: string;
+}
+export interface InventoryItem {
+  id: string;
+  name: string;
+  category: string;
+  /** Kosong: disimpan di tempat lain. */
+  locationId?: string;
+  /** Kondisi baik, termasuk yang sedang dipinjam. */
+  good: number;
+  damaged: number;
+  /** Di bawah ini ditandai menipis. */
+  min: number;
+  loans: Loan[];
 }
 export interface BankAccount {
   bank: string;
@@ -31,10 +60,33 @@ export interface Club {
   sport: string;
   city: string;
   founded: number;
+  /** Logo kecil (data URL), hanya di browser ini. */
+  logo?: string;
+  about?: string;
+  address?: string;
+  phone?: string;
+  email?: string;
+  instagram?: string;
+  website?: string;
+  hours?: string;
   plan: { name: string; price: number; maxAthletes: number; maxCoaches: number; renewsAt: string };
   bankAccount: BankAccount;
   locations: Location[];
   season: { id: string; name: string; start: string; end: string };
+}
+/** Semua opsional: staf baru diundang hanya dengan nama dan nomor. */
+export interface StaffProfile {
+  dob?: string;
+  address?: string;
+  email?: string;
+  joinedAt?: string;
+  emergencyName?: string;
+  emergencyPhone?: string;
+  specialty?: string;
+  license?: string;
+  licenseUntil?: string;
+  /** Nama berkas saja; isinya tidak disimpan di demo. */
+  licenseFile?: string;
 }
 export interface Staff {
   id: string;
@@ -43,6 +95,9 @@ export interface Staff {
   role: "owner" | "admin" | "coach";
   phone: string;
   status: "active" | "invited" | "expired" | "inactive";
+  /** Foto kecil (data URL), hanya di browser ini. */
+  photo?: string;
+  profile?: StaffProfile;
 }
 export interface Team {
   id: string;
@@ -185,6 +240,10 @@ export interface Transaction {
   desc: string;
   amount: number;
   method: string;
+  /** Nama berkas nota/bukti saja; isinya tidak disimpan di demo. */
+  proof?: string;
+  /** ID staf yang mencatat; kosong berarti owner. */
+  by?: string;
 }
 export interface Approval {
   id: string;
@@ -209,6 +268,19 @@ export interface Assessment {
   scores: Record<string, number>;
   prev: Record<string, number>;
   note: string;
+  /** Jumlah sesi di balik rekap; kosong untuk rapor lama yang dinilai sekali sebulan. */
+  sessions?: number;
+}
+/** Nilai satu pemain di satu sesi latihan. Bahan rekap bulanan. */
+export interface SessionScore {
+  sessionId: string;
+  teamId: string;
+  date: string;
+  playerId: string;
+  coachId: string;
+  scores: Record<string, number>;
+  /** Hanya untuk pelatih. */
+  note?: string;
 }
 export interface Announcement {
   id: string;
@@ -260,12 +332,14 @@ export interface SeedData {
   invoices: Invoice[];
   paymentHistory: Payment[];
   transactions: Transaction[];
+  inventory: InventoryItem[];
   /** Uang klub sebelum catatan pertama di buku kas. */
   openingBalance: { date: string; amount: number };
   approvals: Approval[];
   importPreview: ImportPreview;
   skillAspects: string[];
   assessments: Assessment[];
+  sessionScores: SessionScore[];
   announcements: Announcement[];
   demoUsers: {
     owner: string;

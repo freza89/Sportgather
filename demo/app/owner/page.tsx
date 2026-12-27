@@ -2,6 +2,8 @@
 import { CheckCircle2, CheckSquare, Circle, CreditCard, Receipt, Wallet, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { OwnerFinance } from "@/components/features/owner-finance";
+import { ActivityCard, PlayersCard, TeamPerformance } from "@/components/features/owner-overview";
 import { PageHeader } from "@/components/shell/desktop-shell";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Avatar, Badge, Card, EmptyState, StatCard, type BadgeTone } from "@/components/ui/display";
@@ -10,6 +12,7 @@ import { Table } from "@/components/ui/table";
 import { sessionBadge } from "@/lib/badges";
 import { KU_LIST } from "@/lib/constants";
 import { downloadCsv } from "@/lib/csv";
+import { balance, ledger, monthFlow } from "@/lib/finance";
 import { namaDepan, periode, persen, rupiah, rupiahRingkas, tanggalSaja } from "@/lib/format";
 import { attendanceRate, duesSummary } from "@/lib/stats";
 import { toast } from "@/store/toast";
@@ -32,8 +35,8 @@ function attention(v: View, overdue: { count: number; amount: number }) {
 
 const SETUP = [
   { label: "Lengkapi profil klub", href: "/owner/pengaturan", done: true },
-  { label: "Tambah lokasi latihan", href: "/owner/pengaturan" },
-  { label: "Isi rekening penerimaan", href: "/owner/pengaturan" },
+  { label: "Tambah lokasi latihan", href: "/owner/pengaturan/?tab=lokasi" },
+  { label: "Isi rekening penerimaan", href: "/owner/pengaturan/?tab=rekening" },
   { label: "Undang admin dan impor pemain", href: "/owner/staf" },
 ];
 
@@ -53,9 +56,12 @@ export default function DashboardPage() {
   const month = periode(v.period);
 
   const download = () => {
+    const book = ledger(v);
+    const flow = monthFlow(book, v.period);
     downloadCsv(`ringkasan-${v.period}.csv`, ["Indikator", "Nilai"], [
       ["Pemain aktif", v.active.length], ["Kehadiran 30 hari", persen(att)], ["Iuran terbayar", rupiah(dues.paid.amount)],
-      ["Total iuran", rupiah(dues.total)], ["Tagihan terlambat", dues.overdue.count], ...bars.map((b) => [`Pemain ${b.label}`, b.value]),
+      ["Total iuran", rupiah(dues.total)], ["Tagihan terlambat", dues.overdue.count],
+      ["Uang masuk", rupiah(flow.in)], ["Uang keluar", rupiah(flow.out)], ["Saldo klub", rupiah(balance(v, book))], ...bars.map((b) => [`Pemain ${b.label}`, b.value]),
     ]);
     toast("Laporan ringkasan diunduh");
   };
@@ -111,6 +117,8 @@ export default function DashboardPage() {
         </Card>
       </div>
 
+      <OwnerFinance v={v} />
+
       <h2 className="t-h2">Sesi hari ini</h2>
       <Table
         caption="Sesi hari ini"
@@ -126,6 +134,13 @@ export default function DashboardPage() {
           { key: "a", header: "Absensi", cell: (x) => { const b = sessionBadge(x, v.attendance.filter((a) => a.sessionId === x.id && a.status === "H").length, false); return <Badge tone={b[0]}>{b[1]}</Badge>; } },
         ]}
       />
+
+      {!isNew && (
+        <div className="grid grid-cols-[3fr_2fr] items-start gap-5">
+          <TeamPerformance v={v} />
+          <div className="flex min-w-0 flex-col gap-5"><PlayersCard v={v} /><ActivityCard v={v} /></div>
+        </div>
+      )}
     </>
   );
 }

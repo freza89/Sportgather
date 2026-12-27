@@ -2,10 +2,10 @@
 import { LogOut } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
+import { ClubLogo } from "@/components/features/club-logo";
 import { Avatar, Logo, Note, Skeleton } from "@/components/ui/display";
 import { cn } from "@/lib/cn";
-import { inisial } from "@/lib/format";
 import { NAV, ROLE_META, cleanPath, isActive } from "@/lib/nav";
 import { useDemo } from "@/store";
 import { GlobalSearch } from "./global-search";
@@ -38,34 +38,37 @@ export function DesktopShell({ area, children }: { area: "owner" | "admin"; chil
                 <Logo variant="dark" />
               </Link>
               <div className="flex items-center gap-2.5 rounded-control bg-navy-700 px-3 py-2.5">
-                <Avatar initials={inisial(club.name)} />
+                <ClubLogo club={club} />
                 <div className="min-w-0">
                   <p className="t-caption-bold truncate text-ink-inv">{club.name}</p>
                   <p className="t-caption text-navy-muted">{ROLE_META[role].label} · {club.season.name}</p>
                 </div>
               </div>
             </div>
-            <nav aria-label="Menu utama" className="flex flex-1 flex-col gap-1.5">
+            <nav aria-label="Menu utama" className="flex flex-1 flex-col gap-0.5">
               {NAV[role].map((n) => {
                 const active = isActive(n, path);
                 return (
+                  <Fragment key={n.href}>
+                  {n.group && <p className="t-caption-bold mt-2.5 mb-0.5 px-3 text-navy-muted uppercase">{n.group}</p>}
                   <Link
-                    key={n.href}
                     href={n.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "t-medium flex h-10 items-center gap-3 rounded-control px-3",
+                      NAV[role].length > 9 && "[@media(max-height:820px)]:h-8", // menu panjang: tetap muat tanpa scroll di laptop
                       active ? "bg-brand text-ink-inv" : "text-navy-muted hover:bg-navy-700 hover:text-ink-inv",
                     )}
                   >
                     <n.icon size={20} strokeWidth={1.75} aria-hidden />
                     {n.label}
                   </Link>
+                  </Fragment>
                 );
               })}
             </nav>
             <div className="flex items-center gap-2.5 pl-2">
-              <Avatar initials={user.initials} size={36} />
+              <Avatar initials={user.initials} photo={user.photo} size={36} />
               <div className="min-w-0 flex-1">
                 <p className="t-caption-bold truncate text-ink-inv">{user.name}</p>
                 <p className="t-caption text-navy-muted">{ROLE_META[role].label}</p>
@@ -80,7 +83,7 @@ export function DesktopShell({ area, children }: { area: "owner" | "admin"; chil
               <GlobalSearch />
               <div className="flex items-center gap-4">
                 <NotificationBell role={role} />
-                <Avatar initials={user.initials} size={36} />
+                <Avatar initials={user.initials} photo={user.photo} size={36} />
               </div>
             </header>
             <main className="flex flex-1 flex-col gap-6 px-8 pt-7 pb-24">

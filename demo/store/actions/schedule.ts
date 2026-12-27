@@ -26,6 +26,8 @@ export function saveAttendance(sessionId: string, marks: Marks) {
       ...Object.entries(marks).map(([playerId, status]) => ({ sessionId, playerId, status, syncedAt: null })),
     ],
     pendingSync: [...s.pendingSync.filter((id) => id !== sessionId), sessionId],
+    // Pemain yang ternyata tidak hadir tidak boleh punya nilai di sesi itu.
+    sessionScores: s.sessionScores.filter((r) => r.sessionId !== sessionId || marks[r.playerId] === "H"),
   }));
   if (!offline) syncPending();
   return offline;

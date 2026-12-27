@@ -82,9 +82,9 @@ home→`Home`, calendar→`Calendar`, wallet→`Wallet`, users→`Users`, bell�
 Ukuran 18–22, stroke 1.75.
 
 ## Navigasi per peran
-- **Owner (sidebar)**: Dashboard, Keuangan, Persetujuan, Staf & Peran, Pengaturan Klub, Langganan.
-- **Admin (sidebar)**: Pemain, Verifikasi, Tim & KU, Jadwal, Iuran & Tagihan, Pengumuman, Laporan, Musim & Kompetisi.
-- **Pelatih (bottom nav)**: Beranda, Absensi, Tim, Penilaian, Pesan.
+- **Owner (sidebar)**: Dashboard; Operasional: Pemain, Tim & KU, Jadwal (halaman yang sama dengan Admin), Staf & Peran; Pantau: Keuangan, Persetujuan; Kelola klub: Pengaturan Klub, Langganan.
+- **Admin (sidebar)**: Dashboard; Akademi: Pemain, Verifikasi, Tim & KU, Jadwal; Keuangan: Iuran & Tagihan, Kas Klub, Laporan; Klub: Pengumuman, Musim & Kompetisi, Fasilitas & Inventaris (juga di Operasional owner). Lebih dari 9 menu: tinggi baris 32 px bila layar pendek.
+- **Pelatih (bottom nav)**: Beranda, Jadwal, Tim, Penilaian, Profil (Absensi dibuka dari Beranda/Jadwal, Pesan dari Beranda/Profil).
 - **Orang tua (bottom nav)**: Beranda, Anak, Jadwal, Bayar, Profil.
 - Sidebar: logo (dark) → club switcher (avatar BB, "Belajar Basket Akademi", "Owner · Musim 2027") → nav → profil + logout di bawah.
 - Topbar desktop: kotak cari 380 px (placeholder "Cari pemain, tim, atau tagihan…"), lonceng, avatar.

@@ -15,6 +15,8 @@ interface RuntimeData {
   attendance: Attendance[];
   /** ID sesi yang absensinya tersimpan di perangkat dan belum terkirim. */
   pendingSync: string[];
+  /** Sama, untuk penilaian sesi. */
+  pendingScores: string[];
   waInbox: WaMessage[];
   auditLog: AuditEntry[];
   offlineMode: boolean;
@@ -58,6 +60,7 @@ function initialData(): SeedData & RuntimeData {
     kuRule: seed._meta.kuRule,
     attendance: [],
     pendingSync: [],
+    pendingScores: [],
     waInbox: [],
     auditLog: [],
     offlineMode: false,
@@ -113,13 +116,20 @@ export const useDemo = create<DemoState>()(
     }),
     {
       name: STORAGE_KEY,
-      version: 10,
+      version: 15,
       storage: createJSONStorage(() => localStorage),
       skipHydration: true, // dimuat oleh StoreHydrator setelah mount agar HTML statis cocok
       migrate: () => initialData() as DemoState, // bentuk data berubah: mulai dari seed
     },
   ),
 );
+
+/** Staf yang sedang memakai portal. */
+export function actor() {
+  const s = useDemo.getState();
+  const id = s.role === "admin" ? s.demoUsers.admin : s.role === "coach" ? s.demoUsers.coach : s.demoUsers.owner;
+  return { id, name: s.staff.find((u) => u.id === id)?.name ?? "Owner" };
+}
 
 export function useHydrated() {
   return useSyncExternalStore(

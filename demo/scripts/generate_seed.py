@@ -28,6 +28,9 @@ POS = ["Point Guard", "Shooting Guard", "Small Forward", "Power Forward", "Cente
 
 club = {
     "id": "club_bba", "name": "Belajar Basket Akademi", "sport": "Basket", "city": "Bandung", "founded": 2019,
+    # Kontak contoh. Logo sengaja kosong agar unggahnya bisa ditunjukkan.
+    "about": "Akademi basket untuk usia 7–16 tahun, dari mini basket sampai tim kompetisi.", "address": "GOR Pajajaran, Jl. Pajajaran, Bandung",
+    "phone": "0812-0000-2000", "email": "halo@example.com", "instagram": "@belajarbasket.contoh", "website": "belajarbasket.example", "hours": "Sen–Sab, 09.00–20.00",
     "plan": {"name": "Pro", "price": 699000, "maxAthletes": 150, "maxCoaches": 10, "renewsAt": "2028-01-01"},
     "bankAccount": {"bank": "BCA", "number": "0000004821", "last4": "4821", "holder": "Belajar Basket Akademi", "status": "verified"},
     "locations": [
@@ -45,6 +48,18 @@ staff = [
     {"id": "u_sari", "name": "Coach Sari", "initials": "CS", "role": "coach", "phone": "0813-7777-8888", "status": "active"},
     {"id": "u_rudi", "name": "Coach Rudi", "initials": "CR", "role": "coach", "phone": "0856-9999-0000", "status": "invited"},
 ]
+# Profil contoh. Rudi baru diundang, jadi profilnya sengaja kosong.
+STAFF_PROFILE = {
+    "u_owner": ("1984-05-12", "Jl. Dago, Bandung", "rizky@example.com", "2019-01-10", "Maya Ramadhan", "0812-0000-1001"),
+    "u_admin": ("1992-08-23", "Jl. Buah Batu, Bandung", "dewi@example.com", "2021-03-01", "Agus Lestari", "0812-0000-1002"),
+    "u_andi": ("1988-11-03", "Jl. Cihampelas, Bandung", "andi@example.com", "2020-02-15", "Rina Andi", "0812-0000-1003", "Teknik dasar & fast break", "Lisensi B (contoh)", "2028-12-31", "lisensi-coach-andi.pdf"),
+    "u_bima": ("1990-02-17", "Jl. Setiabudi, Bandung", "bima@example.com", "2021-07-01", "Tari Bima", "0812-0000-1004", "Fisik & defense", "Lisensi C (contoh)", "2027-11-15", "lisensi-coach-bima.pdf"),
+    "u_sari": ("1995-06-30", "Jl. Antapani, Bandung", "sari@example.com", "2023-01-09", "Budi Sari", "0812-0000-1005", "Mini basket usia dini", "Lisensi C (contoh)", "2029-03-31", "lisensi-coach-sari.pdf"),
+}
+PROFILE_KEYS = ["dob", "address", "email", "joinedAt", "emergencyName", "emergencyPhone", "specialty", "license", "licenseUntil", "licenseFile"]
+for u in staff:
+    if u["id"] in STAFF_PROFILE:
+        u["profile"] = dict(zip(PROFILE_KEYS, STAFF_PROFILE[u["id"]]))
 
 teams = [
     {"id": "t_ku8", "name": "KU8 Mini Basket", "ku": 8, "level": "Fun", "coachId": "u_sari", "quota": 20, "fee": "fee_reg", "slots": ["Rab 15.30", "Min 08.00"], "locationId": "loc_paj"},
@@ -334,6 +349,47 @@ assessments = [
      "note": "Semangat dan disiplin sangat baik. Perlu lebih berani berebut rebound."},
 ]
 
+# Nilai per sesi September untuk dua tim Coach Andi: semua aspek dinilai, hanya pemain yang hadir
+# (riwayat hadirnya mengikuti lib/history.ts). Generator acak terpisah supaya data lain tidak bergeser.
+HARI_ID = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"]
+TODAY_D = date.fromisoformat(TODAY)
+
+def tidak_hadir(p, team):
+    days = {s.split(" ")[0] for s in team["slots"]}
+    dates = [d for d in (TODAY_D + timedelta(days=i - 30) for i in range(30)) if HARI_ID[d.weekday()] in days]
+    n = int((1 - p["attendance30d"]) * len(dates) + 0.5)
+    code = sum(ord(c) for c in p["id"])
+    return {dates[(code + i * 3) % len(dates)] for i in range(n)}
+
+srng = random.Random(15)
+NILAI_AHMAD = {"Dribbling": 4, "Shooting": 4, "Passing": 3, "Defense": 4, "Rebound": 3, "Sikap & disiplin": 5}
+session_scores = []
+for team in [t for t in teams if t["coachId"] == "u_andi"]:
+    days = {s.split(" ")[0] for s in team["slots"]}
+    dates = [d for d in (date(2027, 9, 1) + timedelta(days=i) for i in range(30)) if HARI_ID[d.weekday()] in days]
+    for p in players:
+        if p["teamId"] != team["id"] or p["status"] != "active" or p["joinedAt"] > "2027-09-01":
+            continue
+        base = NILAI_AHMAD if p is players[0] else {a: srng.choice([2, 3, 3, 4, 4]) for a in skill_aspects}
+        absent = tidak_hadir(p, team)
+        for d in dates:
+            if d in absent:
+                continue
+            shift = {a: srng.choice([-1, 0, 0, 0, 1]) for a in skill_aspects}
+            session_scores.append({"sessionId": f"h-{team['id']}-{d}", "teamId": team["id"], "date": d.isoformat(), "playerId": p["id"], "coachId": "u_andi",
+                                   "scores": {a: max(1, min(5, base[a] + shift[a])) for a in skill_aspects}})
+
+# Rapor September Ahmad adalah rekap dari sesi di atas
+mine = [r for r in session_scores if r["playerId"] == players[0]["id"]]
+mine[0]["note"] = "Layup kanan sudah rapi, tangan kiri masih ragu."
+rapor = assessments[0]
+rapor["scores"] = {}
+for a in skill_aspects:
+    xs = [r["scores"][a] for r in mine if a in r["scores"]]
+    rapor["scores"][a] = int(sum(xs) / len(xs) * 10 + 0.5) / 10
+rapor["sessions"] = len(mine)
+print("Ahmad Sep:", rapor["scores"], "rata-rata", round(sum(rapor["scores"].values()) / 6, 2), "|", len(session_scores), "nilai sesi")
+
 announcements = [
     {"id": "an1", "title": "Jadwal uji tanding KU12", "teamIds": ["t_ku12e", "t_ku12d"], "body": "Uji tanding vs Sky Academy, Sabtu 9 Okt pukul 08.00 di GOR Pajajaran. Kumpul 07.30.", "audience": "Tim KU12", "date": "2027-10-03", "read": 28, "total": 31, "by": "Coach Andi"},
     {"id": "an2", "title": "Pembayaran iuran Oktober", "teamIds": None, "body": "Iuran Oktober sudah terbit. Transfer ke rekening klub, lalu kirim buktinya di aplikasi paling lambat 10 Okt.", "audience": "Semua", "date": "2027-10-01", "read": 131, "total": 142, "by": "Admin"},
@@ -371,6 +427,40 @@ for m in range(5, 11):
     for day, kind, category, desc, amount in LAIN[m]:
         trx(f"{ym}-{day}", kind, category, desc, amount)
 
+# Setiap catatan punya bukti; satu sengaja kosong sebagai contoh "Lengkapi"
+for t in transactions:
+    if t["desc"] != "Konsumsi uji tanding vs Sky Academy":
+        t["proof"] = f"{'rekap-iuran' if t['category'] == 'Iuran' else 'bukti-terima' if t['type'] == 'in' else 'nota'}-{t['id']}.pdf"
+
+# Pembelian dan biaya operasional dicatat admin; sisanya owner
+for t in transactions:
+    if t["type"] == "out" and t["category"] in ("Perlengkapan", "Operasional", "Kompetisi"):
+        t["by"] = "u_admin"
+
+def fasilitas(fid, name, kind="court", **extra):
+    return {"id": fid, "name": name, "kind": kind, "status": "repair" if extra else "ready", **extra}
+FASILITAS = {
+    "loc_paj": [fasilitas("f1", "Lapangan 1"), fasilitas("f2", "Lapangan 2", note="Jaring ring sobek", since="2027-10-03"),
+                fasilitas("f3", "Ruang ganti", "support"), fasilitas("f4", "Gudang alat", "support")],
+    "loc_sap": [fasilitas("f5", "Lapangan 1"), fasilitas("f6", "Papan skor", "support")],
+}
+for l in club["locations"]:
+    l["facilities"] = FASILITAS[l["id"]]
+    assert l["courts"] == sum(1 for f in l["facilities"] if f["kind"] == "court")
+
+def barang(n, name, category, loc, good, damaged, minimum, *loans):
+    return {"id": f"inv_i{n}", "name": name, "category": category, "locationId": loc, "good": good, "damaged": damaged, "min": minimum,
+            "loans": [{"id": f"ln{n}{i}", "staffId": s, "qty": q, "date": d} for i, (s, q, d) in enumerate(loans)]}
+inventory = [
+    barang(1, "Bola basket ukuran 7", "Bola", "loc_paj", 24, 3, 20, ("u_andi", 8, "2027-10-05")),
+    barang(2, "Bola basket ukuran 5", "Bola", "loc_paj", 14, 1, 16, ("u_sari", 6, "2027-10-04")),
+    barang(3, "Rompi latihan", "Jersey & rompi", "loc_paj", 40, 0, 30),
+    barang(4, "Cone latihan", "Alat latihan", "loc_sap", 36, 4, 30, ("u_bima", 12, "2027-10-02")),
+    barang(5, "Tangga kelincahan", "Alat latihan", "loc_sap", 4, 0, 3),
+    barang(6, "Kotak P3K", "Kesehatan", "loc_paj", 1, 0, 2),
+    barang(7, "Papan taktik", "Perlengkapan tanding", "loc_paj", 5, 0, 4),
+]
+
 import_preview = {
     "file": "data_pemain_BBA_2027.xlsx", "rows": 148, "columnsMatched": 9,
     "ready": 139, "fix": 6, "duplicate": 3,
@@ -388,7 +478,7 @@ seed = {
     "club": club, "staff": staff, "teams": teams, "players": players, "guardians": guardians,
     "registrations": registrations, "competitions": competitions, "sessions": sessions, "rsvp": rsvp,
     "feePackages": fee_packages, "discounts": discounts, "invoices": invoices, "paymentHistory": history,
-    "transactions": transactions, "openingBalance": {"date": "2027-05-01", "amount": 12500000}, "approvals": approvals, "skillAspects": skill_aspects, "assessments": assessments,
+    "transactions": transactions, "inventory": inventory, "openingBalance": {"date": "2027-05-01", "amount": 12500000}, "approvals": approvals, "skillAspects": skill_aspects, "assessments": assessments, "sessionScores": session_scores,
     "announcements": announcements, "importPreview": import_preview,
     "demoUsers": {
         "owner": "u_owner", "admin": "u_admin", "coach": "u_andi",

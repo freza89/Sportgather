@@ -67,7 +67,7 @@ function AmountDialog({ inv, onClose }: { inv: Invoice; onClose: () => void }) {
 function TagihanPage() {
   const v = useView();
   const param = useSearchParams().get("status");
-  const [tab, setTab] = useState<Invoice["status"] | "proof" | null>(param === "overdue" || param === "proof" ? param : null);
+  const [tab, setTab] = useState<Invoice["status"] | "proof" | null>(param === "overdue" || param === "proof" || param === "pending" || param === "paid" ? param : null);
   const [page, setPage] = useState(0);
   const [cash, setCash] = useState<{ id?: string } | null>(null);
   const [check, setCheck] = useState<Invoice | null>(null);

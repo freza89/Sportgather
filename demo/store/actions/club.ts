@@ -1,7 +1,7 @@
 import { PLANS } from "@/lib/constants";
 import { inisial, samarkanRekening, sapaan } from "@/lib/format";
-import { useDemo } from "../index";
-import type { Approval, Competition, KuRule, Role, Staff } from "../types";
+import { actor, useDemo } from "../index";
+import type { Approval, Club, Competition, KuRule, Role, Staff } from "../types";
 import { buildView } from "../view";
 
 const view = () => buildView(useDemo.getState());
@@ -71,10 +71,10 @@ export function requestBankChange(to: { bank: string; number: string; holder: st
   });
 }
 
-export const updateClub = (change: { name: string; city: string; founded: number }) => useDemo.setState((s) => ({ club: { ...s.club, ...change } }));
+export const updateClub = (change: Partial<Omit<Club, "id" | "plan" | "bankAccount" | "locations" | "season">>) => useDemo.setState((s) => ({ club: { ...s.club, ...change } }));
 
 export const addLocation = (l: { name: string; address: string; courts: number }) =>
-  useDemo.setState((s) => ({ club: { ...s.club, locations: [...s.club.locations, { ...l, id: `loc_${crypto.randomUUID().slice(0, 8)}` }] } }));
+  useDemo.setState((s) => ({ club: { ...s.club, locations: [...s.club.locations, { ...l, id: `loc_${crypto.randomUUID().slice(0, 8)}`, facilities: Array.from({ length: l.courts }, (_, i) => ({ id: `f_${crypto.randomUUID().slice(0, 8)}`, name: `Lapangan ${i + 1}`, kind: "court" as const, status: "ready" as const })) }] } }));
 export const toggleLocation = (id: string) =>
   useDemo.setState((s) => ({ club: { ...s.club, locations: s.club.locations.map((l) => (l.id === id ? { ...l, inactive: !l.inactive } : l)) } }));
 export const removeLocation = (id: string) =>
@@ -100,6 +100,13 @@ export function resendInvite(id: string) {
 }
 export const updateStaff = (id: string, change: Partial<Pick<Staff, "role" | "status">>) =>
   useDemo.setState((s) => ({ staff: s.staff.map((u) => (u.id === id ? { ...u, ...change } : u)) }));
+
+export function saveStaffProfile(id: string, change: Pick<Staff, "name" | "phone" | "profile"> & { photo?: string }) {
+  useDemo.setState((s) => ({ staff: s.staff.map((u) => (u.id === id ? { ...u, ...change, initials: inisial(change.name) } : u)) }));
+  const s = useDemo.getState();
+  s.addAudit({ actor: actor().name, action: "Ubah profil staf", target: change.name });
+  if (s.role === "coach") s.notify("owner", `${change.name} memperbarui profilnya`, `/owner/staf/profil/?id=${id}`);
+}
 
 export function changePlan(name: string) {
   const plan = PLANS.find((p) => p.name === name);
@@ -131,8 +138,8 @@ export const atPlanLimit = () => {
 };
 
 /** Akhir pendaftaran klub (OW-01). Rekening boleh dilewati. */
-export function registerClub(f: { name: string; city: string; locations: { name: string; address: string; courts: number }[]; bank: { bank: string; number: string; holder: string } | null }) {
-  updateClub({ name: f.name, city: f.city, founded: useDemo.getState().club.founded });
+export function registerClub(f: { name: string; city: string; logo?: string; locations: { name: string; address: string; courts: number }[]; bank: { bank: string; number: string; holder: string } | null }) {
+  updateClub({ name: f.name, city: f.city, ...(f.logo && { logo: f.logo }) });
   const known = new Set(useDemo.getState().club.locations.map((l) => l.name));
   f.locations.filter((l) => !known.has(l.name)).forEach(addLocation);
   const { bank } = f;

@@ -1,6 +1,6 @@
 import { APP_NAME } from "@/lib/constants";
 import { bulanPendek, rupiah, sapaan, tanggal } from "@/lib/format";
-import { useDemo } from "../index";
+import { actor, useDemo } from "../index";
 import type { FeePackage, Invoice, Transaction } from "../types";
 import { buildView } from "../view";
 
@@ -117,17 +117,27 @@ export const removePackage = (id: string) => useDemo.setState((s) => ({ feePacka
 export const toggleDiscount = (id: string) =>
   useDemo.setState((s) => ({ discounts: s.discounts.map((d) => (d.id === id ? { ...d, active: !d.active } : d)) }));
 
-/** Tambah atau ubah catatan kas. */
-export function saveTransaction(t: Omit<Transaction, "id"> & { id?: string }) {
+const LEDGER = "/owner/penyaluran/?tab=transaksi";
+
+/** Tambah atau ubah catatan kas. Pencatat pertama tetap tercatat walau diubah orang lain. */
+export function saveTransaction(t: Omit<Transaction, "id" | "by"> & { id?: string }) {
   const s = useDemo.getState();
-  const row: Transaction = { ...t, id: t.id ?? crypto.randomUUID() };
+  const who = actor();
+  const by = t.id ? s.transactions.find((x) => x.id === t.id)?.by : who.id;
+  const row: Transaction = { ...t, id: t.id ?? crypto.randomUUID(), by };
   useDemo.setState({ transactions: t.id ? s.transactions.map((x) => (x.id === t.id ? row : x)) : [row, ...s.transactions] });
-  s.addAudit({ actor: "Rizky Ramadhan", action: `${t.id ? "Ubah" : "Catat"} ${t.type === "in" ? "pemasukan" : "pengeluaran"}`, target: `${t.desc} · ${rupiah(t.amount)}` });
+  const action = `${t.id ? "Ubah" : "Catat"} ${t.type === "in" ? "pemasukan" : "pengeluaran"}`;
+  const target = `${t.desc} · ${rupiah(t.amount)}`;
+  s.addAudit({ actor: who.name, action, target });
+  if (s.role === "admin") s.notify("owner", `${who.name}: ${action.toLowerCase()} ${target}`, `${LEDGER}&bulan=${t.date.slice(0, 7)}`);
 }
 export function removeTransaction(t: Transaction) {
   const s = useDemo.getState();
+  const who = actor();
+  const target = `${t.desc} · ${rupiah(t.amount)}`;
   useDemo.setState({ transactions: s.transactions.filter((x) => x.id !== t.id) });
-  s.addAudit({ actor: "Rizky Ramadhan", action: "Hapus catatan kas", target: `${t.desc} · ${rupiah(t.amount)}` });
+  s.addAudit({ actor: who.name, action: "Hapus catatan kas", target });
+  if (s.role === "admin") s.notify("owner", `${who.name}: hapus catatan kas ${target}`, LEDGER);
 }
 export const restoreTransaction = (t: Transaction) => useDemo.setState((s) => ({ transactions: [t, ...s.transactions] }));
 

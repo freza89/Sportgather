@@ -1,4 +1,3 @@
-import { periode, sapaan } from "@/lib/format";
 import { useDemo } from "../index";
 import type { Guardian } from "../types";
 import { buildView, type View } from "../view";
@@ -47,19 +46,4 @@ export function sendAnnouncement(input: { title: string; body: string; audience:
   }
   if (to.some((g) => g.id === v.demoUsers.parent.guardianId)) v.notify("parent", input.title, "/ortu");
   return to.length;
-}
-
-export function saveAssessment(playerId: string, scores: Record<string, number>, prev: Record<string, number>, note: string) {
-  const v = view();
-  const p = v.player(playerId);
-  if (!p) return;
-  useDemo.setState((s) => ({
-    assessments: [
-      { playerId, period: v.period, coachId: v.demoUsers.coach, shared: true, scores, prev, note },
-      ...s.assessments.filter((a) => !(a.playerId === playerId && a.period === v.period)),
-    ],
-  }));
-  const g = v.guardian(p);
-  if (g) v.pushWa({ to: g.phone, toName: g.name, kind: "info", text: `Halo ${sapaan(g.name)}, rapor ${periode(v.period)} ${p.name} sudah terbit. Lihat di aplikasi: app.sportgather.example/rapor` });
-  if (g?.id === v.demoUsers.parent.guardianId) v.notify("parent", `Rapor ${periode(v.period)} ${p.name} tersedia`, "/ortu/rapor");
 }

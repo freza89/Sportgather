@@ -1,5 +1,5 @@
 import type { BadgeTone } from "@/components/ui/display";
-import type { Approval, Invoice, Player, Rsvp, Session } from "@/store/types";
+import type { Approval, Invoice, Player, Rsvp, Session, Staff } from "@/store/types";
 import { selisihHari } from "./format";
 
 export type BadgeDef = [BadgeTone, string];
@@ -12,6 +12,8 @@ export function invoiceBadge(i: Invoice, today: string): BadgeDef {
   if (i.note?.startsWith("Diskon saudara")) return ["success", "Lunas · diskon saudara"];
   return ["success", i.method === "Tunai" ? "Lunas · tunai" : "Lunas"];
 }
+export const STAFF_ROLE: Record<Staff["role"], BadgeDef> = { owner: ["brand", "Owner"], admin: ["green", "Admin"], coach: ["neutral", "Pelatih"] };
+export const STAFF_STATUS: Record<Staff["status"], BadgeDef> = { active: ["success", "Aktif"], invited: ["warning", "Undangan terkirim"], expired: ["neutral", "Undangan kedaluwarsa"], inactive: ["neutral", "Nonaktif"] };
 export const DOC_BADGE: Record<Player["documents"], BadgeDef> = {
   complete: ["success", "Lengkap"],
   missing_docs: ["warning", "Akta & KK belum"],

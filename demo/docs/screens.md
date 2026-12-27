@@ -10,7 +10,7 @@ Konvensi: ⟶ = navigasi, ⚡ = mengubah store, 💬 = menambah pesan ke Kotak W
 ## 0. Peluncur demo
 **Route** `/`
 - *Isi*: logo, judul "Demo SportGather", subjudul "Sistem manajemen klub basket KU8–KU16". 4 kartu peran (ikon, nama, satu kalimat, tombol "Masuk sebagai …"): Owner klub, Admin, Pelatih, Orang tua. Di bawah: "Reset data demo", "Lihat skenario demo" (menampilkan `docs/demo-script.md` versi ringkas di dialog), dan "Mulai dari pendaftaran klub" ⟶ OW-01.
-- *Interaksi*: pilih peran ⟶ halaman beranda peran (`/owner`, `/admin/pemain`, `/pelatih`, `/ortu`). Orang tua bisa diarahkan via `/ortu/masuk` jika panel demo "Mulai dari login" aktif.
+- *Interaksi*: pilih peran ⟶ halaman beranda peran (`/owner`, `/admin`, `/pelatih`, `/ortu`). Orang tua bisa diarahkan via `/ortu/masuk` jika panel demo "Mulai dari login" aktif.
 
 ---
 
@@ -25,7 +25,8 @@ Konvensi: ⟶ = navigasi, ⚡ = mengubah store, 💬 = menambah pesan ke Kotak W
 
 ### OW-02 · Rekening & lokasi latihan
 **Route** `/owner/pengaturan` · node `5:347`
-- *Isi*: header "Pengaturan klub" + tombol "Simpan perubahan" (nonaktif bila tidak ada perubahan). Tabs: Profil klub / **Rekening penerimaan** / Lokasi latihan. Dua kolom: kiri kartu Rekening (badge Terverifikasi, kotak BCA •••• 4821 a.n. Belajar Basket Akademi, input bank/nomor tersamar/nama, Note warning "Ganti rekening butuh persetujuan owner…", tombol "Ajukan ganti rekening"); kanan kartu Lokasi latihan (GOR Pajajaran 2 lapangan · 5 tim; Lapangan Saparua 1 lapangan · 2 tim; tombol Tambah lokasi) dan kartu Profil klub ringkas.
+- *Isi*: header "Pengaturan klub" + tombol "Simpan perubahan" (nonaktif bila tidak ada perubahan). Tabs: Profil klub / **Rekening penerimaan** / Lokasi latihan. Dua kolom: (tab Rekening) kiri kartu Rekening (badge Terverifikasi, kotak BCA •••• 4821 a.n. Belajar Basket Akademi, input bank/nomor tersamar/nama, Note warning "Ganti rekening butuh persetujuan owner…", tombol "Ajukan ganti rekening"); kanan kartu Lokasi latihan (GOR Pajajaran 2 lapangan · 5 tim; Lapangan Saparua 1 lapangan · 2 tim; tombol Tambah lokasi).
+- *Tab Profil klub* (dilengkapi 27 Des 2026, jadi tab awal): tampilan baca + tombol "Edit profil" ⟶ formulir (Batal / Simpan perubahan): logo (JPG/PNG, dimuat utuh dengan latar putih), deskripsi, alamat, WhatsApp, email, Instagram, website, jam layanan; isian kosong ditandai "Profil klub belum lengkap". Logo tampil di menu samping, pendaftaran anak, laporan/kuitansi PDF, dan Profil orang tua → Tentang klub.
 - *Interaksi demo*: "Ajukan ganti rekening" → dialog form (bank, nomor, nama) → OTP → ⚡ buat approval `bank_change` baru (atau perbarui ap1) dan catatan "menunggu keputusan"; rekening lama tetap dipakai sampai disetujui. Tambah lokasi → dialog → ⚡ lokasi baru.
 - *Aturan UX*: nomor rekening tersamar untuk staf (4 digit terakhir), utuh hanya di layar bayar orang tua; lokasi yang dipakai jadwal tidak bisa dihapus (hanya nonaktif); keluar dengan perubahan belum disimpan → dialog konfirmasi.
 - *State*: kosong (kartu ajakan tambah rekening), memuat (skeleton), gagal ("Nama pemilik tidak cocok").
@@ -33,7 +34,8 @@ Konvensi: ⟶ = navigasi, ⚡ = mengubah store, 💬 = menambah pesan ke Kotak W
 ### OW-03 · Staf & peran
 **Route** `/owner/staf` · node `5:531`
 - *Isi*: header "Staf & peran", sub "6 staf · undangan dikirim lewat WhatsApp", tombol "Undang staf". Tabel (Nama+WA, Peran badge, Tim, Status, ⋯) dan panel kanan 380 px "Hak akses per peran" (Owner/Admin/Pelatih) + Note info dokumen anak & audit log.
-- *Interaksi demo*: Undang staf → dialog (nama, WA, peran, tim jika pelatih) ⏳ ⚡ baris baru status "Undangan terkirim" 💬. Menu ⋯: ubah peran, nonaktifkan, kirim ulang undangan.
+- *Interaksi demo*: Undang staf → dialog (nama, WA, peran, tim jika pelatih) ⏳ ⚡ baris baru status "Undangan terkirim" 💬. Menu ⋯: lihat profil, ubah peran, nonaktifkan, kirim ulang undangan.
+- *Profil staf* (tambahan, belum ada di Figma) `/owner/staf/profil/?id=`: klik nama → data pribadi, kontak & kontak darurat; khusus pelatih juga keahlian, lisensi (unggah foto/PDF maks. 5 MB, lihat, perbarui; peringatan ≤ 60 hari sebelum habis), tim yang dilatih, jadwal mengajar minggu ini. "Edit profil" ⏳ ⚡ tersimpan + audit log. Isian kosong ditandai "Profil belum lengkap". Dikelola Owner; akses Admin **[BELUM FINAL]**.
 - *Aturan UX*: owner terakhir tidak bisa menonaktifkan diri; pelatih wajib pilih tim; undangan berlaku 7 hari.
 - *State*: kosong (hanya owner → ajakan undang), undangan kedaluwarsa (badge abu + Kirim ulang), berhasil (toast "Undangan terkirim ke 08xx").
 
@@ -42,6 +44,7 @@ Konvensi: ⟶ = navigasi, ⚡ = mengubah store, 💬 = menambah pesan ke Kotak W
 - *Isi*: header "Selamat pagi, Rizky", sub "Ringkasan Belajar Basket Akademi · Oktober 2027", tombol "Unduh laporan" & "Lihat keuangan". 4 StatCard: Pemain aktif, Kehadiran 30 hari, Iuran Oktober terbayar (% + Rp terbayar dari total), Tagihan terlambat (jumlah + Rp). Baris 2: kartu grafik batang "Pemain aktif per KU" (KU8–KU16, batang KU terbanyak hijau, lainnya navy-700, badge "Acuan: Liga Pelajar 14 Jun 2027") dan kartu "Perlu persetujuan & perhatian Anda" (4 item: persetujuan, bukti transfer, tagihan terlambat, pemakaian paket). Tabel "Sesi hari ini" (waktu, tim, pelatih, lokasi, RSVP, status absensi).
 - *Interaksi demo*: semua angka dihitung dari store. Klik stat/item ⟶ layar terkait. Status sesi berubah jadi "Selesai · 13 hadir" setelah pelatih menyimpan absensi.
 - *Aturan UX*: urutan "perlu tindakan" = persetujuan → bukti transfer → terlambat → kuota; klik batang KU ⟶ daftar pemain terfilter.
+- *Tambahan* (dari referensi dashboard owner, 27 Des 2026): bagian "Keuangan klub" dengan pemilih bulan (uang masuk, uang keluar, selisih + margin, saldo, grafik 6 bulan, rincian uang masuk per kategori ⟶ transaksi terfilter); "Performa tim" (pemain/kuota, kehadiran, iuran terbayar); "Pemain & pendaftar"; "Aktivitas terbaru". Bulan berjalan belum lengkap, jadi tidak diberi persentase naik/turun. Tidak dipakai dari referensi: cairkan dana (iuran langsung ke rekening klub), olahraga lain, anggaran, marketing, sponsorship, honor & pengajuan pengeluaran **[BELUM FINAL]**.
 - *State*: kosong (klub baru → checklist setup 4 langkah menggantikan grafik), memuat (skeleton per kartu), gagal per kartu ("Muat ulang").
 
 ### OW-05 · Keuangan
@@ -49,6 +52,8 @@ Konvensi: ⟶ = navigasi, ⚡ = mengubah store, 💬 = menambah pesan ke Kotak W
 Figma masih menggambarkan penyaluran Midtrans; sejak 27 Des 2026 iuran masuk langsung ke rekening klub, jadi tab Penyaluran dihapus.
 - *Tab Ringkasan*: saldo klub (saldo awal + masuk - keluar; saldo awal bisa diatur), rekening penerimaan, bukti transfer yang perlu dicek (belum masuk saldo); uang masuk, uang keluar, selisih; grafik 6 bulan (klik bulan ⟶ rincian); rincian per kategori (klik ⟶ transaksi terfilter); 5 transaksi terbaru.
 - *Tab Transaksi*: buku kas per bulan, filter masuk/keluar & kategori, unduh, catat/ubah/hapus (Urungkan 5 detik). Iuran dihitung otomatis dari tagihan lunas, tidak bisa diubah.
+- *Bukti*: wajib diunggah saat mencatat atau mengubah pemasukan/pengeluaran (JPG/PNG/PDF, maks. 5 MB); kolom Bukti: Lihat / Lengkapi. Iuran otomatis buktinya ada di tagihan pemain.
+- *Unduh laporan*: pilih rentang bulan → Excel atau PDF berisi saldo awal, rincian masuk & keluar per kategori, selisih, saldo akhir, dan daftar transaksi.
 - *Kategori dan angka pengeluaran* **[BELUM FINAL]**: daftar kategori di `lib/finance.ts`.
 - *State*: kosong ("Belum ada uang masuk atau keluar").
 
@@ -67,6 +72,12 @@ Figma masih menggambarkan penyaluran Midtrans; sejak 27 Des 2026 iuran masuk lan
 ---
 
 ## ADMIN (desktop)
+
+### AD-00 · Dashboard admin
+**Route** `/admin` · belum ada di Figma (dari referensi dashboard admin, 27 Des 2026)
+- *Isi*: 4 angka (pemain aktif, iuran diterima, tagihan terlambat, jadwal hari ini); "Tugas hari ini" (bukti transfer, pendaftar, dokumen pemain, tagihan terlambat, tagihan jatuh tempo ≤ 7 hari, fasilitas diperbaiki, stok menipis; hanya yang ada isinya) ⟶ halaman terfilter; jadwal hari ini + RSVP + status absensi; pembayaran terbaru; iuran diterima 6 bulan; status iuran (lunas/menunggu/terlambat); pengumuman terbaru.
+- *Tidak dipakai dari referensi*: pencairan dana (iuran langsung ke rekening klub), tunggakan bulan lalu (datanya belum ada).
+- *State*: kosong (ajakan impor pemain), semua tugas selesai ("Semua beres").
 
 ### AD-01 · Impor pemain
 **Route** `/admin/pemain/impor` · node `7:508`
@@ -140,6 +151,19 @@ Figma masih menggambarkan penyaluran Midtrans; sejak 27 Des 2026 iuran masuk lan
 - *Isi*: grid 6 kartu laporan (ikon, judul, deskripsi, tombol Excel & PDF): Daftar pemain per KU, Rekap kehadiran, Rekap iuran, Buku kas (khusus owner), Rapor perkembangan, Audit log. Kartu "Periode & filter" (3 input).
 - *Interaksi demo*: Excel → unduh CSV asli dari data store (nama file sesuai laporan). PDF → toast "Menyiapkan file…" lalu `window.print()` halaman ringkas. Audit log hanya untuk owner (admin melihat badge kunci).
 
+### AD-14 · Kas klub
+**Route** `/admin/kas` · belum ada di Figma (keputusan owner produk, 27 Des 2026: admin boleh mencatat)
+- *Isi*: catatan kas yang dibuat admin per bulan, 3 angka, tabel (bukti Lihat/Lengkapi, Ubah, Hapus + Urungkan). Bukti wajib ⏳ toast.
+- *Efek*: langsung masuk Keuangan owner ("Dicatat Dewi Lestari") + notifikasi owner untuk catat/ubah/hapus.
+- *Batas*: saldo dan buku kas lengkap tetap khusus owner (lihat AD-13). Catatan admin langsung berlaku tanpa persetujuan owner, berapa pun nominalnya (keputusan owner produk, 27 Des 2026).
+- *State*: kosong, bulan tanpa catatan.
+
+### AD-15 · Fasilitas & inventaris
+**Route** `/admin/fasilitas` (`?tab=inventaris`) · belum ada di Figma; owner juga punya menunya
+- *Fasilitas*: kartu per lokasi (lapangan, tim, sesi 7 hari), tambah/hapus fasilitas, tandai diperbaiki (alasan wajib) / siap. Lapangan diperbaiki + ada sesi → peringatan; jadwal tidak diubah otomatis. Lokasi baru ditambah owner di Pengaturan.
+- *Inventaris*: 4 angka, cari/saring, tambah/ubah/hapus barang, ubah stok (masuk, rusak, diperbaiki, hilang, dibuang), pinjamkan ke pelatih, terima kembali (baik/rusak, boleh sebagian). Kategori **[BELUM FINAL]** di `lib/inventory.ts`.
+- *State*: kosong per tab, hasil saring kosong.
+
 ---
 
 ## PELATIH (mobile)
@@ -150,6 +174,7 @@ Shell: status bar, app bar (judul H2 + sub), konten, footer aksi (opsional), bot
 - *Isi*: app bar "Halo, Coach Andi" / "Selasa, 5 Okt 2027" + lonceng. Kartu hero navy: badge "Sesi berikutnya" + jam, "KU12 Elite", lokasi, 3 kotak RSVP (Hadir/Izin/Belum jawab), tombol "Mulai absensi". "RSVP orang tua" (daftar izin/sakit/belum jawab dengan badge alasan). "Minggu ini" (kartu sesi).
 - *Interaksi demo*: angka RSVP real-time dari store (orang tua mengubah RSVP → langsung berubah). Mulai absensi ⟶ PL-02.
 - *State*: kosong (tidak ada sesi hari ini → sesi terdekat); sesi dibatalkan → kartu abu.
+- (+) Kartu "Nilai KU12 Elite" muncul setelah absensi disimpan ⟶ PL-04; 4 angka (tim diampu, pemain, sesi terjadwal, rata-rata kehadiran); tautan Kirim info ⟶ PL-05.
 
 ### PL-02 · Absensi (offline)
 **Route** `/pelatih/absensi/[sessionId]` · node `9:130`
@@ -161,15 +186,28 @@ Shell: status bar, app bar (judul H2 + sub), konten, footer aksi (opsional), bot
 - *Isi*: chip tim, kotak cari, kartu pemain yang dibuka (border hijau: nama, nomor/posisi/usia, % hadir, Note merah medis, kotak kontak darurat + tombol Telepon), daftar pemain lain (label play-up).
 - *Interaksi demo*: ketuk kartu → melebar (accordion). Telepon → `tel:`. Pelatih tidak melihat dokumen & iuran.
 
-### PL-04 · Penilaian skill
-**Route** `/pelatih/penilaian/[playerId]` · node `9:420`
-- *Isi*: kartu pemain + "Berikutnya ›". Kartu skor: per aspek label + perubahan ("▲ naik dari 3" hijau / "sama"), 5 tombol skor (terpilih hijau). "Catatan pelatih" (textarea). Footer "Simpan & bagikan ke orang tua".
-- *Interaksi demo*: pilih skor, draft otomatis; Simpan ⚡ assessment shared → Rapor orang tua terisi 💬.
+### PL-04 · Penilaian per sesi & rekap bulanan
+**Route** `/pelatih/penilaian` (`?tab=rekap`), `/pelatih/penilaian/sesi/?id=`, `/pelatih/penilaian/[playerId]` · node `9:420`
+Berbeda dari Figma (keputusan owner produk, 27 Des 2026): pemain dinilai **sehabis setiap sesi latihan**, lalu nilainya direkap per bulan. Skala tetap 1–5.
+- *Tab Per sesi*: "Perlu dinilai" (sesi yang sudah diabsen; sesi tanpa absensi diarahkan ke PL-02) dan "Sudah dinilai".
+- *Nilai sesi*: hanya pemain yang hadir. Pilih aspek, "Isi yang kosong" untuk semua lalu ubah pengecualian, catatan per pemain opsional (hanya untuk pelatih), draf otomatis. Semua aspek wajib terisi untuk setiap pemain yang hadir: tombol menuntun "Lanjut ke Shooting" dst., dan Simpan baru muncul aktif setelah aspek terakhir lengkap. Saat offline masuk antrean dan terkirim bersama absensi.
+- *Tab Rekap bulanan*: pilih tim & bulan; rata-rata tim, aspek terlemah, rata-rata tiap pemain. Bulan yang sudah selesai bisa dibagikan sekaligus satu tim.
+- *Perkembangan pemain*: nilai rata-rata, perbandingan dengan bulan sebelumnya (hanya aspek yang sama), batang per aspek, catatan untuk orang tua, riwayat per sesi. Bagikan ⚡ Rapor orang tua 💬. Bulan berjalan bisa dibagikan setelah konfirmasi.
+- Absensi diubah menjadi tidak hadir → nilai pemain itu di sesi tersebut dihapus.
 
 ### PL-05 · Info ke orang tua
 **Route** `/pelatih/pesan` · node `9:578`
 - *Isi*: "Kirim ke" chip (KU12 Elite/KU12 Dev/Pilih pemain), "Template cepat" (3 opsi, terpilih brand-tint + centang), textarea Pesan, Note info. Footer "Kirim ke n orang tua".
 - *Interaksi demo*: template mengisi teks; kirim ⚡ pengumuman (audiens tim) 💬; muncul di beranda orang tua.
+
+### PL-06 (+) · Jadwal pelatih
+**Route** `/pelatih/jadwal`
+- *Isi*: "Jadwal saya" / "Semua tim", strip minggu, kartu sesi dengan tombol absensi dan nilai pemain (hanya untuk tim sendiri).
+
+### PL-07 (+) · Profil pelatih
+**Route** `/pelatih/profil`
+- *Isi*: foto, data pribadi, lisensi (unggah berkas), tim diampu, riwayat mengajar, rekap nilai, kirim info, keluar.
+- *Interaksi demo*: perubahan profil ⚡ notifikasi owner dan OW Staf.
 
 ---
 
@@ -214,7 +252,7 @@ Orang tua demo = Bu Rina Marlina (Ahmad KU12 Elite, Zahra KU8 — saudara, disko
 ### OT-07 · Rapor perkembangan
 **Route** `/ortu/rapor` · node `10:516`
 - *Isi*: chip periode, kartu navy (avatar, nama, tim & pelatih, skor rata-rata 3,8 dari 5), kartu bar skill per aspek (naik ditandai ▲ hijau), kartu Catatan pelatih.
-- *Interaksi demo*: data dari assessments yang `shared`; penilaian baru dari PL-04 langsung tampil. Zahra belum ada rapor → state kosong "Rapor pertama terbit setelah penilaian pelatih".
+- *Interaksi demo*: data dari assessments yang `shared`; rapor adalah rekap bulanan dari PL-04 yang sudah dibagikan. Zahra belum ada rapor → state kosong "Pelatih menilai setiap sesi, lalu membagikan rekapnya tiap bulan".
 - (+) Perbandingan rata-rata dengan periode sebelumnya.
 
 ### OT-08 · Profil & data

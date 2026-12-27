@@ -16,7 +16,7 @@ import { docsToReview, DOCS, missingDocs } from "@/lib/docs";
 import { hariTanggal, inisial, mingguDari, periode, persen, rupiah, tambahHari, tanggalBulan, tanggalSaja, usia } from "@/lib/format";
 import { attendanceMarks } from "@/lib/history";
 import { ageAt, kuLabel } from "@/lib/ku";
-import { averageScore } from "@/lib/rapor";
+import { averageScore, nilai } from "@/lib/rapor";
 import { useServerAction } from "@/lib/use-server-action";
 import { invoiceLabel } from "@/store/actions/money";
 import { reviewDocument } from "@/store/actions/people";
@@ -116,7 +116,7 @@ export function PlayerScreen({ id }: { id: string }) {
       {tab === "skill" && (reports.length ? (
         <Table caption="Riwayat penilaian" rows={reports} rowKey={(a) => a.period} columns={[
           { key: "p", header: "Periode", cell: (a) => periode(a.period) },
-          ...v.skillAspects.map((s) => ({ key: s, header: s, cell: (a: (typeof reports)[number]) => (a.scores[s] === undefined ? "–" : <span>{a.scores[s]}{a.scores[s] > (a.prev[s] ?? 9) && <span className="text-success"> ▲<span className="sr-only">naik</span></span>}</span>) })),
+          ...v.skillAspects.map((s) => ({ key: s, header: s, cell: (a: (typeof reports)[number]) => (a.scores[s] === undefined ? "–" : <span>{nilai(a.scores[s])}{a.scores[s] > (a.prev[s] ?? 9) && <span className="text-success"> ▲<span className="sr-only">naik</span></span>}</span>) })),
           { key: "r", header: "Rata-rata", cell: (a) => <span className="t-medium">{averageScore(a)}</span> },
         ]} />
       ) : <Card><EmptyState icon={Star} title="Belum ada penilaian" desc="Pelatih mengisi penilaian dari aplikasi pelatih." /></Card>)}

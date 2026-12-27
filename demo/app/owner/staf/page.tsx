@@ -1,6 +1,9 @@
 "use client";
 import { ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { missingProfile } from "@/components/features/staff-profile";
 import { PageHeader } from "@/components/shell/desktop-shell";
 import { Button } from "@/components/ui/button";
 import { Avatar, Badge, Card, EmptyState, Note } from "@/components/ui/display";
@@ -8,7 +11,7 @@ import { MoreMenu } from "@/components/ui/extra";
 import { Input, Select } from "@/components/ui/form";
 import { Dialog } from "@/components/ui/overlay";
 import { Table } from "@/components/ui/table";
-import type { BadgeDef } from "@/lib/badges";
+import { STAFF_ROLE, STAFF_STATUS } from "@/lib/badges";
 import { timPendek } from "@/lib/format";
 import { useServerAction } from "@/lib/use-server-action";
 import { formatWa, wajib, waError } from "@/lib/validasi";
@@ -17,13 +20,13 @@ import { toast } from "@/store/toast";
 import type { Staff } from "@/store/types";
 import { useView } from "@/store/view";
 
-const ROLE: Record<Staff["role"], BadgeDef> = { owner: ["brand", "Owner"], admin: ["green", "Admin"], coach: ["neutral", "Pelatih"] };
-const STATUS: Record<Staff["status"], BadgeDef> = { active: ["success", "Aktif"], invited: ["warning", "Undangan terkirim"], expired: ["neutral", "Undangan kedaluwarsa"], inactive: ["neutral", "Nonaktif"] };
 const ACCESS = [
   ["Owner", "Semua akses, termasuk rekening, persetujuan, dan langganan"],
   ["Admin", "Pemain, tim, jadwal, tagihan, pengumuman, laporan"],
   ["Pelatih", "Tim sendiri: absensi, penilaian skill, info ke orang tua"],
 ];
+
+const profileUrl = (u: Staff) => `/owner/staf/profil/?id=${u.id}`;
 
 function InviteDialog({ onClose }: { onClose: () => void }) {
   const v = useView();
@@ -61,6 +64,7 @@ function InviteDialog({ onClose }: { onClose: () => void }) {
 
 export default function StafPage() {
   const v = useView();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const { run } = useServerAction();
   const lastOwner = v.staff.filter((u) => u.role === "owner" && u.status === "active").length === 1;
@@ -69,6 +73,7 @@ export default function StafPage() {
     const waiting = u.status === "invited" || u.status === "expired";
     const teams = v.teams.filter((t) => t.coachId === u.id);
     return [
+      { label: "Lihat profil", onSelect: () => router.push(profileUrl(u)) },
       ...(u.role === "owner" ? [] : [{ label: u.role === "admin" ? "Ubah jadi pelatih" : teams.length ? "Ubah jadi admin (masih punya tim)" : "Ubah jadi admin", disabled: u.role === "coach" && teams.length > 0, onSelect: act(() => updateStaff(u.id, { role: u.role === "admin" ? "coach" : "admin" }), "Peran diubah") }]),
       ...(waiting ? [{ label: "Kirim ulang undangan", onSelect: act(() => resendInvite(u.id), `Undangan terkirim ke ${u.phone}`) }] : []),
       ...(u.status === "invited" ? [{ label: "Simulasikan kedaluwarsa", onSelect: act(() => updateStaff(u.id, { status: "expired" }), "Undangan kedaluwarsa") }] : []),
@@ -81,10 +86,10 @@ export default function StafPage() {
       <div className="flex items-start gap-6">
         <div className="flex min-w-0 flex-1 flex-col gap-4">
           <Table caption="Daftar staf" rows={v.staff} rowKey={(u) => u.id} columns={[
-            { key: "n", header: "Nama", cell: (u) => <span className="flex items-center gap-2.5"><Avatar initials={u.initials} /><span><span className="t-medium block">{u.name}</span><span className="t-caption text-ink-2">{u.phone}</span></span></span> },
-            { key: "r", header: "Peran", cell: (u) => <Badge tone={ROLE[u.role][0]}>{ROLE[u.role][1]}</Badge> },
+            { key: "n", header: "Nama", cell: (u) => <span className="flex items-center gap-2.5"><Avatar initials={u.initials} photo={u.photo} /><span><Link href={profileUrl(u)} className="t-medium flex min-h-6 items-center hover:underline">{u.name}</Link><span className="t-caption text-ink-2">{u.phone}</span>{missingProfile(u).length > 0 && <span className="t-caption block text-warning">Profil belum lengkap</span>}</span></span> },
+            { key: "r", header: "Peran", cell: (u) => <Badge tone={STAFF_ROLE[u.role][0]}>{STAFF_ROLE[u.role][1]}</Badge> },
             { key: "t", header: "Tim", cell: (u) => u.role === "coach" ? v.teams.filter((t) => t.coachId === u.id).map((t) => timPendek(t.name)).join(" · ") || "Belum ada tim" : "Semua" },
-            { key: "s", header: "Status", cell: (u) => <Badge tone={STATUS[u.status][0]}>{STATUS[u.status][1]}</Badge> },
+            { key: "s", header: "Status", cell: (u) => <Badge tone={STAFF_STATUS[u.status][0]}>{STAFF_STATUS[u.status][1]}</Badge> },
             { key: "a", header: <span className="sr-only">Aksi</span>, width: 56, cell: (u) => <MoreMenu label={`Aksi untuk ${u.name}`} items={menu(u)} /> },
           ]} />
           {v.staff.length === 1 && <Card><EmptyState title="Baru Anda sendiri di sini" desc="Undang admin dan pelatih agar pekerjaan klub terbagi."><Button onClick={() => setOpen(true)}>Undang staf</Button></EmptyState></Card>}

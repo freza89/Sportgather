@@ -1,6 +1,6 @@
 import {
   ArrowLeftRight, BarChart3, Calendar, CheckSquare, ClipboardCheck, CreditCard, Home, Layers, Megaphone,
-  MessageSquare, ShieldCheck, SlidersHorizontal, Star, Trophy, User, Users, Volume2, Wallet, Crown,
+  Package, ShieldCheck, SlidersHorizontal, Star, Trophy, User, Users, Volume2, Wallet, Crown,
   type LucideIcon,
 } from "lucide-react";
 import type { Role } from "@/store/types";
@@ -13,11 +13,13 @@ export interface NavEntry {
   match?: string;
   /** Halaman lain yang termasuk menu ini. */
   also?: string;
+  /** Judul kelompok, tampil di atas menu pertama kelompok itu. */
+  group?: string;
 }
 
 export const ROLE_META: Record<Role, { label: string; home: string; icon: LucideIcon; desc: string; enter: string }> = {
   owner: { label: "Owner", home: "/owner", icon: Crown, desc: "Pantau pemain, iuran, dan dana klub dalam satu layar.", enter: "Masuk sebagai Owner" },
-  admin: { label: "Admin", home: "/admin/pemain", icon: ClipboardCheck, desc: "Kelola pemain, jadwal, tagihan, dan pendaftaran.", enter: "Masuk sebagai Admin" },
+  admin: { label: "Admin", home: "/admin", icon: ClipboardCheck, desc: "Kelola pemain, jadwal, tagihan, dan pendaftaran.", enter: "Masuk sebagai Admin" },
   coach: { label: "Pelatih", home: "/pelatih", icon: Volume2, desc: "Absensi 30 detik, tetap jalan tanpa sinyal.", enter: "Masuk sebagai Pelatih" },
   parent: { label: "Orang tua", home: "/ortu", icon: Users, desc: "RSVP latihan, bayar iuran, dan lihat rapor anak.", enter: "Masuk sebagai Orang tua" },
 };
@@ -25,28 +27,35 @@ export const ROLE_META: Record<Role, { label: string; home: string; icon: Lucide
 export const NAV: Record<Role, NavEntry[]> = {
   owner: [
     { label: "Dashboard", href: "/owner", icon: Home },
-    { label: "Keuangan", href: "/owner/penyaluran", icon: ArrowLeftRight },
+    { label: "Pemain", href: "/admin/pemain", icon: Users, match: "/admin/pemain", group: "Operasional" },
+    { label: "Tim & KU", href: "/admin/tim", icon: Layers, match: "/admin/tim" },
+    { label: "Jadwal", href: "/admin/jadwal", icon: Calendar },
+    { label: "Staf & Peran", href: "/owner/staf", icon: ShieldCheck, match: "/owner/staf" },
+    { label: "Fasilitas & Inventaris", href: "/admin/fasilitas", icon: Package },
+    { label: "Keuangan", href: "/owner/penyaluran", icon: ArrowLeftRight, group: "Pantau" },
     { label: "Persetujuan", href: "/owner/persetujuan", icon: CheckSquare },
-    { label: "Staf & Peran", href: "/owner/staf", icon: Users, match: "/owner/staf" },
-    { label: "Pengaturan Klub", href: "/owner/pengaturan", icon: SlidersHorizontal },
+    { label: "Pengaturan Klub", href: "/owner/pengaturan", icon: SlidersHorizontal, group: "Kelola klub" },
     { label: "Langganan", href: "/owner/langganan", icon: CreditCard },
   ],
   admin: [
-    { label: "Pemain", href: "/admin/pemain", icon: Users, match: "/admin/pemain" },
+    { label: "Dashboard", href: "/admin", icon: Home },
+    { label: "Pemain", href: "/admin/pemain", icon: Users, match: "/admin/pemain", group: "Akademi" },
     { label: "Verifikasi", href: "/admin/verifikasi", icon: ShieldCheck },
     { label: "Tim & KU", href: "/admin/tim", icon: Layers, match: "/admin/tim" },
     { label: "Jadwal", href: "/admin/jadwal", icon: Calendar },
-    { label: "Iuran & Tagihan", href: "/admin/iuran", icon: Wallet, match: "/admin/iuran" },
-    { label: "Pengumuman", href: "/admin/pengumuman", icon: Megaphone },
+    { label: "Iuran & Tagihan", href: "/admin/iuran", icon: Wallet, match: "/admin/iuran", group: "Keuangan" },
+    { label: "Kas Klub", href: "/admin/kas", icon: ArrowLeftRight },
     { label: "Laporan", href: "/admin/laporan", icon: BarChart3 },
+    { label: "Pengumuman", href: "/admin/pengumuman", icon: Megaphone, group: "Klub" },
     { label: "Musim & Kompetisi", href: "/admin/musim", icon: Trophy },
+    { label: "Fasilitas & Inventaris", href: "/admin/fasilitas", icon: Package },
   ],
   coach: [
     { label: "Beranda", href: "/pelatih", icon: Home },
-    { label: "Absensi", href: "/pelatih/absensi", icon: ClipboardCheck, match: "/pelatih/absensi" },
+    { label: "Jadwal", href: "/pelatih/jadwal", icon: Calendar, match: "/pelatih/absensi" },
     { label: "Tim", href: "/pelatih/tim", icon: Users },
     { label: "Penilaian", href: "/pelatih/penilaian", icon: Star, match: "/pelatih/penilaian" },
-    { label: "Pesan", href: "/pelatih/pesan", icon: MessageSquare },
+    { label: "Profil", href: "/pelatih/profil", icon: User, also: "/pelatih/pesan" },
   ],
   parent: [
     { label: "Beranda", href: "/ortu", icon: Home },

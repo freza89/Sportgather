@@ -30,6 +30,11 @@ export function ledger(v: View): LedgerRow[] {
 
 export const sumOf = (rows: LedgerRow[], type: "in" | "out") => rows.reduce((n, r) => (r.type === type ? n + r.amount : n), 0);
 
+export function monthFlow(rows: LedgerRow[], period: string) {
+  const r = rows.filter((x) => x.date.startsWith(period));
+  return { period, in: sumOf(r, "in"), out: sumOf(r, "out") };
+}
+
 export function byCategory(rows: LedgerRow[], type: "in" | "out") {
   const m = new Map<string, number>();
   for (const r of rows) if (r.type === type) m.set(r.category, (m.get(r.category) ?? 0) + r.amount);
@@ -44,3 +49,13 @@ export function lastMonths(period: string, n = 6) {
 
 /** Saldo sekarang = saldo awal + semua uang masuk - semua uang keluar. */
 export const balance = (v: View, rows: LedgerRow[]) => v.openingBalance.amount + sumOf(rows, "in") - sumOf(rows, "out");
+
+/** Catatan manual wajib punya bukti; iuran otomatis buktinya ada di tagihan pemain. */
+export const lacksProof = (r: LedgerRow) => !r.auto && !r.proof;
+
+/** Laporan dari awal bulan `from` sampai akhir bulan `to`, transaksi terlama di atas. */
+export function financeReport(v: View, all: LedgerRow[], from: string, to: string) {
+  const rows = all.filter((r) => r.date.slice(0, 7) >= from && r.date.slice(0, 7) <= to).toReversed();
+  const opening = balance(v, all.filter((r) => r.date.slice(0, 7) < from));
+  return { rows, opening, in: byCategory(rows, "in"), out: byCategory(rows, "out"), totalIn: sumOf(rows, "in"), totalOut: sumOf(rows, "out"), closing: balance(v, all.filter((r) => r.date.slice(0, 7) <= to)), noProof: rows.filter(lacksProof).length };
+}

@@ -1,11 +1,13 @@
 "use client";
-import { Calendar, MapPin } from "lucide-react";
+import { Calendar, MapPin, MessageSquare, Star } from "lucide-react";
 import { MobilePage } from "@/components/shell/mobile-shell";
 import { NotificationBell } from "@/components/shell/notifications";
 import { ButtonLink } from "@/components/ui/button";
 import { Avatar, Badge, Card, EmptyState } from "@/components/ui/display";
 import { IconBox, RowCard } from "@/components/ui/extra";
-import { hariTanggal, tanggalPanjang, tanggalPendek } from "@/lib/format";
+import { bulanPendek, hariTanggal, persen, tanggalPanjang, tanggalPendek } from "@/lib/format";
+import { presentPlayers, sessionsToScore } from "@/lib/rapor";
+import { attendanceRate } from "@/lib/stats";
 import { byTime, sessionTitle, useView } from "@/store/view";
 
 export default function BerandaPelatih() {
@@ -18,6 +20,9 @@ export default function BerandaPelatih() {
   const team = v.team(hero?.teamId);
   const c = hero ? v.rsvpCount(hero.id) : null;
   const replies = hero ? v.rsvp.filter((r) => r.sessionId === hero.id && r.status !== "yes") : [];
+  const players = [...new Set(v.coachTeams.flatMap((t) => v.members(t.id)))];
+  const month = v.sessions.filter((x) => x.teamId && mine.has(x.teamId) && x.date.startsWith(v.period) && x.status !== "cancelled").length;
+  const stats: [string, string | number][] = [["Tim diampu", mine.size], ["Pemain", players.length], [`Sesi terjadwal ${bulanPendek(v.period)}`, month], ["Rata-rata kehadiran", players.length ? persen(attendanceRate(players)) : "–"]];
   const queued = hero && v.pendingSync.includes(hero.id);
 
   return (
@@ -40,6 +45,10 @@ export default function BerandaPelatih() {
           <ButtonLink href={`/pelatih/absensi/${hero.id}`} block>{hero.status === "done" ? "Lihat absensi" : queued ? "Absensi menunggu sinkron" : "Mulai absensi"}</ButtonLink>
         </Card>
       )}
+
+      {sessionsToScore(v).map((x) => <RowCard key={x.id} href={`/pelatih/penilaian/sesi/?id=${x.id}`} lead={<IconBox icon={Star} />} title={`Nilai ${v.team(x.teamId)?.name}`} sub={`${tanggalPendek(x.date)} · ${presentPlayers(v, x.id).length} pemain hadir, belum dinilai`} />)}
+
+      {mine.size > 0 && <dl className="grid shrink-0 grid-cols-2 gap-2.5">{stats.map(([label, n]) => <div key={label} className="flex flex-col-reverse rounded-card border border-line bg-surface p-3.5"><dt className="t-caption text-ink-2">{label}</dt><dd className="t-h1">{n}</dd></div>)}</dl>}
 
       {replies.length > 0 && (
         <>
@@ -72,6 +81,7 @@ export default function BerandaPelatih() {
             sub={<>{x.start} · {v.location(x.locationId)?.name}<span className="block">Hadir {n.yes} · Izin {n.excused + n.sick} · Belum jawab {n.pending}</span></>} />
         );
       })}
+      {mine.size > 0 && <RowCard href="/pelatih/pesan" lead={<IconBox icon={MessageSquare} />} title="Kirim info ke orang tua" sub="Per tim atau pemain pilihan" />}
     </MobilePage>
   );
 }

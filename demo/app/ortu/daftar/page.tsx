@@ -2,14 +2,14 @@
 import { CheckCircle2, Layers, QrCode } from "lucide-react";
 import { useState } from "react";
 import { dobError } from "@/components/features/player-dialogs";
+import { ClubLogo } from "@/components/features/club-logo";
 import { MobilePage } from "@/components/shell/mobile-shell";
 import { Button, ButtonLink } from "@/components/ui/button";
-import { Avatar, Badge, Card, EmptyState, Note } from "@/components/ui/display";
+import { Badge, Card, EmptyState, Note } from "@/components/ui/display";
 import { Checkbox, Dropzone, KV } from "@/components/ui/extra";
 import { Input, Select } from "@/components/ui/form";
 import { cn } from "@/lib/cn";
 import { docFileError, DOCS } from "@/lib/docs";
-import { inisial } from "@/lib/format";
 import { kuFor, kuLabel } from "@/lib/ku";
 import { useServerAction } from "@/lib/use-server-action";
 import { wajib } from "@/lib/validasi";
@@ -51,7 +51,7 @@ export default function DaftarAnak() {
 
   return (
     <MobilePage title="Daftarkan anak" sub={`${v.club.name} · langkah ${d.step} dari 3`} back="/ortu" footer={<div className="flex gap-2">{d.step > 1 && <Button variant="secondary" onClick={() => set({ step: d.step - 1 })}>Kembali</Button>}<div className="flex-1">{footer}</div></div>}>
-      <div className="flex shrink-0 items-center gap-3 rounded-card bg-brand-tint p-3.5"><Avatar initials={inisial(v.club.name)} size={36} /><span className="flex-1"><span className="t-medium block">{v.club.name}</span><span className="t-caption text-ink-2">Dibuka lewat link undangan klub</span></span><QrCode size={20} strokeWidth={1.75} className="text-brand-dark" aria-hidden /></div>
+      <div className="flex shrink-0 items-center gap-3 rounded-card bg-brand-tint p-3.5"><ClubLogo club={v.club} size={36} /><span className="flex-1"><span className="t-medium block">{v.club.name}</span><span className="t-caption text-ink-2">Dibuka lewat link undangan klub</span></span><QrCode size={20} strokeWidth={1.75} className="text-brand-dark" aria-hidden /></div>
       <div className="grid shrink-0 grid-cols-3 gap-1.5" role="img" aria-label={`Langkah ${d.step} dari 3`}>{[1, 2, 3].map((n) => <span key={n} className={cn("h-1 rounded-full", n <= d.step ? "bg-brand" : "bg-line")} />)}</div>
       {d.step === 1 && <><h2 className="t-h3">Data orang tua</h2><Card className="flex shrink-0 flex-col gap-2.5 p-4"><KV label="Nama">{g?.name}</KV><KV label="WhatsApp">{g?.phone}</KV></Card><Note>Data ini diambil dari akun Anda. Satu nomor WhatsApp dipakai untuk semua anak.</Note></>}
       {d.step === 2 && (

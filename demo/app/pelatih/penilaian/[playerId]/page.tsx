@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { AssessmentScreen } from "@/components/features/assessment-screen";
 import { reservedIds } from "@/lib/ids";
 import seed from "@/mock/seed.json";
@@ -10,5 +11,5 @@ export function generateStaticParams() {
 
 export default async function Page({ params }: { params: Promise<{ playerId: string }> }) {
   const { playerId } = await params;
-  return <AssessmentScreen key={playerId} playerId={playerId} />;
+  return <Suspense><AssessmentScreen key={playerId} playerId={playerId} /></Suspense>;
 }

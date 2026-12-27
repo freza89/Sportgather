@@ -72,6 +72,7 @@ export function AttendanceScreen({ sessionId }: { sessionId: string }) {
     >
       {v.offlineMode && <Note tone="warning" icon={WifiOff}>Tidak ada sinyal. Absensi disimpan di HP dan terkirim otomatis saat online.</Note>}
       {queued && <Note tone="warning">Menunggu sinkron. Absensi ini terkirim begitu sinyal kembali.</Note>}
+      {v.attendance.some((a) => a.sessionId === sessionId && a.status === "H") && <ButtonLink block variant="secondary" className="shrink-0" href={`/pelatih/penilaian/sesi/?id=${sessionId}`}>{v.sessionScores.some((r) => r.sessionId === sessionId) ? "Ubah nilai pemain" : "Nilai pemain yang hadir"}</ButtonLink>}
       {future && <Note>Absensi baru bisa disimpan pada hari latihan. Di bawah ini jawaban RSVP sementara.</Note>}
       <div className="flex items-center gap-2">
         <Chip active={!todo} onClick={() => setTodo(false)}>Semua ({members.length})</Chip>
