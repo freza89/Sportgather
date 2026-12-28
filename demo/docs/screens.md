@@ -39,7 +39,7 @@ Owner adalah **super admin** (keputusan owner produk, 27 Des 2026): menu owner m
 **Route** `/owner/staf` · node `5:531`
 - *Isi*: header "Staf & peran", sub "6 staf · undangan dikirim lewat WhatsApp", tombol "Undang staf". Tabel (Nama+WA, Peran badge, Tim, Status, ⋯) dan panel kanan 380 px "Hak akses per peran" (Owner/Admin/Pelatih) + Note info dokumen anak & audit log.
 - *Interaksi demo*: Undang staf → dialog (nama, WA, peran, tim jika pelatih) ⏳ ⚡ baris baru status "Undangan terkirim" 💬. Menu ⋯: lihat profil, ubah peran, nonaktifkan, kirim ulang undangan.
-- *Profil staf* (tambahan, belum ada di Figma) `/owner/staf/profil/?id=`: klik nama → data pribadi, kontak & kontak darurat; khusus pelatih juga keahlian, lisensi (unggah foto/PDF maks. 5 MB, lihat, perbarui; peringatan ≤ 60 hari sebelum habis), tim yang dilatih, jadwal mengajar minggu ini. "Edit profil" ⏳ ⚡ tersimpan + audit log. Isian kosong ditandai "Profil belum lengkap". Dikelola Owner; akses Admin **[BELUM FINAL]**.
+- *Profil staf* (tambahan, node `22:10917`) `/owner/staf/profil/?id=`: klik nama → data pribadi, kontak & kontak darurat; khusus pelatih juga keahlian, lisensi (unggah foto/PDF maks. 5 MB, lihat, perbarui; peringatan ≤ 60 hari sebelum habis), tim yang dilatih, jadwal mengajar minggu ini. "Edit profil" ⏳ ⚡ tersimpan + audit log. Isian kosong ditandai "Profil belum lengkap". Dikelola Owner; akses Admin **[BELUM FINAL]**.
 - *Aturan UX*: owner terakhir tidak bisa menonaktifkan diri; pelatih wajib pilih tim; undangan berlaku 7 hari.
 - *State*: kosong (hanya owner → ajakan undang), undangan kedaluwarsa (badge abu + Kirim ulang), berhasil (toast "Undangan terkirim ke 08xx").
 
@@ -52,8 +52,8 @@ Owner adalah **super admin** (keputusan owner produk, 27 Des 2026): menu owner m
 - *State*: kosong (klub baru → checklist setup 4 langkah menggantikan grafik), memuat (skeleton per kartu), gagal per kartu ("Muat ulang").
 
 ### OW-05 · Keuangan
-**Route** `/owner/penyaluran` · node `6:286` (Figma baru mencakup tab Penyaluran)
-Figma masih menggambarkan penyaluran Midtrans; sejak 27 Des 2026 iuran masuk langsung ke rekening klub, jadi tab Penyaluran dihapus.
+**Route** `/owner/penyaluran` · node `6:286` (Ringkasan), `22:10192` (Transaksi)
+Sejak 27 Des 2026 iuran masuk langsung ke rekening klub, jadi tab Penyaluran dihapus.
 - *Tab Ringkasan*: saldo klub (saldo awal + masuk - keluar; saldo awal bisa diatur), rekening penerimaan, bukti transfer yang perlu dicek (belum masuk saldo); uang masuk, uang keluar, selisih; grafik 6 bulan (klik bulan ⟶ rincian); rincian per kategori (klik ⟶ transaksi terfilter); 5 transaksi terbaru.
 - *Tab Transaksi*: buku kas per bulan, filter masuk/keluar & kategori, unduh, catat/ubah/hapus (Urungkan 5 detik). Iuran dihitung otomatis dari tagihan lunas, tidak bisa diubah.
 - *Bukti*: wajib diunggah saat mencatat atau mengubah pemasukan/pengeluaran (JPG/PNG/PDF, maks. 5 MB); kolom Bukti: Lihat / Lengkapi. Iuran otomatis buktinya ada di tagihan pemain.
@@ -78,7 +78,7 @@ Figma masih menggambarkan penyaluran Midtrans; sejak 27 Des 2026 iuran masuk lan
 ## ADMIN (desktop)
 
 ### AD-00 · Dashboard admin
-**Route** `/admin` · belum ada di Figma (dari referensi dashboard admin, 27 Des 2026)
+**Route** `/admin` · node `22:5567` (dari referensi dashboard admin, 27 Des 2026)
 - *Isi*: 4 angka (pemain aktif, iuran diterima, tagihan terlambat, jadwal hari ini); "Tugas hari ini" (bukti transfer, pendaftar, dokumen pemain, tagihan terlambat, tagihan jatuh tempo ≤ 7 hari, fasilitas diperbaiki, stok menipis; hanya yang ada isinya) ⟶ halaman terfilter; jadwal hari ini + RSVP + status absensi; pembayaran terbaru; iuran diterima 6 bulan; status iuran (lunas/menunggu/terlambat); pengumuman terbaru.
 - *Tidak dipakai dari referensi*: pencairan dana (iuran langsung ke rekening klub), tunggakan bulan lalu (datanya belum ada).
 - *State*: kosong (ajakan impor pemain), semua tugas selesai ("Semua beres").
@@ -156,20 +156,20 @@ Figma masih menggambarkan penyaluran Midtrans; sejak 27 Des 2026 iuran masuk lan
 - *Interaksi demo*: Excel → unduh CSV asli dari data store (nama file sesuai laporan). PDF → toast "Menyiapkan file…" lalu `window.print()` halaman ringkas. Audit log hanya untuk owner (admin melihat badge kunci).
 
 ### AD-14 · Kas klub
-**Route** `/admin/kas` · belum ada di Figma (keputusan owner produk, 27 Des 2026: admin boleh mencatat)
+**Route** `/admin/kas` · node `22:6089` (keputusan owner produk, 27 Des 2026: admin boleh mencatat)
 - *Isi*: catatan kas yang dibuat admin per bulan, 3 angka, tabel (bukti Lihat/Lengkapi, Ubah, Hapus + Urungkan). Bukti wajib ⏳ toast.
 - *Efek*: langsung masuk Keuangan owner ("Dicatat Dewi Lestari") + notifikasi owner untuk catat/ubah/hapus.
 - *Batas*: saldo dan buku kas lengkap tetap khusus owner (lihat AD-13). Catatan admin langsung berlaku tanpa persetujuan owner, berapa pun nominalnya (keputusan owner produk, 27 Des 2026).
 - *State*: kosong, bulan tanpa catatan.
 
 ### AD-15 · Fasilitas & inventaris
-**Route** `/admin/fasilitas` (`?tab=inventaris`) · belum ada di Figma; owner juga punya menunya
+**Route** `/admin/fasilitas` (`?tab=inventaris`) · node `22:6382`, `22:6675`; owner juga punya menunya
 - *Fasilitas*: kartu per lokasi (lapangan, tim, sesi 7 hari), tambah/hapus fasilitas, tandai diperbaiki (alasan wajib) / siap. Lapangan diperbaiki + ada sesi → peringatan; jadwal tidak diubah otomatis. Lokasi baru ditambah owner di Pengaturan.
 - *Inventaris*: 4 angka, cari/saring, tambah/ubah/hapus barang, ubah stok (masuk, rusak, diperbaiki, hilang, dibuang), pinjamkan ke pelatih, terima kembali (baik/rusak, boleh sebagian). Kategori **[BELUM FINAL]** di `lib/inventory.ts`.
 - *State*: kosong per tab, hasil saring kosong.
 
 ### AD-16 · Pelatih
-**Route** `/admin/pelatih`, `/admin/pelatih/profil/?id=` · belum ada di Figma (keputusan owner produk, 27 Des 2026)
+**Route** `/admin/pelatih`, `/admin/pelatih/profil/?id=` · node `22:7106`, `22:7366` (keputusan owner produk, 27 Des 2026)
 - *Isi*: daftar pelatih (tim, status), undang pelatih, kirim ulang undangan, nonaktifkan/aktifkan, edit profil & foto, unggah lisensi. Admin tidak bisa mengubah peran atau membuka profil owner/admin.
 - *Atur pelatih tim* (juga di OW-03): pilih pelatih kepala tiap tim, peringatan bila jadwalnya bentrok ⚡ portal pelatih langsung berubah. Pelatih yang masih punya tim tidak bisa dinonaktifkan.
 - Setiap perubahan oleh admin langsung berlaku, dikabarkan ke owner, dan masuk audit log.
@@ -199,7 +199,7 @@ Shell: status bar, app bar (judul H2 + sub), konten, footer aksi (opsional), bot
 
 ### PL-04 · Penilaian per sesi & rekap bulanan
 **Route** `/pelatih/penilaian` (`?tab=rekap`), `/pelatih/penilaian/sesi/?id=`, `/pelatih/penilaian/[playerId]` · node `9:420`
-Berbeda dari Figma (keputusan owner produk, 27 Des 2026): pemain dinilai **sehabis setiap sesi latihan**, lalu nilainya direkap per bulan. Skala tetap 1–5.
+Berbeda dari rancangan awal (keputusan owner produk, 27 Des 2026): pemain dinilai **sehabis setiap sesi latihan**, lalu nilainya direkap per bulan. Skala tetap 1–5.
 - *Tab Per sesi*: "Perlu dinilai" (sesi yang sudah diabsen; sesi tanpa absensi diarahkan ke PL-02) dan "Sudah dinilai".
 - *Nilai sesi*: hanya pemain yang hadir. Pilih aspek, "Isi yang kosong" untuk semua lalu ubah pengecualian, catatan per pemain opsional (hanya untuk pelatih), draf otomatis. Semua aspek wajib terisi untuk setiap pemain yang hadir: tombol menuntun "Lanjut ke Shooting" dst., dan Simpan baru muncul aktif setelah aspek terakhir lengkap. Saat offline masuk antrean dan terkirim bersama absensi.
 - *Tab Rekap bulanan*: pilih tim & bulan; rata-rata tim, aspek terlemah, rata-rata tiap pemain. Bulan yang sudah selesai bisa dibagikan sekaligus satu tim.
@@ -250,7 +250,7 @@ Orang tua demo = Bu Rina Marlina (Ahmad KU12 Elite, Zahra KU8 — saudara, disko
 
 ### OT-05 · Bayar iuran
 **Route** `/ortu/bayar/[invoiceId]` · node `10:346`
-- *Isi* (berbeda dari Figma, Midtrans ditunda): kartu ringkasan + total; "1. Transfer ke rekening klub" (bank, nomor utuh + Salin, jumlah + Salin); "2. Kirim bukti transfer" (nama pengirim, unggah foto/PDF maks. 5 MB, "Pakai bukti contoh"). Footer "Kirim bukti transfer".
+- *Isi* (Midtrans ditunda): kartu ringkasan + total; "1. Transfer ke rekening klub" (bank, nomor utuh + Salin, jumlah + Salin); "2. Kirim bukti transfer" (nama pengirim, unggah foto/PDF maks. 5 MB, "Pakai bukti contoh"). Footer "Kirim bukti transfer".
 - *Interaksi demo*: Kirim ⏳ ⚡ tagihan "Bukti perlu dicek" di AD-11 + notifikasi admin. Setelah admin mengonfirmasi 💬 kuitansi → layar "Pembayaran diterima" + Lihat kuitansi.
 - *State*: menunggu dicek, ditolak (alasan + kirim ulang), klub belum punya rekening (bayar tunai).
 
@@ -274,7 +274,7 @@ Orang tua demo = Bu Rina Marlina (Ahmad KU12 Elite, Zahra KU8 — saudara, disko
 - (+) Edit profil saya (foto, nama, email, alamat; nomor WA lewat admin), Bantuan (pertanyaan umum & pesan ke admin ⚡ notifikasi admin), Keluar.
 
 ### Tambahan · Anak saya & detail anak
-**Route** `/ortu/anak`, `/ortu/anak/detail/?id=&tab=` · belum ada di Figma
+**Route** `/ortu/anak`, `/ortu/anak/detail/?id=&tab=` · node `22:1328`, `22:1415`, `22:1554`
 - *Isi*: daftar anak + pendaftaran yang masih diperiksa. Detail 4 tab: Informasi, Rapor, Kehadiran (persentase, jumlah hadir/izin/sakit/tidak hadir, riwayat per tanggal), Dokumen (akta kelahiran, kartu keluarga, pas foto: status, lihat, unggah/ganti).
 - *Unggah dokumen*: orang tua mengunggah ⚡ admin mendapat notifikasi → profil pemain, tab Dokumen → Periksa → Verifikasi atau Tolak + alasan 💬 ⚡ orang tua. Akta & KK wajib; Zahra sengaja belum punya keduanya. Demo hanya mencatat nama file.
 - *Edit profil & foto*: orang tua mengubah foto, sekolah, dan riwayat medis (⚡ notifikasi admin & pelatih). Nama, tanggal lahir, dan tim tetap dikelola admin. Foto dipotong persegi 256 px, disimpan hanya di browser, dan tampil di semua peran.

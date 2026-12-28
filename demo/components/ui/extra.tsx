@@ -165,7 +165,7 @@ export function Dropzone({ title, hint, accept, fileName, onFile, error }: { tit
       >
         <IconBox icon={fileName ? Check : Upload} tone={fileName ? "success" : "green"} size={40} />
         <span className="min-w-0">
-          <span className="t-medium block truncate">{fileName ?? title}</span>
+          <span className="t-medium block truncate">{fileName || title}</span>
           <span className="t-caption block text-ink-2">{fileName ? "Ketuk untuk mengganti" : hint}</span>
         </span>
         <input id={id} type="file" accept={accept} className="sr-only" onChange={(e) => pick(e.target.files?.[0])} />
